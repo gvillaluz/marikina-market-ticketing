@@ -23,8 +23,3 @@ export function hasMinLength(value: string, min: number): boolean {
 export function isRequired(value: string | undefined | null): boolean {
   return !!value && value.trim().length > 0;
 }
-
-/** Validate a ticket severity against allowed values. */
-export function isValidSeverity(value: string): boolean {
-  return ['low', 'medium', 'high', 'critical'].includes(value);
-}

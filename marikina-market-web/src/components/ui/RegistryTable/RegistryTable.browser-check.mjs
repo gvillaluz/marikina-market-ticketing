@@ -37,7 +37,6 @@ const ordinance = {
   created_at: "2026-10-01T00:00:00Z",
   updated_at: "2026-10-12T00:00:00Z",
   is_active: true,
-  severity: "Minor",
   penalty_tier_count: 1,
 };
 const backup = {
@@ -150,7 +149,6 @@ test(
                     {
                       id: 1,
                       offense_number: 1,
-                      severity: "Minor",
                       penalty_amount: 100,
                     },
                   ],

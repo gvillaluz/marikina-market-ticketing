@@ -271,7 +271,7 @@ internal sealed class VendorTicketHost : IAsyncDisposable
             Id = 100 + i, ControlNumber = (100 + i).ToString(), VendorId = vendor.Id, Vendor = vendor,
             EnforcerId = 12, MarketSectionId = section.Id, MarketSection = section,
             Type = ViolationType.Ticket, Status = TicketStatus.Pending, Description = "Market inspection",
-            HighestSeverity = Severity.Minor, PenaltyType = PenaltyType.CashFine, TotalPaymentAmount = i == 1 ? 1000m : 500m,
+            PenaltyType = PenaltyType.CashFine, TotalPaymentAmount = i == 1 ? 1000m : 500m,
             Categories = [ViolationCategory.Licensing],
             IssuedAt = date.AddMinutes(tieDates ? 1 : i),
             TicketViolations = new List<TicketViolation> { new() { Id = i, OrdinanceId = i <= 6 ? market.Id : weights.Id, Ordinance = i <= 6 ? market : weights, OffenseCount = 1, PenaltyAmount = 500m } }

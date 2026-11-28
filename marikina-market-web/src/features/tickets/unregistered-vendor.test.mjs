@@ -86,11 +86,11 @@ const DASH = '—';
 const base = { enforcerId: 3, enforcerFirstName: 'Ramon', enforcerLastName: 'Santos', marketSectionId: 3, marketSectionName: 'Meat and Poultry',
   status: 'Pending', issuedAt: '2026-11-08T02:00:00Z', issuePlace: 'Palengke gate 2', paperViolatorName: 'Juan Cruz', businessSnapshot: null };
 const noBusiness = { vendorId: null, vendorFirstName: null, vendorLastName: null, stallNumber: null, businessName: null, registeredOwnerName: null };
-const ticket = { ...base, ...noBusiness, id: 11, ticketId: 11, type: 'Ticket', controlNumber: '000456', paperReference: '000456', severity: 'Minor', penaltyType: 'CashFine' };
+const ticket = { ...base, ...noBusiness, id: 11, ticketId: 11, type: 'Ticket', controlNumber: '000456', paperReference: '000456', penaltyType: 'CashFine' };
 const warning = { ...base, ...noBusiness, id: 12, ticketId: 12, type: 'Warning', controlNumber: 'WRN-0012', paperReference: null, personFullName: 'Juan Cruz' };
 // An old ticket of a registered business whose snapshot was never saved: still "unavailable", never "unregistered".
 const legacy = { ...base, id: 3, ticketId: 3, type: 'Ticket', controlNumber: null, paperReference: null, paperViolatorName: null, marketSectionName: 'Dry Goods',
-  vendorId: 10, vendorFirstName: 'Nena', vendorLastName: 'Cruz', stallNumber: '12', businessName: 'Aling Nena', registeredOwnerName: 'Nena Cruz', severity: 'Minor', penaltyType: 'CashFine' };
+  vendorId: 10, vendorFirstName: 'Nena', vendorLastName: 'Cruz', stallNumber: '12', businessName: 'Aling Nena', registeredOwnerName: 'Nena Cruz', penaltyType: 'CashFine' };
 
 test("tickets list names the unregistered vendor and uses the ticket's own market section", async () => {
   const html = render(await component('features/tickets/components/TicketList.tsx'), { tickets: [ticket, legacy], search: '', onView: () => {} });

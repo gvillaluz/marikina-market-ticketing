@@ -85,17 +85,17 @@ const DASH = '—';
 const base = { enforcerId: 3, enforcerFirstName: 'Ramon', enforcerLastName: 'Santos', marketSectionId: 3, marketSectionName: 'Meat and Poultry',
   status: 'Pending', issuedAt: '2026-11-08T02:00:00Z', issuePlace: 'Palengke gate 2', paperViolatorName: 'Juan Cruz', businessSnapshot: null };
 const noBusiness = { vendorId: null, vendorFirstName: null, vendorLastName: null, stallNumber: null, businessName: null, registeredOwnerName: null };
-const ticket = { ...base, ...noBusiness, id: 11, ticketId: 11, type: 'Ticket', controlNumber: '000456', paperReference: '000456', severity: 'Minor', penaltyType: 'CashFine' };
+const ticket = { ...base, ...noBusiness, id: 11, ticketId: 11, type: 'Ticket', controlNumber: '000456', paperReference: '000456', penaltyType: 'CashFine' };
 const warning = { ...base, ...noBusiness, id: 12, ticketId: 12, type: 'Warning', controlNumber: 'WRN-0012', paperReference: null, personFullName: 'Juan Cruz' };
 // An old ticket of a registered business whose snapshot was never saved: still "unavailable", never "unregistered".
 const legacy = { ...base, id: 3, ticketId: 3, type: 'Ticket', controlNumber: null, paperReference: null, paperViolatorName: null, marketSectionName: 'Dry Goods',
-  vendorId: 10, vendorFirstName: 'Nena', vendorLastName: 'Cruz', stallNumber: '12', businessName: 'Aling Nena', registeredOwnerName: 'Nena Cruz', severity: 'Minor', penaltyType: 'CashFine' };
+  vendorId: 10, vendorFirstName: 'Nena', vendorLastName: 'Cruz', stallNumber: '12', businessName: 'Aling Nena', registeredOwnerName: 'Nena Cruz', penaltyType: 'CashFine' };
 
 // Admin record dates: a adminWarning has no due date, so its page must not show "Invalid date";
 // every record page shows the real last-updated time. Expected values are written by hand.
 // Warning dates: 2026-11-10T02:00:00Z is 10:00 AM in Manila (UTC+8), so it reads "Nov 10, 2026".
 const adminWarning = {
-  ticketId: 5, type: 'Warning', controlNumber: 'WRN-000005', status: 'Pending', severity: 'Low',
+  ticketId: 5, type: 'Warning', controlNumber: 'WRN-000005', status: 'Pending',
   penaltyType: null, dueDate: null, totalFineAmount: null, violations: [], categories: [], description: 'Test',
   issuedAt: '2026-11-08T02:00:00Z', updatedAt: '2026-11-10T02:00:00Z', marketSectionName: 'Meat and Poultry',
   issuePlace: 'Palengke gate 2', businessSnapshot: null, businessName: null, businessAccountNumber: null,

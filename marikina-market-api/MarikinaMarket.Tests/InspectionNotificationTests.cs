@@ -59,7 +59,7 @@ public class InspectionNotificationTests
     [Fact]
     public async Task Disabled_community_service_is_rejected_before_evidence_upload()
     {
-        using var fixture = new Fixture { HighSeverity = true, AllowCommunityService = false };
+        using var fixture = new Fixture { AdditionalPenalty = AdditionalPenalty.ClosureRevocation, AllowCommunityService = false };
         var request = fixture.Request(ViolationType.Ticket);
         request.PenaltyType = PenaltyType.CommunityService;
         request.CommunityServiceHours = 3;
@@ -561,7 +561,6 @@ public class InspectionNotificationTests
         public TicketService Service { get; }
         public Ticket? CreatedTicket;
         public bool Committed, RolledBack, FailPush, FailNotificationSave, FailConcurrentSave;
-        public bool HighSeverity;
         public bool WarningEligible = true;
         public bool AllowBloodDonation = true, AllowCommunityService = true;
         public FineKind FineKind;
@@ -569,7 +568,6 @@ public class InspectionNotificationTests
         public string? PenaltyTerms;
         public int OffenseCount;
         public int TierOffense = 1;
-        public bool MissingSeverity;
         public bool AdditionalOrdinance;
         public decimal FixedAmount = 500m;
         public AdditionalPenalty AdditionalPenalty;
@@ -700,7 +698,6 @@ public class InspectionNotificationTests
             var values = new List<OrdinanceOffenseSummary>
             {
                 new() { OrdinanceId = 1, OrdinanceNo = "011", Series = "2014", Section = "12", Title = "Market ID",
-                    Severity = MissingSeverity ? null : HighSeverity ? Severity.High : Severity.Minor,
                     WarningEligible = WarningEligible, OffenseCount = OffenseCount,
                     Category = ViolationCategory.Licensing, PenaltyTiers = Tiers ?? [new() { OffenseNumber = TierOffense,
                         FineKind = FineKind, PenaltyAmount = FineKind == FineKind.Fixed ? FixedAmount : null,
@@ -708,7 +705,7 @@ public class InspectionNotificationTests
                         AllowBloodDonation = AllowBloodDonation, AllowCommunityService = AllowCommunityService }] }
             };
             if (AdditionalOrdinance) values.Add(new() { OrdinanceId = 2, OrdinanceNo = "011", Section = "13", Title = "Public places",
-                Severity = Severity.Minor, PenaltyTiers = [new() { OffenseNumber = 1, PenaltyAmount = 200m }] });
+                PenaltyTiers = [new() { OffenseNumber = 1, PenaltyAmount = 200m }] });
             return values;
         }
         private Task<Ticket> AddTicket(Ticket ticket) { ticket.Id = 11; ticket.Version = 7; CreatedTicket = ticket; return Task.FromResult(ticket); }

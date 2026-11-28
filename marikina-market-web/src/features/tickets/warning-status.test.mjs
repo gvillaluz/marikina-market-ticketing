@@ -75,7 +75,7 @@ const detail = { enforcerFirstName: 'Ramon', enforcerLastName: 'Santos', marketS
   ticketEvidences: [], ticketReceipts: [], proofUrls: [], communityServiceLogs: [], communityServiceHours: null, hoursCompleted: 0,
   personId: null, version: 7 };
 const warning = { ...detail, ticketId: 12, type: 'Warning', controlNumber: 'WRN-0012', status: null, penaltyType: null };
-const ticket = { ...detail, ticketId: 11, type: 'Ticket', controlNumber: '000456', status: 'Pending', severity: 'Minor', penaltyType: 'CashFine' };
+const ticket = { ...detail, ticketId: 11, type: 'Ticket', controlNumber: '000456', status: 'Pending', penaltyType: 'CashFine' };
 
 test('a warning shows no status and no Change Status button', () => {
   const html = renderPage(warning);

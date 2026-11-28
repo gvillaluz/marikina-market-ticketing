@@ -53,8 +53,8 @@ const headers = html => [...html.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map(m =
 const snapshot = { businessAccountNumber: 'BA-2024-0117', businessName: 'Nena Fresh Fish', registeredOwnerName: 'Nena Dela Cruz', businessType: 'Public', stallNumber: 'F-14', marketSectionName: 'Fish Section', businessAddress: 'Stall F-14, Marikina Public Market' };
 const common = { enforcerId: 3, enforcerFirstName: 'Ramon', enforcerLastName: 'Santos', vendorId: 0, vendorFirstName: '', vendorLastName: '', stallNumber: 'F-14', marketSectionId: 2, marketSectionName: 'Fish Section', status: 'Pending', issuedAt: '2026-10-30T02:15:00Z' };
 // The current registry owner differs from the ticket-day snapshot to prove the table shows the snapshot.
-const ticket = { ...common, id: 41, controlNumber: '000041', paperReference: 'MPM-0041', businessSnapshot: snapshot, paperViolatorName: 'Jun Reyes', registeredOwnerName: 'Later Owner', severity: 'Minor', penaltyType: 'CashFine' };
-const legacyTicket = { ...common, id: 7, controlNumber: '000007', paperReference: null, businessSnapshot: null, paperViolatorName: null, registeredOwnerName: null, severity: 'Minor', penaltyType: 'CashFine' };
+const ticket = { ...common, id: 41, controlNumber: '000041', paperReference: 'MPM-0041', businessSnapshot: snapshot, paperViolatorName: 'Jun Reyes', registeredOwnerName: 'Later Owner', penaltyType: 'CashFine' };
+const legacyTicket = { ...common, id: 7, controlNumber: '000007', paperReference: null, businessSnapshot: null, paperViolatorName: null, registeredOwnerName: null, penaltyType: 'CashFine' };
 const unavailable = 'Historical business details unavailable.';
 
 test('ticket list shows the business with its owner in one column, and the violator in its own', () => {

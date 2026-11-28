@@ -411,7 +411,6 @@ namespace MarikinaMarket.API.Application.Services
                     SpecificCategory = ordinance.SpecificCategory,
                     OffenseNumber = offenseNumber,
                     PaymentAmount = fineKind == FineKind.Fixed ? applicableTier?.PenaltyAmount : null,
-                    Severity = ordinance.Severity,
                     SeverityLevel = applicableTier?.SeverityLevel,
                     FineKind = fineKind,
                     MinimumFine = fineKind == FineKind.UpTo ? 100m : null,
@@ -427,9 +426,8 @@ namespace MarikinaMarket.API.Application.Services
 
             return new FineSummaryResponse
             {
-                TotalPaymentAmount = items.All(item => item.PaymentAmount.HasValue && item.Severity.HasValue)
+                TotalPaymentAmount = items.All(item => item.PaymentAmount.HasValue)
                     ? items.Where(item => item.IsDuplicate != true).Sum(item => item.PaymentAmount!.Value) : null,
-                HighestSeverity = items.All(item => item.Severity.HasValue) ? items.Max(item => item.Severity) : null,
                 SeverityLevel = items.All(item => item.SeverityLevel.HasValue) ? items.Max(item => item.SeverityLevel) : null,
                 AllowBloodDonation = items.Count > 0 && items.All(item => item.AllowBloodDonation),
                 AllowCommunityService = items.Count > 0 && items.All(item => item.AllowCommunityService),
@@ -453,8 +451,6 @@ namespace MarikinaMarket.API.Application.Services
                     throw new ValidationException($"Enter a paper-assessed fine from 100 to {item.MaximumFine} with at most two decimal places.");
                 item.PaymentAmount = assessment.AssessedAmount;
             }
-            if (calculation.Breakdown.Any(item => !item.Severity.HasValue))
-                throw new ValidationException("An ordinance scoring classification is unconfigured. Administrator confirmation is required.");
             if (calculation.Breakdown.Any(item => item.FineKind == FineKind.Unconfirmed))
                 throw new ValidationException("A confirmed penalty rule is required before assessment. Review the displayed penalty terms.");
             if (calculation.Breakdown.Any(item => !item.PaymentAmount.HasValue))
@@ -608,7 +604,6 @@ namespace MarikinaMarket.API.Application.Services
                         Status = null,
                         Description = request.Description,
                         TotalPaymentAmount = null,
-                        HighestSeverity = null,
                         PenaltyType = null,
                         CommunityServiceHours = null,
                         ProofUrls = [],
@@ -697,7 +692,6 @@ namespace MarikinaMarket.API.Application.Services
                         BusinessName = vendor?.BusinessName,
                         EnforcerId = newWarningTicket.EnforcerId,
                         Type = newWarningTicket.Type,
-                        Severity = null,
                         OrdinanceNames = ordinanceWithTiers.Select(o => $"Ord No. {o.OrdinanceNo}, Series of {o.Series}").ToList(),
                         Status = newWarningTicket!.Status,
                         IssuedAt = newWarningTicket.IssuedAt,
@@ -752,7 +746,6 @@ namespace MarikinaMarket.API.Application.Services
                     Status = TicketStatus.Pending,
                     Description = request.Description,
                     TotalPaymentAmount = isCashFine ? ordinanceFineSummary.TotalPaymentAmount : null,
-                    HighestSeverity = ordinanceFineSummary.HighestSeverity,
                     SeverityLevel = ordinanceFineSummary.SeverityLevel,
                     PenaltyType = request.PenaltyType,
                     CommunityServiceHours = request.CommunityServiceHours,
@@ -847,7 +840,6 @@ namespace MarikinaMarket.API.Application.Services
                     BusinessName = vendor?.BusinessName,
                     EnforcerId = newTicket.EnforcerId,
                     Type = newTicket.Type,
-                    Severity = newTicket.HighestSeverity,
                     SeverityLevel = newTicket.SeverityLevel,
                     OrdinanceNames = ordinanceWithTiers.Select(o => $"Ord No. {o.OrdinanceNo}, Series of {o.Series}").ToList(),
                     Status = newTicket.Status,
@@ -992,7 +984,6 @@ namespace MarikinaMarket.API.Application.Services
                 EnforcerId = t.EnforcerId,
                 Type = t.Type,
                 Status = t.Status,
-                Severity = t.Severity,
                 SeverityLevel = t.SeverityLevel,
                 OrdinanceNames = t.Ordinances,
                 IssuedAt = t.IssuedAt,
@@ -1613,7 +1604,6 @@ namespace MarikinaMarket.API.Application.Services
                 MarketSectionId = t.MarketSectionId,
                 MarketSectionName = t.MarketSectionName,
                 Status = t.Status,
-                Severity = t.Severity,
                 SeverityLevel = t.SeverityLevel,
                 PenaltyType = t.PenaltyType,
                 IssuedAt = t.IssuedAt

@@ -11,16 +11,16 @@ namespace MarikinaMarket.Tests;
 public class OrdinancePenaltyMigrationTests
 {
     [Fact]
-    public void Model_has_ordinance_classification_and_recovery_only_legacy_tier_severity()
+    public void Model_has_no_old_severity_on_ordinances_offence_rules_or_tickets()
     {
         using var context = Context();
         Assert.False(context.Database.HasPendingModelChanges());
         var ordinance = context.Model.FindEntityType(typeof(Ordinance))!;
-        Assert.True(ordinance.FindProperty("Severity")!.IsNullable);
+        Assert.Null(ordinance.FindProperty("Severity"));
         var tier = context.Model.FindEntityType(typeof(OrdinancePenaltyTier))!;
         Assert.Null(tier.FindProperty("Severity"));
-        Assert.True(tier.FindProperty("LegacySeverity")!.IsShadowProperty());
-        Assert.True(tier.FindProperty("LegacySeverity")!.IsNullable);
+        Assert.Null(tier.FindProperty("LegacySeverity"));
+        Assert.Null(context.Model.FindEntityType(typeof(Ticket))!.FindProperty("HighestSeverity"));
         Assert.True(tier.FindProperty("PenaltyAmount")!.IsNullable);
         Assert.Equal(1000, tier.FindProperty("PenaltyTerms")!.GetMaxLength());
     }
@@ -52,6 +52,18 @@ public class OrdinancePenaltyMigrationTests
         Assert.Contains("severity IS NULL", rollback);
         Assert.Contains("fine_kind <> 'Fixed'", rollback);
         Assert.Contains("IS DISTINCT FROM", rollback);
+    }
+
+    [Fact]
+    public void Removing_the_old_severity_drops_exactly_its_three_columns()
+    {
+        using var context = Context();
+        var assembly = context.GetService<IMigrationsAssembly>();
+        var entry = assembly.Migrations.Single(pair => pair.Key == "20261128160000_RemoveOldSeverity");
+        var migration = assembly.CreateMigration(entry.Value, context.Database.ProviderName!);
+        var dropped = migration.UpOperations.Select(operation => Assert.IsType<DropColumnOperation>(operation))
+            .Select(operation => $"{operation.Table}.{operation.Name}").Order();
+        Assert.Equal(["ordinance_penalty_tiers.severity", "ordinances.severity", "tickets.highest_severity"], dropped);
     }
 
     private static AppDbContext Context() => new(new DbContextOptionsBuilder<AppDbContext>()

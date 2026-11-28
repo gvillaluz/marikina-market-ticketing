@@ -14,7 +14,6 @@ namespace MarikinaMarket.API.Application.DTOs.Ordinance.Response
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
         public bool IsActive { get; set; }
-        public Severity? Severity { get; set; }
         public bool WarningEligible { get; set; }
         public List<OrdinancePenaltyTierResponse> PenaltyTiers { get; set; } = [];
         public int PenaltyTierCount { get; set; }

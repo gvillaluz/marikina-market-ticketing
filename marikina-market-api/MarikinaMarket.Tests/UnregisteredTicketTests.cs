@@ -184,7 +184,7 @@ public class UnregisteredTicketTests
                 HouseNumber = "1", Street = "Synthetic St", Barangay = "Synthetic", City = "Marikina"
             },
             Type = ViolationType.Ticket, Status = TicketStatus.Pending, Description = "Synthetic",
-            TotalPaymentAmount = 500m, HighestSeverity = Severity.Minor, PenaltyType = PenaltyType.CommunityService,
+            TotalPaymentAmount = 500m, PenaltyType = PenaltyType.CommunityService,
             CommunityServiceHours = 3, IssuedAt = now.AddDays(-1), UpdatedAt = now.AddDays(-1)
         };
         ticket.TicketViolations.Add(new TicketViolation

@@ -14,7 +14,7 @@ namespace MarikinaMarket.Tests;
 public class OrdinancePenaltyConfigurationTests
 {
     [Fact]
-    public async Task Scoring_severity_and_warning_permission_belong_to_ordinance_not_tiers()
+    public async Task Warning_permission_belongs_to_ordinance_and_old_severity_is_ignored_and_never_returned()
     {
         await using var host = await OrdinanceManagementAccessHost.Create();
         using var create = await host.Send(HttpMethod.Post, "/api/ordinance", "AdminOfficer", new
@@ -26,10 +26,11 @@ public class OrdinancePenaltyConfigurationTests
         });
         Assert.Equal(HttpStatusCode.Created, create.StatusCode);
         var saved = await create.Content.ReadFromJsonAsync<JsonElement>();
-        Assert.Equal("High", saved.GetProperty("severity").GetString());
+        Assert.False(saved.TryGetProperty("severity", out _));
         Assert.True(saved.GetProperty("warning_eligible").GetBoolean());
         using var detail = await host.Send(HttpMethod.Get, $"/api/ordinance/{saved.GetProperty("id").GetInt32()}", "AdminOfficer");
         var loaded = await detail.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.False(loaded.TryGetProperty("severity", out _));
         var tier = loaded.GetProperty("penalty_tiers")[0];
         Assert.Equal("UpTo", tier.GetProperty("fine_kind").GetString());
         Assert.Equal(100m, tier.GetProperty("minimum_fine").GetDecimal());
@@ -41,6 +42,7 @@ public class OrdinancePenaltyConfigurationTests
         var item = (await catalog.Content.ReadFromJsonAsync<JsonElement>()).EnumerateArray()
             .Single(value => value.GetProperty("id").GetInt32() == saved.GetProperty("id").GetInt32());
         Assert.Single(item.GetProperty("penalty_tiers").EnumerateArray());
+        Assert.False(item.TryGetProperty("severity", out _));
     }
 
     [Fact]
@@ -50,7 +52,7 @@ public class OrdinancePenaltyConfigurationTests
         object Body(string penalty) => new
         {
             ordinance_number = "11", series = "2014", section = "44", title = "Stall award",
-            category = "Obstruction", severity = "High",
+            category = "Obstruction",
             penalty_tiers = new[] { new { offense_number = 1, fine_kind = "Fixed", penalty_amount = 1000, additional_penalty = penalty } }
         };
         async Task<JsonElement> Tier(int id)
@@ -80,7 +82,7 @@ public class OrdinancePenaltyConfigurationTests
         using var create = await host.Send(HttpMethod.Post, "/api/ordinance", "AdminOfficer", new
         {
             ordinance_number = "11", series = "2014", section = "44", title = "Stall award",
-            category = "Obstruction", severity = "High",
+            category = "Obstruction",
             penalty_tiers = new[] { new { offense_number = 1, fine_kind = "Fixed", penalty_amount = 1000, additional_penalty = "Death" } }
         });
         Assert.Equal(HttpStatusCode.BadRequest, create.StatusCode);
@@ -91,8 +93,6 @@ public class OrdinancePenaltyConfigurationTests
 
     [Theory]
     [InlineData("unknown-additional-penalty")]
-    [InlineData("missing-severity")]
-    [InlineData("unknown-severity")]
     [InlineData("small-cap")]
     [InlineData("imprecise-cap")]
     [InlineData("later-blood")]
@@ -109,12 +109,10 @@ public class OrdinancePenaltyConfigurationTests
         var service = new OrdinanceService(repository, DispatchProxy.Create<IUnitOfWork, OrdinanceNumberBoundary>());
         var tier = new SavePenaltyTierRequest { OffenseNumber = 1, FineKind = FineKind.UpTo, MaximumFine = 1000m };
         var request = new SaveOrdinanceRequest { OrdinanceNumber = "11", Series = "2014", Section = "53", Title = "Public places",
-            Category = ViolationCategory.Obstruction, Severity = Severity.High, PenaltyTiers = [tier] };
+            Category = ViolationCategory.Obstruction, PenaltyTiers = [tier] };
         switch (invalid)
         {
             case "unknown-additional-penalty": tier.AdditionalPenalty = (AdditionalPenalty)99; break;
-            case "missing-severity": request.Severity = null; break;
-            case "unknown-severity": request.Severity = (Severity)999; break;
             case "small-cap": tier.MaximumFine = 99.99m; break;
             case "imprecise-cap": tier.MaximumFine = 1000.001m; break;
             case "later-blood": tier.OffenseNumber = 2; tier.AllowBloodDonation = true; break;

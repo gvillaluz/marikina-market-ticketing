@@ -32,7 +32,6 @@ namespace MarikinaMarket.API.Infrastructure.Persistence.Configurations
 
             builder.Property(x => x.Category)
                 .HasConversion<string>();
-            builder.Property(x => x.Severity).HasConversion<string>();
 
             builder.Property(x => x.CreatedAt)
                 .HasDefaultValueSql("timezone('utc', now())");

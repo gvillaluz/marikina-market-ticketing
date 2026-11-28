@@ -122,7 +122,7 @@ public class OrdinanceIdentityCategoryTests
     private static SaveOrdinanceRequest Request() => new()
     {
         OrdinanceNumber = "11", Series = "2014", Section = "53", Title = "Public places",
-        Category = ViolationCategory.Obstruction, Severity = Severity.Minor,
+        Category = ViolationCategory.Obstruction,
         PenaltyTiers = [new() { OffenseNumber = 1, FineKind = FineKind.Fixed, PenaltyAmount = 500m }]
     };
 

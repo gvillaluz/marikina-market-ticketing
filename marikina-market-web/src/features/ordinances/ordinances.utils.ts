@@ -1,10 +1,8 @@
-import type { Severity } from "@/api/types/common.types";
 import type { TicketCategories } from "@/api/types/ticket.types";
 import { ApiRequestError } from "@/utils/apiErrors";
 import {
   CATEGORY_OPTIONS,
   CATEGORY_VALUES,
-  SEVERITY_OPTIONS,
   FINE_KIND_OPTIONS,
   ADDITIONAL_PENALTY_OPTIONS,
 } from "./ordinances.constants";
@@ -26,10 +24,6 @@ import type {
 
 export function isCategory(value: unknown): value is TicketCategories {
   return CATEGORY_OPTIONS.some((option) => option.value === value);
-}
-
-export function isSeverity(value: unknown): value is Severity {
-  return SEVERITY_OPTIONS.some((option) => option.value === value);
 }
 
 export function isFineKind(value: unknown): value is FineKind {
@@ -78,15 +72,6 @@ export function normalizeCategory(value: unknown): TicketCategories {
   return category as TicketCategories;
 }
 
-export function normalizeSeverity(value: unknown): Severity {
-  const severity =
-    typeof value === "number" && Number.isInteger(value)
-      ? SEVERITY_OPTIONS[value]?.value
-      : value;
-  if (!isSeverity(severity)) throw new ApiRequestError();
-  return severity;
-}
-
 export function normalizeOrdinance(
   item: OrdinanceSummaryResponse,
 ): OrdinanceSummary {
@@ -94,7 +79,6 @@ export function normalizeOrdinance(
   return {
     ...item,
     category: normalizeCategory(item.category),
-    severity: item.severity == null ? null : normalizeSeverity(item.severity),
   };
 }
 
@@ -134,7 +118,6 @@ export function hasDraftChanges(
           : "",
       title: text(value.fields.title),
       category: isCategory(value.fields.category) ? value.fields.category : "",
-      severity: isSeverity(value.fields.severity) ? value.fields.severity : "",
       warningEligible: value.fields.warningEligible,
     },
     tiers: value.tiers.map((tier) => ({
@@ -160,7 +143,6 @@ export function emptyOrdinanceFields(): OrdinanceFields {
     specificCategory: "",
     title: "",
     category: "",
-    severity: "",
     warningEligible: false,
   };
 }
@@ -209,7 +191,6 @@ export function validateOrdinance(
     if (typeof fields[name] === "string" && fields[name].trim().length > limit)
       fieldErrors[name] = `${label} must not exceed ${limit} characters.`;
   if (!isCategory(fields.category)) fieldErrors.category = "Select a category.";
-  if (!isSeverity(fields.severity)) fieldErrors.severity = "Select a scoring severity.";
   if (typeof fields.warningEligible !== "boolean") fieldErrors.warningEligible = "Confirm warning eligibility.";
   if (fields.category === "Others") {
     if (
@@ -251,7 +232,7 @@ export function buildOrdinanceRequest(
   fields: OrdinanceFields,
   tiers: DraftPenaltyTier[],
 ): SaveOrdinanceRequest | null {
-  if (!validateOrdinance(fields, tiers).isValid || !isCategory(fields.category) || !isSeverity(fields.severity))
+  if (!validateOrdinance(fields, tiers).isValid || !isCategory(fields.category))
     return null;
   const penaltyTiers: SaveOrdinanceRequest["penaltyTiers"] = [];
   for (const [index, tier] of tiers.entries()) {
@@ -275,7 +256,6 @@ export function buildOrdinanceRequest(
       fields.category === "Others" ? fields.specificCategory.trim() : null,
     title: fields.title.trim(),
     category: fields.category,
-    severity: fields.severity,
     warningEligible: fields.warningEligible,
     penaltyTiers,
   };

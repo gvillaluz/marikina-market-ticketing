@@ -645,10 +645,6 @@ namespace MarikinaMarket.API.Infrastructure.Migrations
                         .HasColumnType("text")
                         .HasColumnName("series");
 
-                    b.Property<string>("Severity")
-                        .HasColumnType("text")
-                        .HasColumnName("severity");
-
                     b.Property<string>("SpecificCategory")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
@@ -705,10 +701,6 @@ namespace MarikinaMarket.API.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("fine_kind");
-
-                    b.Property<string>("LegacySeverity")
-                        .HasColumnType("text")
-                        .HasColumnName("severity");
 
                     b.Property<decimal?>("MaximumFine")
                         .HasPrecision(18, 2)
@@ -1192,10 +1184,6 @@ namespace MarikinaMarket.API.Infrastructure.Migrations
                     b.Property<int>("EnforcerId")
                         .HasColumnType("integer")
                         .HasColumnName("enforcer_id");
-
-                    b.Property<string>("HighestSeverity")
-                        .HasColumnType("text")
-                        .HasColumnName("highest_severity");
 
                     b.Property<string>("IssuePlace")
                         .HasMaxLength(500)

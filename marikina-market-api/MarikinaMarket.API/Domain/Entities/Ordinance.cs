@@ -11,7 +11,6 @@ namespace MarikinaMarket.API.Domain.Entities
         public required string Title { get; set; }
         public ViolationCategory Category { get; set; }
         public string? SpecificCategory { get; set; }
-        public Severity? Severity { get; set; }
         public bool WarningEligible { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime UpdatedAt { get; set; }

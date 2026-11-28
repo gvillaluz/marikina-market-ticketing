@@ -11,7 +11,6 @@ export interface BusinessSnapshot {
 import type {
   OffenseLevel,
   RecordStatus,
-  Severity,
   UserRole,
 } from "./common.types";
 
@@ -57,7 +56,6 @@ export interface ViolationLine {
 }
 
 export interface PenaltyDetails {
-  severity: Severity;
   penaltyType: string;
   dueDate: string;
   totalFineDue: number;

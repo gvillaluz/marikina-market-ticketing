@@ -2,8 +2,6 @@ import type { TicketCategories, TicketDetail, TicketType } from "@/api/types/tic
 import type { VendorCategory } from "@/api/types/vendor.types";
 import type { RecordStatus, Status } from "@/api/types/common.types";
 
-type TicketSeverity = "low" | "medium" | "high" | "critical";
-
 /** Barangays of Marikina City. */
 export const MARIKINA_BARANGAYS = [
   "Barangka",
@@ -37,13 +35,6 @@ export const TICKET_TYPES: TicketType[] = [
   "complaint",
   "inspection",
   "renewal",
-];
-
-export const TICKET_SEVERITIES: TicketSeverity[] = [
-  "low",
-  "medium",
-  "high",
-  "critical",
 ];
 
 export const STATUS_LABELS: Record<Status, string> = {
@@ -109,13 +100,6 @@ export const TICKET_TYPE_LABELS: Record<TicketType, string> = {
   complaint: "Complaint",
   inspection: "Inspection",
   renewal: "Renewal",
-};
-
-export const SEVERITY_LABELS: Record<TicketSeverity, string> = {
-  low: "Low",
-  medium: "Medium",
-  high: "High",
-  critical: "Critical",
 };
 
 export const CATEGORY_LABELS: Record<VendorCategory, string> = {

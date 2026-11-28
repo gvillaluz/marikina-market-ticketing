@@ -27,7 +27,6 @@ public class SeverityLevelTests
         var summary = await fixture.Service.GetPersonFineSummaryAsync([1], 31);
         Assert.Equal(level, Assert.Single(summary.Breakdown).SeverityLevel);
         Assert.Equal(level, summary.SeverityLevel);
-        Assert.Equal(Severity.Minor, summary.HighestSeverity);
     }
 
     [Fact]
@@ -44,7 +43,6 @@ public class SeverityLevelTests
         var created = await fixture.Service.CreateTicketAsync(submit);
         Assert.Equal(4, fixture.CreatedTicket!.SeverityLevel);
         Assert.Equal(4, created.SeverityLevel);
-        Assert.Equal(Severity.Minor, fixture.CreatedTicket.HighestSeverity);
     }
 
     [Theory]
@@ -101,13 +99,13 @@ public class SeverityLevelTests
     }
 
     [Fact]
-    public async Task Ordinance_responses_carry_additional_penalty_and_level_beside_old_severity()
+    public async Task Ordinance_responses_carry_additional_penalty_and_level_and_no_old_severity()
     {
         await using var host = await OrdinanceManagementAccessHost.Create();
         using var create = await host.Send(HttpMethod.Post, "/api/ordinance", "AdminOfficer", new
         {
             ordinance_number = "11", series = "2014", section = "53", title = "Public places",
-            category = "Obstruction", severity = "High", warning_eligible = false,
+            category = "Obstruction", warning_eligible = false,
             penalty_tiers = new[] { new { offense_number = 1, fine_kind = "UpTo", maximum_fine = 1000,
                 penalty_terms = "Up to PHP 1,000", allow_blood_donation = false, allow_community_service = false } }
         });
@@ -119,7 +117,7 @@ public class SeverityLevelTests
         var listed = (await catalog.Content.ReadFromJsonAsync<JsonElement>()).EnumerateArray().Single(o => o.GetProperty("id").GetInt32() == id);
         foreach (var ordinance in new[] { loaded, listed })
         {
-            Assert.Equal("High", ordinance.GetProperty("severity").GetString());
+            Assert.False(ordinance.TryGetProperty("severity", out _));
             var tier = ordinance.GetProperty("penalty_tiers")[0];
             Assert.Equal("None", tier.GetProperty("additional_penalty").GetString());
             Assert.Equal(1, tier.GetProperty("severity_level").GetInt32()); // up to ₱1,000 → 1
