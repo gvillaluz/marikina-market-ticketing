@@ -1,4 +1,3 @@
-import type { Severity } from "./common.types";
 import type { TicketCategories } from "./ticket.types";
 
 export interface OrdinanceSummaryResponse {
@@ -12,7 +11,6 @@ export interface OrdinanceSummaryResponse {
   createdAt: string;
   updatedAt: string;
   isActive: boolean;
-  severity: Severity | number | null;
   warningEligible: boolean;
   penaltyTierCount: number;
 }
@@ -61,7 +59,6 @@ export interface SaveOrdinanceRequest {
   specificCategory: string | null;
   category: TicketCategories;
   title: string;
-  severity: Severity;
   warningEligible: boolean;
   penaltyTiers: SavePenaltyTierRequest[];
 }

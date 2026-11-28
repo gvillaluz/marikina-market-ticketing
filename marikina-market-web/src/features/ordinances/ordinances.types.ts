@@ -1,11 +1,9 @@
-import type { Severity } from '@/api/types/common.types';
 import type { TicketCategories } from '@/api/types/ticket.types';
 
 import type { AdditionalPenalty, FineKind, OrdinanceSummaryResponse } from '@/api/types/ordinance.types';
 
-export interface OrdinanceSummary extends Omit<OrdinanceSummaryResponse, 'category' | 'severity'> {
+export interface OrdinanceSummary extends Omit<OrdinanceSummaryResponse, 'category'> {
   category: TicketCategories;
-  severity: Severity | null;
 }
 
 export interface OrdinanceFields {
@@ -15,7 +13,6 @@ export interface OrdinanceFields {
   specificCategory: string;
   title: string;
   category: TicketCategories | '';
-  severity: Severity | '';
   warningEligible: boolean;
 }
 

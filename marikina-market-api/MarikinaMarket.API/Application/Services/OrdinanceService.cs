@@ -59,7 +59,7 @@ namespace MarikinaMarket.API.Application.Services
                     Section = request.Section.Trim(),
                     Title = request.Title.Trim(),
                     Category = request.Category,
-                    Severity = request.Severity, WarningEligible = request.WarningEligible,
+                    WarningEligible = request.WarningEligible,
                     SpecificCategory = request.Category == ViolationCategory.Others ? request.SpecificCategory!.Trim() : null,
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow,
@@ -99,7 +99,6 @@ namespace MarikinaMarket.API.Application.Services
                 if (ordinance.Title != request.Title.Trim()) ordinance.Title = request.Title.Trim();
                 if (ordinance.Category != request.Category) ordinance.Category = request.Category;
                 ordinance.SpecificCategory = request.Category == ViolationCategory.Others ? request.SpecificCategory!.Trim() : null;
-                ordinance.Severity = request.Severity;
                 ordinance.WarningEligible = request.WarningEligible;
 
                 await ReconcileTiersAsync(ordinance, request.PenaltyTiers);
@@ -169,8 +168,6 @@ namespace MarikinaMarket.API.Application.Services
                 throw new InvalidRequestException("Invalid ordinance category.");
             if (request.Category == ViolationCategory.Others)
                 ValidateText(request.SpecificCategory, "Specific category", 100);
-            if (!request.Severity.HasValue || !Enum.IsDefined(request.Severity.Value))
-                throw new InvalidRequestException("A valid ordinance scoring severity is required.");
             if (request.PenaltyTiers is null || request.PenaltyTiers.Count == 0)
                 throw new InvalidRequestException("At least one penalty tier is required.");
 
@@ -252,7 +249,6 @@ namespace MarikinaMarket.API.Application.Services
             response.CreatedAt = ordinance.CreatedAt;
             response.UpdatedAt = ordinance.UpdatedAt;
             response.IsActive = ordinance.IsActive;
-            response.Severity = ordinance.Severity;
             response.WarningEligible = ordinance.WarningEligible;
             response.PenaltyTiers = ordinance.PenaltyTiers.OrderBy(t => t.OffenseNumber).Select(t => new OrdinancePenaltyTierResponse
             {

@@ -10,7 +10,6 @@ namespace MarikinaMarket.API.Application.DTOs.Ordinance.Request
         public required ViolationCategory Category { get; set; }
         public string? SpecificCategory { get; set; }
         public required string Title { get; set; }
-        public required Severity? Severity { get; set; }
         public bool WarningEligible { get; set; }
         public required List<SavePenaltyTierRequest> PenaltyTiers { get; set; }
     }

@@ -82,9 +82,9 @@ const OLD_LABELS = /CTRL #|System #|SYSTEM CONTROL|System control|Paper referenc
 
 const common = { enforcerId: 3, enforcerFirstName: 'Ramon', enforcerLastName: 'Santos', vendorId: 10, vendorFirstName: 'Nena', vendorLastName: 'Cruz',
   stallNumber: '12', marketSectionId: 1, marketSectionName: 'Dry Goods', status: 'Pending', issuedAt: '2026-11-01T02:00:00Z', businessSnapshot: null };
-const ticket = { ...common, id: 1, ticketId: 1, type: 'Ticket', controlNumber: '000456', paperReference: '000456', severity: 'Minor', penaltyType: 'CashFine' };
+const ticket = { ...common, id: 1, ticketId: 1, type: 'Ticket', controlNumber: '000456', paperReference: '000456', penaltyType: 'CashFine' };
 const warning = { ...common, id: 2, ticketId: 2, type: 'Warning', controlNumber: 'WRN-0011', paperReference: null };
-const legacy = { ...common, id: 3, ticketId: 3, type: 'Ticket', controlNumber: null, paperReference: null, severity: 'Minor', penaltyType: 'CashFine' };
+const legacy = { ...common, id: 3, ticketId: 3, type: 'Ticket', controlNumber: null, paperReference: null, penaltyType: 'CashFine' };
 
 test('tickets list has one control number column', async () => {
   const html = render(await component('features/tickets/components/TicketList.tsx'), { tickets: [ticket, legacy], search: '', onView: () => {} });

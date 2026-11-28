@@ -36,7 +36,6 @@ namespace MarikinaMarket.API.Domain.Entities
         public TicketStatus? Status { get; set; }
         public required string Description { get; set; }
         public decimal? TotalPaymentAmount { get; set; }
-        public Severity? HighestSeverity { get; set; }
         public int? SeverityLevel { get; set; }
         public PenaltyType? PenaltyType { get; set; }
         public int? CommunityServiceHours { get; set; }

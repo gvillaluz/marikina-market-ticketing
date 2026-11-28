@@ -1,4 +1,3 @@
-import type { Severity } from '@/api/types/common.types';
 import type { TicketCategories } from '@/api/types/ticket.types';
 import type { AdditionalPenalty, FineKind } from '@/api/types/ordinance.types';
 
@@ -17,12 +16,6 @@ export const CATEGORY_OPTIONS: readonly { value: TicketCategories; label: string
 export const CATEGORY_VALUES: readonly TicketCategories[] = [
   'Traffic', 'Obstruction', 'Sanitation', 'Licensing', 'Noise', 'WeightMeasures',
   'DressCode', 'IllegalVendor', 'NonSmoking', 'Others',
-];
-
-export const SEVERITY_OPTIONS: readonly { value: Severity; label: string; }[] = [
-  { value: 'Minor', label: 'Minor' },
-  { value: 'Moderate', label: 'Moderate' },
-  { value: 'High', label: 'High' },
 ];
 
 export const FINE_KIND_OPTIONS: readonly { value: FineKind; label: string; }[] = [

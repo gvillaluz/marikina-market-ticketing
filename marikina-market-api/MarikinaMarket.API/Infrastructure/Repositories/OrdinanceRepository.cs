@@ -28,7 +28,7 @@ namespace MarikinaMarket.API.Infrastructure.Repositories
                     Section = o.Section, SpecificCategory = o.SpecificCategory,
                     Title = o.Title,
                     Category = o.Category,
-                    Severity = o.Severity, WarningEligible = o.WarningEligible,
+                    WarningEligible = o.WarningEligible,
                     PenaltyTiers = o.PenaltyTiers
                         .Select(pt => new PenaltyTierSummary
                         {
@@ -62,7 +62,7 @@ namespace MarikinaMarket.API.Infrastructure.Repositories
                 {
                     OrdinanceId = o.Id, OrdinanceNo = o.OrdinanceNo, Series = o.Series,
                     Section = o.Section, SpecificCategory = o.SpecificCategory, Title = o.Title, Category = o.Category,
-                    Severity = o.Severity, WarningEligible = o.WarningEligible,
+                    WarningEligible = o.WarningEligible,
                     PenaltyTiers = o.PenaltyTiers.Select(pt => new PenaltyTierSummary
                     {
                         OrdinanceId = pt.OrdinanceId, OffenseNumber = pt.OffenseNumber,

@@ -66,4 +66,3 @@ export type RecordStatus =
 
 export type OffenseLevel = "1st offense" | "2nd offense" | "3rd offense";
 
-export type Severity = "Minor" | "Moderate" | "High";

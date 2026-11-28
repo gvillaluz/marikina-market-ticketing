@@ -62,9 +62,6 @@ namespace MarikinaMarket.API.Infrastructure.Persistence.Configurations
             builder.Property(x => x.ProofUrls)
                 .HasColumnType("text[]");
 
-            builder.Property(x => x.HighestSeverity)
-                .HasConversion<string>();
-
             builder.Property(t => t.Status)
                 .HasConversion<string>();
 

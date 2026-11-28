@@ -410,7 +410,7 @@ test("ticket and inspection exports keep name and owner apart, while the screen 
   const { INSPECTION_COLUMNS } = load("features/inspections/inspections.utils.ts");
   const row = {
     id: 1, ticketId: 1, controlNumber: "000001", enforcerFirstName: "Ramon", enforcerLastName: "Santos",
-    vendorId: null, marketSectionName: "Fish Section", status: "Pending", severity: "Minor",
+    vendorId: null, marketSectionName: "Fish Section", status: "Pending",
     penaltyType: "CashFine", type: "Ticket", paperViolatorName: "Jun Reyes", issuedAt: "2026-11-10T03:00:00Z",
   };
   const ticketHtml = renderToStaticMarkup(React.createElement(TicketList, { tickets: [row], search: "", onView() {} }));

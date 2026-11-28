@@ -16,7 +16,6 @@ import {
   emptyOrdinanceFields,
   hasDraftChanges,
   isCategory,
-  isSeverity,
   isFineKind,
   isAdditionalPenalty,
   normalizeOrdinance,
@@ -42,7 +41,6 @@ function fieldsFrom(item: OrdinanceSummary): OrdinanceFields {
     specificCategory: item.specificCategory ?? "",
     title: item.title,
     category: isCategory(item.category) ? item.category : "",
-    severity: item.severity ?? "",
     warningEligible: item.warningEligible,
   };
 }
@@ -272,8 +270,6 @@ export function useOrdinanceEditor() {
         if (name === "warningEligible")
           return { ...current, warningEligible: value === true };
         if (typeof value !== "string") return current;
-        if (name === "severity")
-          return { ...current, severity: isSeverity(value) ? value : "" };
         return name === "category"
           ? {
               ...current,
@@ -360,7 +356,6 @@ export function useOrdinanceEditor() {
           title: true,
           category: true,
           specificCategory: true,
-          severity: true,
         });
         setTierTouched(
           Object.fromEntries(

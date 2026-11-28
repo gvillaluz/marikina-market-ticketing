@@ -1,6 +1,6 @@
 import { Info } from "lucide-react";
 import type { useOrdinanceEditor } from "../hooks/useOrdinanceEditor";
-import { CATEGORY_OPTIONS, SEVERITY_OPTIONS } from "../ordinances.constants";
+import { CATEGORY_OPTIONS } from "../ordinances.constants";
 import OrdinanceField from "./OrdinanceField";
 import OrdinanceOption from "./OrdinanceOption";
 import controls from "./OrdinanceControls.module.css";
@@ -102,17 +102,6 @@ export default function OrdinanceDetailsFields({ editor }: Props) {
           }
         />
       )}
-      <OrdinanceField
-        label="Scoring severity"
-        value={editor.fields.severity}
-        options={SEVERITY_OPTIONS}
-        placeholder="Select scoring severity"
-        disabled={editor.disabled}
-        onChange={(value) => editor.changeField("severity", value)}
-        onBlur={() => editor.touchField("severity")}
-        error={editor.touched.severity ? editor.fieldErrors.severity : undefined}
-      />
-      <p className={styles.explanation}>Severity affects compliance scoring only.</p>
       <OrdinanceOption
         label="Include in the warning ordinance list"
         checked={editor.fields.warningEligible}

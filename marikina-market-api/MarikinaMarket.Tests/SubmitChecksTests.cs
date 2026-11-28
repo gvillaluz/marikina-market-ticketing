@@ -281,7 +281,7 @@ public class SubmitChecksTests
 
         private static Ordinance Ordinance(int id, string section, string title, params decimal[] fines) => new()
         {
-            Id = id, OrdinanceNo = "011", Series = "2014", Section = section, Title = title, Severity = Severity.Minor,
+            Id = id, OrdinanceNo = "011", Series = "2014", Section = section, Title = title,
             Category = ViolationCategory.Licensing,
             PenaltyTiers = fines.Select((fine, index) => new OrdinancePenaltyTier
             {

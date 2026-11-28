@@ -84,7 +84,6 @@ const summary = {
   createdAt: "2026-01-01T00:00:00Z",
   updatedAt: "2026-01-01T00:00:00Z",
   isActive: true,
-  severity: "Minor",
   warningEligible: true,
   penaltyTierCount: 2,
 };
@@ -368,7 +367,6 @@ test("ordinance validation matches numeric number, text limits and penalty preci
     specificCategory: "",
     title: "Market sanitation",
     category: "Sanitation",
-    severity: "Minor",
     warningEligible: false,
   };
   const tiers = [fixedTier({ amount: "500.00" })];
@@ -408,7 +406,6 @@ test("AdminOfficer creation submits once and refreshes list, details and count",
     title: "Market identification",
     category: "Others",
     specificCategory: "Market identification",
-    severity: "Moderate",
   }))
     h.render().changeField(key, value);
   h.render().addTier();
@@ -494,7 +491,7 @@ test("pressing Save with missing information marks every problem instead of doin
   h.render().submit();
   await Promise.resolve();
   assert.equal(h.requests.length, 0);
-  for (const name of ["ordinanceNumber", "series", "section", "title", "category", "severity"])
+  for (const name of ["ordinanceNumber", "series", "section", "title", "category"])
     assert.equal(h.render().touched[name], true, name);
   assert.equal(h.render().error, "Add at least one penalty tier and fix any fields marked in red.");
   h.render().addTier();
@@ -546,7 +543,7 @@ test("new category choices preserve historical numeric category identities", () 
 
 test("section and specific category are validated and sent using the revised contract", () => {
   const { buildOrdinanceRequest, validateOrdinance } = load("features/ordinances/ordinances.utils.ts");
-  const fields = { ordinanceNumber: "11", series: "2014", section: " 53 ", title: "Restriction of public places", category: "Others", specificCategory: "  Public access  ", severity: "Minor", warningEligible: false };
+  const fields = { ordinanceNumber: "11", series: "2014", section: " 53 ", title: "Restriction of public places", category: "Others", specificCategory: "  Public access  ", warningEligible: false };
   const tiers = [fixedTier()];
   const request = buildOrdinanceRequest(fields, tiers);
   assert.ok(request);
@@ -651,18 +648,18 @@ test("registry rows highlight the searched number, section and title", () => {
 
 const scoringFields = {
   ordinanceNumber: "11", series: "2014", section: "53", title: "Restriction of public places",
-  category: "Obstruction", specificCategory: "", severity: "High", warningEligible: true,
+  category: "Obstruction", specificCategory: "", warningEligible: true,
 };
 const fixedTier = (changes = {}) => ({
   key: "first", fineKind: "Fixed", amount: "500", maximumFine: "", penaltyTerms: "",
   allowBloodDonation: false, allowCommunityService: false, additionalPenalty: "None", ...changes,
 });
 
-test("slice 2 saves ordinance scoring and warning settings without tier severity", () => {
+test("slice 2 saves ordinance warning settings with no severity on the ordinance or its tiers", () => {
   const { buildOrdinanceRequest } = load("features/ordinances/ordinances.utils.ts");
   const request = buildOrdinanceRequest(scoringFields, [fixedTier({ allowBloodDonation: true })]);
   assert.ok(request);
-  assert.equal(request.severity, "High");
+  assert.equal("severity" in request, false);
   assert.equal(request.warningEligible, true);
   assert.equal(request.penaltyTiers[0].fineKind, "Fixed");
   assert.equal(request.penaltyTiers[0].penaltyAmount, 500);
@@ -670,7 +667,6 @@ test("slice 2 saves ordinance scoring and warning settings without tier severity
   assert.equal(request.penaltyTiers[0].allowBloodDonation, true);
   assert.equal(request.penaltyTiers[0].allowCommunityService, false);
   assert.equal("severity" in request.penaltyTiers[0], false);
-  assert.equal(buildOrdinanceRequest({ ...scoringFields, severity: "" }, [fixedTier()]), null);
 });
 
 test("slice 2 applies the minimum only to up-to caps and preserves fixed amounts", () => {
@@ -698,25 +694,24 @@ test("slice 2 unconfirmed terms stay unassessed and require meaningful text", ()
   assert.equal(buildOrdinanceRequest(scoringFields, [{ ...tier, penaltyTerms: " " }]), null);
 });
 
-test("slice 2 rejects alternative flags on later tiers independently of severity", () => {
+test("slice 2 rejects alternative flags on later tiers", () => {
   const { buildOrdinanceRequest } = load("features/ordinances/ordinances.utils.ts");
   for (const flag of ["allowBloodDonation", "allowCommunityService"]) {
     assert.ok(buildOrdinanceRequest(scoringFields, [fixedTier({ [flag]: true })]));
     assert.equal(buildOrdinanceRequest(scoringFields, [fixedTier(), fixedTier({ key: "second", [flag]: true })]), null);
   }
-  assert.ok(buildOrdinanceRequest({ ...scoringFields, severity: "Minor", warningEligible: false }, [fixedTier()]));
+  assert.ok(buildOrdinanceRequest({ ...scoringFields, warningEligible: false }, [fixedTier()]));
 });
 
 test("slice 2 normalizes fine kinds without requiring removed tier severity", () => {
   const { normalizeOrdinanceDetails } = load("features/ordinances/ordinances.utils.ts");
   const normalized = normalizeOrdinanceDetails({
-    ...summary, severity: 2, warningEligible: true,
+    ...summary, warningEligible: true,
     penaltyTiers: [{
       id: 71, offenseNumber: 1, fineKind: 1, penaltyAmount: null, minimumFine: 100,
       maximumFine: 1000, penaltyTerms: "Up to PHP 1,000", allowBloodDonation: false, allowCommunityService: true, additionalPenalty: 2
     }]
   });
-  assert.equal(normalized.severity, "High");
   assert.equal(normalized.warningEligible, true);
   assert.equal(normalized.penaltyTiers[0].fineKind, "UpTo");
   assert.equal(normalized.penaltyTiers[0].penaltyAmount, null);
@@ -745,9 +740,8 @@ test("slice 2 tier controls show fine rules and first-offense alternatives witho
 test("slice 2 editor uses explicit settings and clears stale money when the fine rule changes", () => {
   const h = editorHarness();
   h.render().launch();
-  assert.equal(h.render().fields.severity, "");
+  assert.equal("severity" in h.render().fields, false);
   assert.equal(h.render().fields.warningEligible, false);
-  h.render().changeField("severity", "High");
   h.render().changeField("warningEligible", true);
   h.render().addTier();
   const key = h.render().tiers[0].key;
@@ -762,28 +756,25 @@ test("slice 2 editor uses explicit settings and clears stale money when the fine
   const second = h.render().tiers[1].key;
   h.render().changeTier(second, "allowCommunityService", true);
   assert.equal(h.render().tiers[1].allowCommunityService, false);
-  assert.equal(h.render().fields.severity, "High");
   assert.equal(h.render().fields.warningEligible, true);
   assert.equal(h.render().highestFee, 1000);
   h.render().changeTier(key, "fineKind", "Unconfirmed");
   assert.equal(h.render().highestFee, null);
 });
 
-test("slice 2 edit and undo restore scoring, warning, terms and independent first-tier flags", () => {
+test("slice 2 edit and undo restore warning, terms and independent first-tier flags", () => {
   const h = editorHarness();
   h.render().launch(summary);
   h.render();
   h.flush();
   const key = h.render().tiers[0].key;
   assert.equal(h.render().tiers[0].allowBloodDonation, true);
-  h.render().changeField("severity", "High");
   h.render().changeField("warningEligible", false);
   h.render().changeTier(key, "allowBloodDonation", false);
   h.render().changeTier(key, "allowCommunityService", true);
   h.render().changeTier(key, "penaltyTerms", "Updated terms");
   assert.equal(h.render().hasChanges, true);
   h.render().undo();
-  assert.equal(h.render().fields.severity, "Minor");
   assert.equal(h.render().fields.warningEligible, true);
   assert.equal(h.render().tiers[0].allowBloodDonation, true);
   assert.equal(h.render().tiers[0].allowCommunityService, false);
@@ -805,8 +796,7 @@ test("slice 2 optional terms and missing values are represented honestly", () =>
   const h = editorHarness();
   h.render().launch();
   const fieldsHtml = renderToStaticMarkup(React.createElement(Fields, { editor: h.render() }));
-  assert.match(fieldsHtml, /Scoring severity/);
-  assert.match(fieldsHtml, /Severity affects compliance scoring only/);
+  assert.doesNotMatch(fieldsHtml, /Scoring severity|Severity affects compliance scoring/);
   assert.match(fieldsHtml, /Include in the warning ordinance list/);
 });
 
