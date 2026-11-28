@@ -98,12 +98,19 @@ class _SubmitConfirmationBottomSheetState
                 value: '${widget.communityServiceHrs} hrs',
               ),
             if (widget.severityLevel != null)
-              InspectionConfirmationDetail(
-                label: 'Severity Level',
-                valueWidget: Align(
-                  alignment: Alignment.centerRight,
-                  child: SeverityLevelBadge(level: widget.severityLevel),
-                ),
+              // Own line: beside the label the longest wording wraps in the badge.
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppTheme.inspectionTinyGap,
+                children: [
+                  Text(
+                    'Severity Level',
+                    style: AppTheme.inspectionCaptionStyle.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  SeverityLevelBadge(level: widget.severityLevel),
+                ],
               ),
             InspectionConfirmationDetail(
               label: 'Due date',

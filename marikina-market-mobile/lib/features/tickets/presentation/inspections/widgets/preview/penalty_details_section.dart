@@ -7,7 +7,7 @@ import 'package:marikina_market_mobile/core/shared/domain/enums/penalty_type.dar
 import 'package:marikina_market_mobile/features/tickets/presentation/widgets/ticket_paper_field.dart';
 import 'package:marikina_market_mobile/features/tickets/presentation/widgets/ticket_paper_field_group.dart';
 import 'package:marikina_market_mobile/features/tickets/presentation/widgets/ticket_paper_section_title.dart';
-import 'package:marikina_market_mobile/features/tickets/presentation/widgets/severity_level_badge.dart';
+import 'package:marikina_market_mobile/features/tickets/presentation/widgets/severity_level_paper_field.dart';
 
 class PenaltyDetailsSection extends StatelessWidget {
   final int? severityLevel;
@@ -43,17 +43,13 @@ class PenaltyDetailsSection extends StatelessWidget {
         ),
         const SizedBox(height: AppTheme.ticketSmallGap),
 
+        SeverityLevelPaperField(level: severityLevel),
+
+        const SizedBox(height: AppTheme.inspectionSmallGap),
+
         TicketPaperFieldGroup(
           spacing: AppTheme.inspectionSmallGap,
           fields: [
-            TicketPaperField(
-              label: 'SEVERITY LEVEL:',
-              value: SeverityLevelBadge.label(severityLevel),
-              valueWidget: Align(
-                alignment: Alignment.centerLeft,
-                child: SeverityLevelBadge(level: severityLevel),
-              ),
-            ),
             TicketPaperField(label: 'PENALTY TYPE:', value: penalty),
             TicketPaperField(
               label: 'DUE DATE:',

@@ -162,10 +162,6 @@ void main() {
       tester.getTopRight(find.textContaining('(5 days from issuance)')).dx,
       390,
     );
-    expect(
-      tester.getTopRight(find.text('Level 3 · Confiscation or suspension')).dx,
-      closeTo(390 - 12, 1),
-    );
     expect(find.textContaining('\n(5 days from issuance)'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
