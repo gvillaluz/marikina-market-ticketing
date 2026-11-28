@@ -1,5 +1,4 @@
 import 'package:hive/hive.dart';
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/features/tickets/data/models/ordinance_model.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/ordinance.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/enums/ordinance_category.dart';
@@ -29,9 +28,6 @@ class OrdinanceHiveModel extends HiveObject {
 
   @HiveField(6)
   final DateTime createdAt;
-
-  @HiveField(7)
-  final String severity;
 
   // Preserve the original field IDs so existing device caches remain readable.
   @HiveField(8, defaultValue: '')
@@ -70,7 +66,6 @@ class OrdinanceHiveModel extends HiveObject {
     required this.description,
     required this.category,
     required this.createdAt,
-    required this.severity,
     this.series = '',
     this.marketCode = '',
     this.updatedAt,
@@ -91,7 +86,6 @@ class OrdinanceHiveModel extends HiveObject {
       description: model.description,
       category: model.category.value,
       createdAt: model.createdAt,
-      severity: model.severity?.value ?? '',
       warningEligible: model.warningEligible,
       penaltyTiers: model.penaltyTiers.map((tier) => tier.toJson()).toList(),
       series: model.series,
@@ -114,7 +108,6 @@ class OrdinanceHiveModel extends HiveObject {
       title: title,
       description: description,
       category: OrdinanceCategory.fromValue(category),
-      severity: severity.isEmpty ? null : Severity.fromValue(severity),
       warningEligible: warningEligible,
       penaltyTiers: penaltyTiers
           .map((tier) => OrdinancePenaltyTierModel.fromJson(tier).toEntity())

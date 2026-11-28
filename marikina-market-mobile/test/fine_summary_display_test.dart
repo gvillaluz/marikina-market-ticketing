@@ -23,13 +23,13 @@ Map<String, Object?> line(
   int offense, {
   double? amount,
   String kind = 'Fixed',
-  String? severity = 'Minor',
+  int? severityLevel = 1,
 }) => {
   'ordinance_id': id,
   'ordinance_no': '011',
   'section': section,
   'payment_amount': amount,
-  'severity': severity,
+  'severity_level': severityLevel,
   'offense_number': offense,
   'is_duplicate': false,
   'fine_kind': kind,
@@ -39,7 +39,7 @@ Map<String, Object?> line(
 FineSummary summaryOf(List<Map<String, Object?>> lines, {double? total}) =>
     FineSummaryModel.fromJson({
       'total_payment_amount': total,
-      'highest_severity': 'Minor',
+      'severity_level': 1,
       'breakdown': lines,
     }).toEntity().withAssessments({});
 
@@ -51,7 +51,6 @@ Ordinance ordinance(int id, String section, String title) => Ordinance(
   title: title,
   description: '',
   category: OrdinanceCategory.sanitation,
-  severity: null,
   createdAt: DateTime(2026, 1, 1),
   updatedAt: DateTime(2026, 1, 1),
   isActive: true,
@@ -110,7 +109,7 @@ void main() {
             description: 'Reviewed paper citation',
           ),
           PenaltyDetailsSection(
-            severity: secondAndThird.severity,
+            severityLevel: secondAndThird.severityLevel,
             penaltyType: PenaltyType.cashFine,
             totalFineAmount: secondAndThird.totalPaymentAmount,
             communityHrs: null,
@@ -150,25 +149,26 @@ void main() {
     expect(find.text('Assessment required'), findsOneWidget);
   });
 
-  testWidgets('a missing scoring severity is not shown as a fine or as Minor', (
-    tester,
-  ) async {
-    final unscored = summaryOf([
-      line(12, '12', 1, amount: 500, severity: null),
+  testWidgets('each violation line shows its Severity Level', (tester) async {
+    // Section 12: ₱500 fine only (Level 1); Section 49: ₱1,000 fine plus
+    // license cancellation (Level 4).
+    final summary = summaryOf([
+      line(12, '12', 1, amount: 500, severityLevel: 1),
+      line(49, '49', 3, amount: 1000, severityLevel: 4),
     ]);
     await pump(
       tester,
       FineSummarySection(
-        items: [stall],
-        fineSummary: unscored,
+        items: [stall, attire],
+        fineSummary: summary,
         isTicket: true,
         onDelete: (_) {},
       ),
     );
-    expect(
-      find.text('Unavailable — an administrator must set the scoring severity'),
-      findsOneWidget,
-    );
-    expect(find.text('₱0.00'), findsNothing);
+    expect(find.text('Level 1 · Fine up to ₱1,000'), findsOneWidget);
+    expect(find.text('Level 4 · Closure or revocation'), findsOneWidget);
+    for (final old in ['Minor', 'Moderate', 'High']) {
+      expect(find.textContaining(old), findsNothing);
+    }
   });
 }

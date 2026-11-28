@@ -7,7 +7,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:marikina_market_mobile/core/constants/app_colors.dart';
 import 'package:marikina_market_mobile/core/shared/domain/enums/penalty_type.dart';
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/core/theme/app_theme.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/business_snapshot.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/ordinance.dart';
@@ -89,7 +88,7 @@ TicketDetail ticketDetail({
     marketSectionName: 'Section A',
     categories: [OrdinanceCategory.sanitation],
     description: 'Obstructed aisle',
-    severity: Severity.minor,
+    severityLevel: 1,
     penaltyType: penalty,
     dueDate: DateTime.utc(2026, 10, 12),
     totalFineAmount: 1500,
@@ -507,7 +506,6 @@ void main() {
         title: 'Keep market aisles clear',
         description: 'Obstruction',
         category: OrdinanceCategory.sanitation,
-        severity: Severity.minor,
         createdAt: DateTime.utc(2026, 10, 7),
         updatedAt: DateTime.utc(2026, 10, 7),
         isActive: true,
@@ -691,7 +689,6 @@ void main() {
       title: 'Keep market aisles clear',
       description: 'Obstruction',
       category: OrdinanceCategory.sanitation,
-      severity: Severity.minor,
       createdAt: DateTime.utc(2026, 10, 7),
       updatedAt: DateTime.utc(2026, 10, 7),
       isActive: true,
@@ -748,13 +745,13 @@ void main() {
         description: 'Obstructed aisle',
       ),
       'preview penalty, cash fine': const PenaltyDetailsSection(
-        severity: Severity.moderate,
+        severityLevel: 3,
         penaltyType: PenaltyType.cashFine,
         totalFineAmount: 1500,
         communityHrs: null,
       ),
       'preview penalty, community service': const PenaltyDetailsSection(
-        severity: null,
+        severityLevel: null,
         penaltyType: PenaltyType.communityService,
         totalFineAmount: null,
         communityHrs: 4,

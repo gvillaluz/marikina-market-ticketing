@@ -9,7 +9,6 @@ import 'package:marikina_market_mobile/features/tickets/presentation/tickets/wid
 import 'package:marikina_market_mobile/features/tickets/presentation/tickets/widgets/change_penalty_sheet.dart';
 import 'package:marikina_market_mobile/core/shared/domain/enums/ticket_status.dart';
 import 'package:marikina_market_mobile/core/constants/app_colors.dart';
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/submit_community_service_log_params.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/ticket_detail_content_data.dart';
 import 'package:marikina_market_mobile/core/shared/domain/enums/penalty_type.dart';
@@ -243,7 +242,7 @@ class TicketDetailContent extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(left: 20, right: 20),
                   child: TicketPenaltyDetail(
-                    severity: ticket.severity ?? Severity.minor,
+                    severityLevel: ticket.severityLevel,
                     penaltyType: ticket.penaltyType ?? PenaltyType.cashFine,
                     totalFineAmount: ticket.totalFineAmount ?? 0.0,
                     dueDate: ticket.dueDate ?? DateTime.now(),

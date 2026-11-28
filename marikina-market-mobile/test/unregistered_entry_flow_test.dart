@@ -53,7 +53,7 @@ import 'violator_picker_test.dart' show chooseViolator, inReview, noContent;
 
 const calculation = {
   'total_payment_amount': 100,
-  'highest_severity': 'Minor',
+  'severity_level': 1,
   'breakdown': [
     {
       'ordinance_id': 1,
@@ -61,7 +61,7 @@ const calculation = {
       'section': '53',
       'payment_amount': 100,
       'fine_kind': 'Fixed',
-      'severity': 'Minor',
+      'severity_level': 1,
       'offense_number': 1,
       'is_duplicate': false,
     },

@@ -1,4 +1,3 @@
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import '../enums/fine_kind.dart';
 
 class FineBreakdownItem {
@@ -16,7 +15,7 @@ class FineBreakdownItem {
       ? 'Section unavailable'
       : "Section $section";
   final double? paymentAmount;
-  final Severity? severity;
+  final int? severityLevel;
   final FineKind fineKind;
   final double? minimumFine, maximumFine;
   final String? penaltyTerms;
@@ -51,7 +50,7 @@ class FineBreakdownItem {
     required this.section,
     this.specificCategory,
     required this.paymentAmount,
-    required this.severity,
+    required this.severityLevel,
     required this.offenseNumber,
     required this.isDuplicate,
     this.fineKind = FineKind.unconfirmed,
@@ -68,7 +67,7 @@ class FineBreakdownItem {
     section: section,
     specificCategory: specificCategory,
     paymentAmount: amount,
-    severity: severity,
+    severityLevel: severityLevel,
     offenseNumber: offenseNumber,
     isDuplicate: isDuplicate,
     fineKind: fineKind,

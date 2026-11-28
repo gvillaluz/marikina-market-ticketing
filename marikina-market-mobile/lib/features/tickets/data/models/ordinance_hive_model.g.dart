@@ -24,7 +24,6 @@ class OrdinanceHiveModelAdapter extends TypeAdapter<OrdinanceHiveModel> {
       description: fields[4] as String,
       category: fields[5] as String,
       createdAt: fields[6] as DateTime,
-      severity: fields[7] as String,
       series: fields[8] == null ? '' : fields[8] as String,
       marketCode: fields[9] == null ? '' : fields[9] as String,
       updatedAt: fields[10] as DateTime?,
@@ -42,7 +41,7 @@ class OrdinanceHiveModelAdapter extends TypeAdapter<OrdinanceHiveModel> {
   @override
   void write(BinaryWriter writer, OrdinanceHiveModel obj) {
     writer
-      ..writeByte(17)
+      ..writeByte(16)
       ..writeByte(0)
       ..write(obj.ordinanceId)
       ..writeByte(1)
@@ -57,8 +56,6 @@ class OrdinanceHiveModelAdapter extends TypeAdapter<OrdinanceHiveModel> {
       ..write(obj.category)
       ..writeByte(6)
       ..write(obj.createdAt)
-      ..writeByte(7)
-      ..write(obj.severity)
       ..writeByte(8)
       ..write(obj.series)
       ..writeByte(9)

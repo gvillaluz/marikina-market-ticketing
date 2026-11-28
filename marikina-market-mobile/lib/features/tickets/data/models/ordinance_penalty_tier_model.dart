@@ -20,5 +20,6 @@ class OrdinancePenaltyTierModel {
     penaltyTerms: values['penalty_terms'] as String?,
     allowBloodDonation: values['allow_blood_donation'] as bool? ?? false,
     allowCommunityService: values['allow_community_service'] as bool? ?? false,
+    severityLevel: values['severity_level'] as int?,
   );
 }

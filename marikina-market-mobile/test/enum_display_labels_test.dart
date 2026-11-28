@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:marikina_market_mobile/core/shared/domain/enums/penalty_type.dart';
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/core/shared/domain/enums/ticket_status.dart';
 import 'package:marikina_market_mobile/features/auth/domain/enums/role.dart';
 import 'package:marikina_market_mobile/features/notification/domain/entities/notification_summary.dart';
@@ -49,7 +48,7 @@ void main() {
     await tester.pumpWidget(
       wrap(
         const PenaltyDetailsSection(
-          severity: Severity.minor,
+          severityLevel: 1,
           penaltyType: PenaltyType.bloodDonation,
           totalFineAmount: 1000,
           communityHrs: null,
@@ -74,7 +73,7 @@ void main() {
     await tester.pumpWidget(
       wrap(
         TicketPenaltyDetail(
-          severity: Severity.minor,
+          severityLevel: 1,
           penaltyType: PenaltyType.cashFine,
           totalFineAmount: 1000,
           dueDate: DateTime(2026, 11, 25),
@@ -89,7 +88,7 @@ void main() {
     await tester.pumpWidget(
       wrap(
         TicketPenaltyDetail(
-          severity: Severity.minor,
+          severityLevel: 1,
           penaltyType: PenaltyType.communityService,
           totalFineAmount: 1000,
           dueDate: DateTime(2026, 11, 25),

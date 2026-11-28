@@ -1,16 +1,15 @@
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/features/tickets/data/models/fine_breakdown_item_model.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/fine_summary.dart';
 
 class FineSummaryModel {
   final double? totalPaymentAmount;
-  final Severity? highestSeverity;
+  final int? severityLevel;
   final bool allowBloodDonation, allowCommunityService;
   final List<FineBreakdownItemModel> breakdownItems;
 
   FineSummaryModel({
     required this.totalPaymentAmount,
-    required this.highestSeverity,
+    required this.severityLevel,
     required this.breakdownItems,
     this.allowBloodDonation = false,
     this.allowCommunityService = false,
@@ -19,9 +18,7 @@ class FineSummaryModel {
   factory FineSummaryModel.fromJson(Map<String, dynamic> json) {
     return FineSummaryModel(
       totalPaymentAmount: (json['total_payment_amount'] as num?)?.toDouble(),
-      highestSeverity: json['highest_severity'] == null
-          ? null
-          : Severity.fromValue(json['highest_severity']),
+      severityLevel: json['severity_level'] as int?,
       allowBloodDonation: json['allow_blood_donation'] as bool? ?? false,
       allowCommunityService: json['allow_community_service'] as bool? ?? false,
       breakdownItems: (json['breakdown'] as List)
@@ -33,7 +30,7 @@ class FineSummaryModel {
   FineSummary toEntity() {
     return FineSummary(
       totalPaymentAmount: totalPaymentAmount,
-      severity: highestSeverity,
+      severityLevel: severityLevel,
       breakdownItems: breakdownItems.map((item) => item.toEntity()).toList(),
       allowBloodDonation: allowBloodDonation,
       allowCommunityService: allowCommunityService,

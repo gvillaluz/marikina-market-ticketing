@@ -1,4 +1,3 @@
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/ordinance.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/enums/ordinance_category.dart';
 import 'ordinance_penalty_tier_model.dart';
@@ -12,7 +11,6 @@ class OrdinanceModel {
   final String title;
   final String description;
   final OrdinanceCategory category;
-  final Severity? severity;
   final bool? warningEligible;
   final List<OrdinancePenaltyTierModel> penaltyTiers;
   final DateTime createdAt;
@@ -29,7 +27,6 @@ class OrdinanceModel {
     required this.title,
     required this.description,
     required this.category,
-    required this.severity,
     this.warningEligible,
     this.penaltyTiers = const [],
     required this.createdAt,
@@ -49,9 +46,6 @@ class OrdinanceModel {
       // Legacy cache field; ordinances no longer have a description in the API.
       description: '',
       category: OrdinanceCategory.fromValue(json['category'] as String),
-      severity: json['severity'] == null
-          ? null
-          : Severity.fromValue(json['severity'] as String),
       warningEligible: json['warning_eligible'] as bool?,
       penaltyTiers: (json['penalty_tiers'] as List<Object?>? ?? const [])
           .map(
@@ -77,7 +71,6 @@ class OrdinanceModel {
       title: title,
       description: description,
       category: category,
-      severity: severity,
       warningEligible: warningEligible,
       penaltyTiers: penaltyTiers.map((tier) => tier.toEntity()).toList(),
       createdAt: createdAt,

@@ -44,7 +44,7 @@ const _unregisteredInspection = <String, Object?>{
   'market_section_name': 'Meat and Poultry',
   'enforcer_id': 7,
   'status': 'Pending',
-  'severity': 'Minor',
+  'severity_level': 1,
   'ordinance_names': ['Keep the stall clean.'],
   'issued_at': '2026-11-08T08:00:00Z',
   'updated_at': '2026-11-08T08:00:00Z',
@@ -58,7 +58,7 @@ final _unregisteredWarning = <String, Object?>{
   'control_number': 'WRN-0052',
   'paper_reference': null,
   'status': null,
-  'severity': null,
+  'severity_level': null,
   'person_full_name': 'Juan Cruz',
 };
 

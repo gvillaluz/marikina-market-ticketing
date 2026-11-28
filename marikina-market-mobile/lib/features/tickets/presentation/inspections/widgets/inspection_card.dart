@@ -7,8 +7,8 @@ import 'package:marikina_market_mobile/core/utils/date_formatter_util.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/inspection_ticket_summary.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/enums/violation_type.dart';
 import 'package:marikina_market_mobile/features/tickets/presentation/inspections/widgets/inspection_icon_line.dart';
-import 'package:marikina_market_mobile/features/tickets/presentation/inspections/widgets/inspection_severity_badge.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/unregistered_vendor.dart';
+import 'package:marikina_market_mobile/features/tickets/presentation/widgets/severity_level_badge.dart';
 
 class InspectionCard extends StatefulWidget {
   final InspectionTicketSummary ticketSummary;
@@ -92,10 +92,8 @@ class _InspectionCardState extends State<InspectionCard> {
                         color: colors.primary,
                       ),
                     ),
-                    if (ticketSummary.severity != null)
-                      InspectionSeverityBadge(
-                        severity: ticketSummary.severity!,
-                      ),
+                    if (ticketSummary.severityLevel != null)
+                      SeverityLevelBadge(level: ticketSummary.severityLevel),
                   ],
                 ),
                 const SizedBox(height: AppTheme.inspectionSmallGap),

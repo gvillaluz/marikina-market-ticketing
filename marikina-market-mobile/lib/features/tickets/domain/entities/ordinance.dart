@@ -1,4 +1,3 @@
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/enums/ordinance_category.dart';
 import 'ordinance_penalty_tier.dart';
 
@@ -11,7 +10,6 @@ class Ordinance {
   final String title;
   final String description;
   final OrdinanceCategory category;
-  final Severity? severity;
   final bool? warningEligible;
   final List<OrdinancePenaltyTier> penaltyTiers;
   final DateTime createdAt;
@@ -44,7 +42,6 @@ class Ordinance {
     required this.title,
     required this.description,
     required this.category,
-    required this.severity,
     this.warningEligible,
     this.penaltyTiers = const [],
     required this.createdAt,

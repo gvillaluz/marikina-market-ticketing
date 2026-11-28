@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/core/theme/app_theme.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/business_snapshot.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/inspection_ticket_summary.dart';
@@ -32,7 +31,7 @@ InspectionTicketSummary ticket({
   businessType: null,
   businessAccountNumber: null,
   stallNumber: stall,
-  severity: Severity.moderate,
+  severityLevel: 3,
   ordinance: ordinances,
   issuedAt: DateTime.utc(2026, 10, 7, 8),
   overDueDate: null,
@@ -53,7 +52,7 @@ InspectionTicketSummary warning() => InspectionTicketSummary(
   businessType: null,
   businessAccountNumber: null,
   stallNumber: '12',
-  severity: Severity.moderate,
+  severityLevel: 3,
   ordinance: const ['Keep the stall clean.'],
   issuedAt: DateTime.utc(2026, 10, 7, 8),
   overDueDate: null,

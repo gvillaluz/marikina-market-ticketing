@@ -153,7 +153,7 @@ class _NewInspectionPreviewPageState extends State<NewInspectionPreviewPage> {
     final bool isTicket = ticketType == ViolationType.ticket;
 
     final fineSummary = _localFineSummary;
-    final highest = fineSummary?.severity;
+    final highest = fineSummary?.severityLevel;
 
     final penaltyType = widget.formData.penaltyType;
 
@@ -367,7 +367,7 @@ class _NewInspectionPreviewPageState extends State<NewInspectionPreviewPage> {
                                 right: 20,
                               ),
                               child: PenaltyDetailsSection(
-                                severity: highest,
+                                severityLevel: highest,
                                 penaltyType: penaltyType,
                                 totalFineAmount: fineSummary.totalPaymentAmount,
                                 communityHrs:
@@ -566,7 +566,7 @@ class _NewInspectionPreviewPageState extends State<NewInspectionPreviewPage> {
                                             PenaltyType.communityService
                                         ? widget.formData.communityServiceHrs
                                         : null,
-                                    severity: highest,
+                                    severityLevel: highest,
                                     isTicket: isTicket,
                                   ),
                                 );

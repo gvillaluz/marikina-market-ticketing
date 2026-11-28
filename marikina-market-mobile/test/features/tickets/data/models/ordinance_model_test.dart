@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:hive/src/binary/binary_reader_impl.dart';
 import 'package:hive/src/binary/binary_writer_impl.dart';
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/features/tickets/data/models/ordinance_hive_model.dart';
 import 'package:marikina_market_mobile/features/tickets/data/models/ordinance_model.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/ordinance.dart';
@@ -19,7 +18,7 @@ const ordinanceResponse = <String, Object?>{
   'created_at': '2026-10-07T08:00:00Z',
   'updated_at': '2026-10-07T08:00:00Z',
   'is_active': true,
-  'severity': 'Minor',
+  'severity_level': 1,
   'warning_eligible': true,
   'penalty_tier_count': 2,
 };
@@ -33,7 +32,6 @@ void expectOrdinance(Ordinance ordinance) {
   expect(ordinance.title, 'Proper Waste Disposal');
   expect(ordinance.description, isEmpty);
   expect(ordinance.category, OrdinanceCategory.sanitation);
-  expect(ordinance.severity, Severity.minor);
   expect(ordinance.createdAt, DateTime.utc(2026, 10, 7, 8));
   expect(ordinance.updatedAt, DateTime.utc(2026, 10, 7, 8));
   expect(ordinance.isActive, isTrue);
@@ -118,41 +116,37 @@ void main() {
     },
   );
 
-  test(
-    'Hive appends warning and tier rules without fabricating missing scoring',
-    () {
-      final model = OrdinanceModel.fromJson({
-        ...ordinanceResponse,
-        'severity': null,
-        'warning_eligible': true,
-        'penalty_tiers': [
-          {
-            'id': 1,
-            'offense_number': 1,
-            'fine_kind': 'UpTo',
-            'penalty_amount': null,
-            'minimum_fine': 100,
-            'maximum_fine': 1000,
-            'penalty_terms': 'Up to 1000',
-            'allow_blood_donation': true,
-            'allow_community_service': false,
-          },
-        ],
-      });
-      final adapter = OrdinanceHiveModelAdapter();
-      final writer = BinaryWriterImpl(Hive);
-      adapter.write(writer, OrdinanceHiveModel.fromModel(model));
-      final cached = adapter
-          .read(BinaryReaderImpl(writer.toBytes(), Hive))
-          .toEntity();
-      expect(cached.severity, isNull);
-      expect(cached.warningEligible, isTrue);
-      expect(cached.penaltyTiers.single.minimumFine, 100);
-      expect(cached.penaltyTiers.single.maximumFine, 1000);
-      expect(cached.penaltyTiers.single.allowBloodDonation, isTrue);
-      expect(cached.penaltyTiers.single.allowCommunityService, isFalse);
-    },
-  );
+  test('Hive appends warning and tier rules', () {
+    final model = OrdinanceModel.fromJson({
+      ...ordinanceResponse,
+      'severity_level': null,
+      'warning_eligible': true,
+      'penalty_tiers': [
+        {
+          'id': 1,
+          'offense_number': 1,
+          'fine_kind': 'UpTo',
+          'penalty_amount': null,
+          'minimum_fine': 100,
+          'maximum_fine': 1000,
+          'penalty_terms': 'Up to 1000',
+          'allow_blood_donation': true,
+          'allow_community_service': false,
+        },
+      ],
+    });
+    final adapter = OrdinanceHiveModelAdapter();
+    final writer = BinaryWriterImpl(Hive);
+    adapter.write(writer, OrdinanceHiveModel.fromModel(model));
+    final cached = adapter
+        .read(BinaryReaderImpl(writer.toBytes(), Hive))
+        .toEntity();
+    expect(cached.warningEligible, isTrue);
+    expect(cached.penaltyTiers.single.minimumFine, 100);
+    expect(cached.penaltyTiers.single.maximumFine, 1000);
+    expect(cached.penaltyTiers.single.allowBloodDonation, isTrue);
+    expect(cached.penaltyTiers.single.allowCommunityService, isFalse);
+  });
 
   test('cache retains inactive status, changed timestamp, and zero tiers', () {
     final adapter = OrdinanceHiveModelAdapter();
