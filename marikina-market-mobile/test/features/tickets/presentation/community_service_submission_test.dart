@@ -43,7 +43,7 @@ const detailResponse = <String, Object?>{
   'market_section_name': 'Fish and Seafood Section',
   'categories': ['Licensing'],
   'description': 'Vendor failed to display a valid market identification card.',
-  'severity': 'Minor',
+  'severity_level': 1,
   'penalty_type': 'CashFine',
   'status': 'Pending',
   'due_date': '2026-10-18T00:01:00Z',

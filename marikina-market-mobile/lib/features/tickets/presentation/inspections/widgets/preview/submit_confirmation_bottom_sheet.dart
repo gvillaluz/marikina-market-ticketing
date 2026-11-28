@@ -1,27 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/core/shared/presentation/widgets/app_primary_btn.dart';
 import 'package:marikina_market_mobile/core/theme/app_theme.dart';
 import 'package:marikina_market_mobile/core/utils/date_formatter_util.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/fine_summary.dart';
 import 'package:marikina_market_mobile/core/shared/domain/enums/penalty_type.dart';
-import 'package:marikina_market_mobile/features/tickets/presentation/inspections/widgets/inspection_severity_badge.dart';
 import 'package:marikina_market_mobile/features/tickets/presentation/inspections/widgets/preview/inspection_confirmation_detail.dart';
+import 'package:marikina_market_mobile/features/tickets/presentation/widgets/severity_level_badge.dart';
 
 class SubmitConfirmationBottomSheet extends StatefulWidget {
   final VoidCallback onPressed;
   final FineSummary? fineSummary;
   final PenaltyType? penaltyType;
   final int? communityServiceHrs;
-  final Severity? severity;
+  final int? severityLevel;
   final bool isTicket;
   const SubmitConfirmationBottomSheet({
     required this.onPressed,
     this.fineSummary,
     this.penaltyType,
     this.communityServiceHrs,
-    this.severity,
+    this.severityLevel,
     required this.isTicket,
     super.key,
   });
@@ -98,12 +97,12 @@ class _SubmitConfirmationBottomSheetState
                 label: 'Service hours',
                 value: '${widget.communityServiceHrs} hrs',
               ),
-            if (widget.severity != null)
+            if (widget.severityLevel != null)
               InspectionConfirmationDetail(
-                label: 'Severity',
+                label: 'Severity Level',
                 valueWidget: Align(
                   alignment: Alignment.centerRight,
-                  child: InspectionSeverityBadge(severity: widget.severity!),
+                  child: SeverityLevelBadge(level: widget.severityLevel),
                 ),
               ),
             InspectionConfirmationDetail(

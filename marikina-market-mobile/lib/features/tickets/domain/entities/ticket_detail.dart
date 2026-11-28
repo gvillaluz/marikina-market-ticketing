@@ -1,6 +1,5 @@
 import 'package:marikina_market_mobile/features/tickets/domain/entities/ticket_evidence.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/business_snapshot.dart';
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/core/shared/domain/enums/ticket_status.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/violation_summary.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/enums/ordinance_category.dart';
@@ -31,7 +30,7 @@ class TicketDetail {
   final String marketSectionName;
   final List<OrdinanceCategory> categories;
   final String description;
-  final Severity? severity;
+  final int? severityLevel;
   final PenaltyType? penaltyType;
   final DateTime? dueDate;
   final double? totalFineAmount;
@@ -66,7 +65,7 @@ class TicketDetail {
     required this.marketSectionName,
     required this.categories,
     required this.description,
-    this.severity,
+    this.severityLevel,
     this.penaltyType,
     this.dueDate,
     this.totalFineAmount,

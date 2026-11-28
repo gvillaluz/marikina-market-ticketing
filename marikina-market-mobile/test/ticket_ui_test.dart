@@ -11,7 +11,6 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:marikina_market_mobile/core/theme/app_theme.dart';
 import 'package:marikina_market_mobile/core/shared/domain/enums/penalty_type.dart';
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/features/tickets/presentation/tickets/widgets/ticket_penalty_detail.dart';
 import 'package:marikina_market_mobile/features/tickets/presentation/tickets/widgets/ticket_settlement_section.dart';
 import 'package:marikina_market_mobile/core/shared/domain/enums/ticket_status.dart';
@@ -123,7 +122,7 @@ void main() {
             body: SingleChildScrollView(
               padding: AppTheme.ticketCardPadding,
               child: TicketPenaltyDetail(
-                severity: Severity.high,
+                severityLevel: 4,
                 penaltyType: PenaltyType.cashFine,
                 totalFineAmount: 1234567.89,
                 dueDate: DateTime(2026, 10, 26),
@@ -148,7 +147,7 @@ void main() {
         home: Scaffold(
           body: SingleChildScrollView(
             child: TicketPenaltyDetail(
-              severity: Severity.moderate,
+              severityLevel: 3,
               penaltyType: PenaltyType.cashFine,
               dueDate: DateTime(2026, 10, 26),
               totalFineAmount: 1000,
@@ -163,7 +162,10 @@ void main() {
       tester.getTopRight(find.textContaining('(5 days from issuance)')).dx,
       390,
     );
-    expect(tester.getTopRight(find.text('Moderate')).dx, closeTo(390 - 10, 1));
+    expect(
+      tester.getTopRight(find.text('Level 3 · Confiscation or suspension')).dx,
+      closeTo(390 - 12, 1),
+    );
     expect(find.textContaining('\n(5 days from issuance)'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -178,7 +180,7 @@ void main() {
           home: Scaffold(
             body: SingleChildScrollView(
               child: TicketPenaltyDetail(
-                severity: Severity.moderate,
+                severityLevel: 3,
                 penaltyType: penalty,
                 dueDate: DateTime(2026, 10, 26),
                 totalFineAmount: 12500.50,

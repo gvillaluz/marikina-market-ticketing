@@ -10,7 +10,6 @@ import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'features/tickets/presentation/person_verification_flow_test.dart'
     show BoundaryImageCompressor;
 import 'package:marikina_market_mobile/core/theme/app_theme.dart';
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/fine_summary.dart';
 import 'package:marikina_market_mobile/core/shared/domain/enums/penalty_type.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/enums/violation_type.dart';
@@ -54,7 +53,7 @@ void main() {
         tester,
         SingleChildScrollView(
           child: PenaltyDetailsSection(
-            severity: Severity.moderate,
+            severityLevel: 3,
             penaltyType: penalty,
             totalFineAmount: 12500.50,
             communityHrs: 3,
@@ -134,7 +133,7 @@ void main() {
               value: 'Three hours of community service',
             ),
             PenaltyDetailsSection(
-              severity: Severity.moderate,
+              severityLevel: 3,
               penaltyType: PenaltyType.cashFine,
               totalFineAmount: 1500,
               communityHrs: null,
@@ -300,10 +299,10 @@ void main() {
       SubmitConfirmationBottomSheet(
         isTicket: true,
         penaltyType: PenaltyType.cashFine,
-        severity: Severity.moderate,
+        severityLevel: 3,
         fineSummary: FineSummary(
           totalPaymentAmount: 1500,
-          severity: Severity.moderate,
+          severityLevel: 3,
           breakdownItems: [],
         ),
         onPressed: () => submits++,

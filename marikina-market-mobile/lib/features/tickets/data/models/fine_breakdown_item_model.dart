@@ -1,4 +1,3 @@
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/fine_breakdown_item.dart';
 import '../../domain/enums/fine_kind.dart';
 
@@ -8,7 +7,7 @@ class FineBreakdownItemModel {
   final String? section;
   final String? specificCategory;
   final double? paymentAmount;
-  final Severity? severity;
+  final int? severityLevel;
   final FineKind fineKind;
   final double? minimumFine, maximumFine;
   final String? penaltyTerms;
@@ -22,7 +21,7 @@ class FineBreakdownItemModel {
     required this.section,
     this.specificCategory,
     required this.paymentAmount,
-    required this.severity,
+    required this.severityLevel,
     required this.offenseNumber,
     required this.isDuplicate,
     this.fineKind = FineKind.unconfirmed,
@@ -40,9 +39,7 @@ class FineBreakdownItemModel {
       section: json['section'] as String?,
       specificCategory: json['specific_category'] as String?,
       paymentAmount: (json['payment_amount'] as num?)?.toDouble(),
-      severity: json['severity'] == null
-          ? null
-          : Severity.fromValue(json['severity'] as String),
+      severityLevel: json['severity_level'] as int?,
       fineKind: FineKind.fromValue(json['fine_kind']),
       minimumFine: (json['minimum_fine'] as num?)?.toDouble(),
       maximumFine: (json['maximum_fine'] as num?)?.toDouble(),
@@ -61,7 +58,7 @@ class FineBreakdownItemModel {
       section: section,
       specificCategory: specificCategory,
       paymentAmount: paymentAmount,
-      severity: severity,
+      severityLevel: severityLevel,
       offenseNumber: offenseNumber,
       isDuplicate: isDuplicate,
       fineKind: fineKind,

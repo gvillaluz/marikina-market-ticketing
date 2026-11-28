@@ -34,7 +34,7 @@ Map<String, Object?> ordinance(
   'created_at': '2026-10-07T08:00:00Z',
   'updated_at': '2026-10-07T08:00:00Z',
   'is_active': active,
-  'severity': 'Minor',
+  'severity_level': 1,
   'warning_eligible': warningEligible,
   'penalty_tier_count': 1,
 };

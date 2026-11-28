@@ -69,7 +69,6 @@ void main() {
       description: '',
       category: 'Licensing',
       createdAt: DateTime.utc(2026, 10, 7),
-      severity: 'Minor',
       series: '2007',
       marketCode: 'SAMPLE-002',
     ),

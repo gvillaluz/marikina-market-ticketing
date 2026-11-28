@@ -1,5 +1,4 @@
 import 'package:marikina_market_mobile/features/tickets/domain/entities/business_snapshot.dart';
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/core/shared/domain/enums/ticket_status.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/enums/business_type.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/enums/violation_type.dart';
@@ -23,7 +22,7 @@ class InspectionTicketSummary {
   final String? businessAccountNumber;
   final String? stallNumber;
   final TicketStatus? status;
-  final Severity? severity;
+  final int? severityLevel;
   final List<String> ordinance;
   final DateTime issuedAt;
   final DateTime? overDueDate;
@@ -51,7 +50,7 @@ class InspectionTicketSummary {
     required this.businessAccountNumber,
     required this.stallNumber,
     this.status,
-    required this.severity,
+    required this.severityLevel,
     required this.ordinance,
     required this.issuedAt,
     required this.overDueDate,

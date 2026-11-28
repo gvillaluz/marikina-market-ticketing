@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/core/theme/app_theme.dart';
 import 'package:marikina_market_mobile/features/tickets/data/models/ordinance_hive_model.dart';
 import 'package:marikina_market_mobile/features/tickets/data/models/ordinance_model.dart';
@@ -53,7 +52,6 @@ final _retired = <String, Object?>{
 
 FineBreakdownItem _line(
   int id, {
-  Severity? severity = Severity.minor,
   FineKind kind = FineKind.fixed,
   double? amount = 500,
 }) => FineBreakdownItem(
@@ -61,7 +59,7 @@ FineBreakdownItem _line(
   ordinanceNo: '011',
   section: '79',
   paymentAmount: amount,
-  severity: severity,
+  severityLevel: 1,
   offenseNumber: 1,
   isDuplicate: false,
   fineKind: kind,
@@ -154,29 +152,11 @@ void main() {
       tester,
       FineSummary(
         totalPaymentAmount: 500,
-        severity: Severity.minor,
+        severityLevel: 1,
         breakdownItems: [_line(19)],
       ),
     );
     expect(find.text('Fines / Penalties — Public'), findsOneWidget);
-  });
-
-  testWidgets('missing scoring severity explains the administrator step', (
-    tester,
-  ) async {
-    await pumpSummary(
-      tester,
-      FineSummary(
-        totalPaymentAmount: null,
-        severity: null,
-        breakdownItems: [_line(19, severity: null)],
-      ),
-    );
-    expect(
-      find.text('Unavailable — an administrator must set the scoring severity'),
-      findsOneWidget,
-    );
-    expect(find.text('Unavailable until assessed'), findsNothing);
   });
 
   testWidgets('unconfirmed penalty explains it is not confirmed', (
@@ -186,7 +166,7 @@ void main() {
       tester,
       FineSummary(
         totalPaymentAmount: null,
-        severity: Severity.minor,
+        severityLevel: 1,
         breakdownItems: [_line(19, kind: FineKind.unconfirmed, amount: null)],
       ),
     );
@@ -203,7 +183,7 @@ void main() {
       tester,
       FineSummary(
         totalPaymentAmount: null,
-        severity: Severity.minor,
+        severityLevel: 1,
         breakdownItems: [_line(19, kind: FineKind.upTo, amount: null)],
       ),
     );

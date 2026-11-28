@@ -26,7 +26,7 @@ void main() {
   test('the fine summary retains the authoritative offense position', () {
     final summary = FineSummaryModel.fromJson({
       'total_payment_amount': 1500,
-      'highest_severity': 'Minor',
+      'severity_level': 1,
       'breakdown': [
         {
           'ordinance_id': 5,
@@ -34,7 +34,7 @@ void main() {
           'section': '66',
           'payment_amount': 1500,
           'fine_kind': 'Fixed',
-          'severity': 'Minor',
+          'severity_level': 1,
           'offense_number': 3,
           'category': 'Sanitation',
           'is_duplicate': false,

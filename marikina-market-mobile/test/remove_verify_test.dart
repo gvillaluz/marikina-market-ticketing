@@ -48,7 +48,7 @@ const usedNumber =
 
 const fixedFine = <String, Object?>{
   'total_payment_amount': 500,
-  'highest_severity': 'Minor',
+  'severity_level': 1,
   'breakdown': [
     {
       'ordinance_id': 1,
@@ -57,7 +57,7 @@ const fixedFine = <String, Object?>{
       'offense_number': 1,
       'payment_amount': 500,
       'fine_kind': 'Fixed',
-      'severity': 'Minor',
+      'severity_level': 1,
       'is_duplicate': false,
     },
   ],

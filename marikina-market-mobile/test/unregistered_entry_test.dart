@@ -235,7 +235,7 @@ void main() {
             ? reply(options, [])
             : reply(options, {
                 'total_payment_amount': 0,
-                'highest_severity': 'Minor',
+                'severity_level': 1,
                 'breakdown': [],
               });
       });

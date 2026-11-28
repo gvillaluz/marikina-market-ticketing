@@ -2,21 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:marikina_market_mobile/core/theme/app_theme.dart';
 import 'package:intl/intl.dart';
 import 'package:marikina_market_mobile/core/constants/app_colors.dart';
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/core/utils/date_formatter_util.dart';
 import 'package:marikina_market_mobile/core/shared/domain/enums/penalty_type.dart';
 import 'package:marikina_market_mobile/features/tickets/presentation/widgets/ticket_paper_field.dart';
 import 'package:marikina_market_mobile/features/tickets/presentation/widgets/ticket_paper_field_group.dart';
 import 'package:marikina_market_mobile/features/tickets/presentation/widgets/ticket_paper_section_title.dart';
+import 'package:marikina_market_mobile/features/tickets/presentation/widgets/severity_level_badge.dart';
 
 class PenaltyDetailsSection extends StatelessWidget {
-  final Severity? severity;
+  final int? severityLevel;
   final PenaltyType penaltyType;
   final double? totalFineAmount;
   final int? communityHrs;
 
   const PenaltyDetailsSection({
-    required this.severity,
+    required this.severityLevel,
     required this.penaltyType,
     required this.totalFineAmount,
     required this.communityHrs,
@@ -27,26 +27,6 @@ class PenaltyDetailsSection extends StatelessWidget {
     locale: 'en_PH',
     symbol: '₱',
   );
-
-  Color _getBgColor() {
-    if (severity == Severity.high) {
-      return AppColors.secondaryRed;
-    } else if (severity == Severity.moderate) {
-      return AppColors.primaryYellow;
-    } else {
-      return AppColors.tertiary;
-    }
-  }
-
-  Color _getColor() {
-    if (severity == Severity.high) {
-      return AppColors.primaryRed;
-    } else if (severity == Severity.moderate) {
-      return AppColors.secondaryYellow;
-    } else {
-      return AppColors.primary;
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,27 +47,12 @@ class PenaltyDetailsSection extends StatelessWidget {
           spacing: AppTheme.inspectionSmallGap,
           fields: [
             TicketPaperField(
-              label: 'SCORING SEVERITY:',
-              value: severity?.value ?? 'Unconfigured',
-              valueWidget: severity == null
-                  ? null
-                  : Align(
-                      alignment: Alignment.centerLeft,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          color: _getBgColor(),
-                        ),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 5,
-                        ),
-                        child: Text(
-                          severity!.value,
-                          style: TextStyle(color: _getColor()),
-                        ),
-                      ),
-                    ),
+              label: 'SEVERITY LEVEL:',
+              value: SeverityLevelBadge.label(severityLevel),
+              valueWidget: Align(
+                alignment: Alignment.centerLeft,
+                child: SeverityLevelBadge(level: severityLevel),
+              ),
             ),
             TicketPaperField(label: 'PENALTY TYPE:', value: penalty),
             TicketPaperField(

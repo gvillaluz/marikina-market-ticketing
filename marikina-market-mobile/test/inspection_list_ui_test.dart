@@ -54,7 +54,7 @@ const inspectionResponse = <String, Object?>{
   'business_account_number': 'BUS-12',
   'stall_number': 'A-12',
   'status': 'Overdue',
-  'severity': 'Moderate',
+  'severity_level': 3,
   'ordinance_names': ['Keep the stall and its surroundings clean.'],
   'issued_at': '2026-10-07T08:00:00Z',
   'updated_at': '2026-10-07T08:00:00Z',

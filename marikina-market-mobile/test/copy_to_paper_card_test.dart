@@ -16,7 +16,6 @@ Ordinance ordinance(int id, String? section, String title) => Ordinance(
   title: title,
   description: '',
   category: OrdinanceCategory.sanitation,
-  severity: null,
   createdAt: DateTime(2026, 1, 1),
   updatedAt: DateTime(2026, 1, 1),
   isActive: true,

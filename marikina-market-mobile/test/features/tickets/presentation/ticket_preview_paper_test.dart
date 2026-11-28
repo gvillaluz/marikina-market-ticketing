@@ -6,7 +6,6 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:marikina_market_mobile/core/shared/domain/enums/penalty_type.dart';
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/core/theme/app_theme.dart';
 import 'package:marikina_market_mobile/features/tickets/data/models/ordinance_hive_model.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/inspection_form_data.dart';
@@ -56,7 +55,6 @@ void main() {
             title: 'Keep market aisles clear',
             description: 'Obstruction',
             category: OrdinanceCategory.sanitation,
-            severity: Severity.minor,
             createdAt: DateTime.utc(2026, 10, 7),
             updatedAt: DateTime.utc(2026, 10, 7),
             isActive: true,
@@ -79,7 +77,7 @@ void main() {
                       fineSummary: isTicket
                           ? FineSummary(
                               totalPaymentAmount: 1500,
-                              severity: Severity.minor,
+                              severityLevel: 1,
                               breakdownItems: [
                                 FineBreakdownItem(
                                   fineKind: FineKind.fixed,
@@ -87,7 +85,7 @@ void main() {
                                   ordinanceNo: '2026-123456789',
                                   section: '8',
                                   paymentAmount: 1500,
-                                  severity: Severity.minor,
+                                  severityLevel: 1,
                                   offenseNumber: 1,
                                   isDuplicate: false,
                                 ),

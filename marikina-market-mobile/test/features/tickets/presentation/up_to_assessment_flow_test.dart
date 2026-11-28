@@ -24,7 +24,7 @@ import '../data/models/penalty_terms_contract_test.dart' show provisionalFine;
 
 Map<String, Object?> calculation([double? amount, double cap = 1000]) => {
   'total_payment_amount': amount,
-  'highest_severity': 'High',
+  'severity_level': 4,
   'allow_blood_donation': true,
   'allow_community_service': true,
   'breakdown': [
@@ -33,7 +33,7 @@ Map<String, Object?> calculation([double? amount, double cap = 1000]) => {
       'ordinance_no': '11',
       'section': '53',
       'payment_amount': amount,
-      'severity': 'High',
+      'severity_level': 4,
       'offense_number': 1,
       'is_duplicate': false,
       'fine_kind': 'UpTo',
@@ -171,7 +171,7 @@ void main() {
           ordinances: [
             OrdinanceModel.fromJson({
               ...ordinanceResponse,
-              'severity': 'High',
+              'severity_level': 4,
               'warning_eligible': true,
             }).toEntity(),
           ],

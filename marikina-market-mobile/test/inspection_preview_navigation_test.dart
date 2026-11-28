@@ -22,7 +22,6 @@ import 'package:marikina_market_mobile/features/auth/presentation/bloc/auth_stat
 import 'package:marikina_market_mobile/features/tickets/data/models/ordinance_hive_model.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/vendor_summary.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/fine_summary.dart';
-import 'package:marikina_market_mobile/core/shared/domain/enums/severity.dart';
 import 'package:marikina_market_mobile/features/tickets/presentation/inspections/widgets/form/fine_summary_section.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/enums/business_type.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/enums/violation_type.dart';
@@ -125,7 +124,7 @@ void main() {
                     items: [],
                     fineSummary: FineSummary(
                       totalPaymentAmount: 12500.50,
-                      severity: Severity.minor,
+                      severityLevel: 1,
                       breakdownItems: [],
                     ),
                     isTicket: true,
@@ -247,7 +246,7 @@ void main() {
                 case '/enforcer/tickets/fine-summary':
                   return reply(options, {
                     'total_payment_amount': 100,
-                    'highest_severity': 'Minor',
+                    'severity_level': 1,
                     'breakdown': [
                       {
                         'ordinance_id': 1,
@@ -255,7 +254,7 @@ void main() {
                         'section': '53',
                         'payment_amount': 100,
                         'fine_kind': 'Fixed',
-                        'severity': 'Minor',
+                        'severity_level': 1,
                         'offense_number': 1,
                         'is_duplicate': false,
                       },

@@ -108,7 +108,7 @@ void main() {
             'ordinance_no': '2026-123456789',
             'series': '2026',
             'category': 'Others',
-            'severity': 'High',
+            'severity_level': 4,
             'warning_eligible': true,
             'specific_category': 'Market clearance and stall requirements',
           };
@@ -123,7 +123,7 @@ void main() {
                     'id': 2,
                     'section': '70',
                     'ordinance_no': 'Minor without warning permission',
-                    'severity': 'Minor',
+                    'severity_level': 1,
                     'warning_eligible': false,
                   },
                 ]),
