@@ -1,63 +1,42 @@
 """One recommendation run.
 
-Reads every warning and ticket issued in the last 30 days, runs the frozen final model
-(v4) on each description, and saves the findings and section recommendations in one
-transaction. Warnings and tickets are only read. If anything fails, nothing is saved.
+Reads every warning and ticket issued in the last 30 days, runs the recommendation model
+(marikina-market-nlp) on each description, and saves the findings and section recommendations
+in one transaction. Warnings and tickets are only read. If anything fails, nothing is saved.
 
 Settings come from the environment:
-  MODEL_DIR   the delivered model folder ("description-model/New Training Model").
   PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD   the standard PostgreSQL settings.
 
-Run it with the model's own Python and -B, so nothing is written inside the locked model
-folder:  python -B run.py
+Run it from a folder that holds models/recommendation-model and config/taxonomy.csv, with
+predict.py importable (in the package they sit next to this file):  python -B run.py
 """
 
 import csv
 from datetime import datetime, timedelta, timezone
-import importlib.util
-import os
-from pathlib import Path
-import sys
+import hashlib
+import json
 
 import psycopg
 
+from predict import classify
 from recommendations import summarize_sections
 
 WINDOW = timedelta(days=30)
+MODEL_VERSION = "multilingual-e5-small run 3"
 
 
-def load_model(model_dir):
-    """Load the model the same way its own grading tool does, after the same self-check."""
-    sys.dont_write_bytecode = True
-    frozen = Path(model_dir) / "evaluation" / "frozen-final-v4"
-    spec = importlib.util.spec_from_file_location("frozen_evaluate", frozen / "evaluate.py")
-    evaluate = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(evaluate)
-    manifest = evaluate.verify_snapshot()
+def load_model():
+    """Check that the model file is the one its manifest names, then read the categories."""
+    with open("models/recommendation-model/manifest.json", encoding="utf-8") as file:
+        expected = json.load(file)["models/recommendation-model/model.safetensors"]
+    with open("models/recommendation-model/model.safetensors", "rb") as file:
+        actual = hashlib.file_digest(file, "sha256").hexdigest()
+    if actual != expected:
+        raise ValueError("The model file does not match its manifest")
 
-    sys.path.insert(0, str(evaluate.SCRIPTS))
-    from evaluate_targeted_v4 import CHECKS, PilotReplay, normalize, with_targeted_v4
-    import evaluate_pilot_consumption
-
-    # The frozen baseline's fingerprint list names its files with Windows "\" separators. Read them as "/"
-    # so the same check also runs on Linux (the daily Azure job). Every fingerprint is still checked.
-    digest = evaluate_pilot_consumption.digest
-    evaluate_pilot_consumption.digest = lambda path: digest(Path(str(path).replace("\\", "/")))
-
-    if list(CHECKS) != [addon["id"] for addon in manifest["enabled_add_ons"]]:
-        raise ValueError("Frozen add-on order differs from the manifest")
-    pilot = PilotReplay()
-    if pilot.verifier.cutoff != manifest["global_verifier_cutoff"]:
-        raise ValueError("Frozen verifier cutoff differs from the manifest")
-
-    def classify(descriptions):
-        baseline = pilot.predict(descriptions)
-        return [with_targeted_v4(text, codes, normalize)[0]
-                for text, codes in zip(descriptions, baseline, strict=True)]
-
-    with (evaluate.SCRIPTS.parent / "config" / "taxonomy.csv").open(encoding="utf-8", newline="") as file:
+    with open("config/taxonomy.csv", encoding="utf-8", newline="") as file:
         taxonomy = {row["code"]: row for row in csv.DictReader(file)}
-    return manifest["version"], classify, taxonomy
+    return MODEL_VERSION, classify, taxonomy
 
 
 def read_records(conn, window_start, window_end):
@@ -98,7 +77,7 @@ def save(conn, run, findings, cards):
 def main():
     started_at = datetime.now(timezone.utc)
     window_start = started_at - WINDOW
-    model_version, classify, taxonomy = load_model(os.environ["MODEL_DIR"])
+    model_version, classify, taxonomy = load_model()
     with psycopg.connect() as conn:
         records = read_records(conn, window_start, started_at)
         conn.commit()
