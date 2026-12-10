@@ -4,7 +4,8 @@ Parked and deferred work. Nothing here is approved; each item needs its own appr
 
 ## Backlog (parked, not approved)
 
-- Noted 2026-11-08 (phone-only fixes closure), not fixed: the saved ticket page on the phone still labels the business address just "ADDRESS"; the server still saves status-change notification text with no control number and a blank business name.
+- Noted 2026-11-08 (phone-only fixes closure), still not fixed when rechecked 2026-12-11: the saved ticket page on the phone still labels the business address just "ADDRESS" (`violator_detail_section.dart`); the server's status-change notification text still has no control number, and when an officer changes the status by hand the business name may be blank because the ticket is loaded without its business (`TicketService.cs`; the daily Overdue job loads it).
+- Hosted demo: the system stays local for now (decided 2026-12-11), so nothing is put on the demo. If hosting resumes: put the restore changes and the backup download fix (#156) on the demo (server first, then website, then the phone app); before that, check that the demo database login owns the tables (query in `marikina-market-api/MarikinaMarket.API/BACKUPS.md`). The 2026-12-10 update was prepared but not applied: server image `marikina-market-api:2dee91e` and model image `marikina-market-model:0602495` are uploaded, and the demo database changes have not been run there (their scripts are in `evidence/hosted-update-2026-12-10/` in the local project folder only, not saved in Git).
 - Existing package/build warnings.
 - Criterion-3 closure observations: five retained analyzer infos and Android tooling warnings (AGP 8.11.1 and Kotlin 2.2.20 nearing end of Flutter support). Unrelated to the accepted criterion-3 requirements; retained for a separate approved maintenance decision. See [closure record](docs/criterion-3-closure.md). The vendor-records paging stall was resolved by the mobile vendor-end removal (2026-11-02).
 
@@ -16,5 +17,4 @@ Public vendor lookup, vendor mobile expansion, printing, SMS, bulk imports, cust
 
 ## Open follow-ups (added 2026-11-26)
 
-- Restore from the website: put the restore changes and the backup download fix (#156) on the demo (server first, then website, then the phone app). Before that, check that the demo database login owns the tables (query in `marikina-market-api/MarikinaMarket.API/BACKUPS.md`).
-- `recovery-guide.md` still says the website's Restore button is switched off; update it for restore from the website.
+- Still open when rechecked 2026-12-11: `recovery-guide.md` says the website's Restore button is switched off; update it for restore from the website.
