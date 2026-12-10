@@ -1,5 +1,7 @@
 # Handoff: soften the training fix (Gate 2, option 2)
 
+**Closed, not used:** tried on 2026-12-09 (square root, then power 0.75); both did worse on the quiz, so the change was undone and run 2's settings kept. Moved here from `marikina-market-nlp/` on 2026-12-11; the text below is unchanged.
+
 Date: 2026-12-09. Branch: `training-pipeline`, main folder (the user rejected worktrees for this work). Nothing is committed.
 Read the root `CLAUDE.md` first. Background: `training-pipeline.md` (Gate 2) and `handoff-step-3b.md` (the full story so far).
 

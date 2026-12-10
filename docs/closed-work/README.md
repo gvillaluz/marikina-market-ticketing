@@ -6,12 +6,17 @@ One file per task, grouped by topic. These are the notes that used to sit in `ro
 - [Slice 1](ordinance-revision/slice-1.md) — closed 2026-10-31
 - [Slice 2](ordinance-revision/slice-2.md) — closed 2026-11-01
 - [Slice 3](ordinance-revision/slice-3.md) — closed 2026-11-01
+- [Slice 2 plan](ordinance-revision/ordinance-slice2-plan.md) and [Slice 3 plan](ordinance-revision/ordinance-slice3-plan.md) — moved here from `docs/` on 2026-12-11
 
 ## business-records
 - [Part 1 criteria](business-records/part-1-criteria.md) — closed 2026-10-30
 - [Criterion 4 closure](business-records/criterion-4-closure.md) — 2026-10-30
 - [Criterion 5 assessment](business-records/criterion-5-assessment.md) — 2026-10-30
 - [Criterion 5 closure](business-records/criterion-5-closure.md) — 2026-10-30
+- [Business records revision](business-records/revision-business-records.md), [person-record proposal](business-records/revision-person-identity-proposal.md) and [criterion 3 closure](business-records/criterion-3-closure.md) — closed 2026-10-28 to 2026-10-29; moved here from `docs/` on 2026-12-11
+
+## website
+- [Ticket window photo layout](website/web-ticket-photos-design.md) and its [visual](website/web-ticket-photos-visual.html) — built 2026-11-13 (PR #48); moved here from `docs/` on 2026-12-11
 
 ## website-step-7
 - [Slice 1, ticket tables](website-step-7/slice-1-ticket-tables.md) — 2026-11-06
@@ -50,9 +55,15 @@ One file per task, grouped by topic. These are the notes that used to sit in `ro
 - [Calculated counts and the violator's name](scanning/record-name.md) — closed 2026-11-10
 - [The server's checks at Submit](scanning/submit-server-checks.md) — closed 2026-11-11
 - [OCR dropped](scanning/ocr-dropped.md) — 2026-11-04
+- [OCR study plan](scanning/revision-ocr-feasibility-plan.md) and [where we stopped](scanning/revision-ocr-next-session.md) — dropped 2026-11-04; moved here from `docs/` on 2026-12-11
 
 ## recommended-actions
 - [Step 4, administrator review](recommended-actions/step-4-administrator-review.md) — closed 2026-11-13 (PR #49)
+- [Old model plan](recommended-actions/recommended-actions-model-plan.md) — all steps done; model replaced 2026-12-10; moved here from `docs/` on 2026-12-11
+- [Training step 3b](recommended-actions/handoff-step-3b.md) — built and used for the current model; [soften the training](recommended-actions/handoff-soften-training.md) — tried 2026-12-09, not used; both moved here from `marikina-market-nlp/` on 2026-12-11
+
+## monorepo-cutover
+- [Cutover record](monorepo-cutover/cutover-verification.md) and [environment check](monorepo-cutover/environment-verification.md), with `history-migration.json` and `sanitization-inventory.json` — 2026-10-21; moved here from `docs/` on 2026-12-11
 
 ## phases
 - [Phase 0 baseline](phases/phase-0-baseline.md)

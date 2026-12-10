@@ -2,7 +2,7 @@
 
 **Closure update 2026-10-29:** criterion 3, including this foundation slice, is closed with recorded unrelated limits. The later isolated API suite completed with 632 passes/2 skips; the earlier unfinished API run below is historical. See [criterion-3 closure](criterion-3-closure.md) for the reviewed live evidence and user-approved disposition. Historical “resume here” instructions below do not start additional work.
 
-Updated 2026-10-28. **The reduced API/admin-web registry foundation is implemented and real API/web live checks passed. The user subsequently authorized applying PersonRegistry only to local disposable marikina_market_e2e; that migration passed with existing data preserved. The full API suite still has an unresolved stalled run, so slice closure and criterion 3 remain open.** No package or mobile product code changed. See the [live verification report](../evidence/revision-person-registry-2026-10-28/live-verification.md).
+Updated 2026-10-28. **The reduced API/admin-web registry foundation is implemented and real API/web live checks passed. The user subsequently authorized applying PersonRegistry only to local disposable marikina_market_e2e; that migration passed with existing data preserved. The full API suite still has an unresolved stalled run, so slice closure and criterion 3 remain open.** No package or mobile product code changed. See the [live verification report](../../../evidence/revision-person-registry-2026-10-28/live-verification.md).
 
 ## Resume here
 
@@ -12,7 +12,7 @@ The proposed next slice is the API/admin-web person registry only: required name
 
 ## Confirmed ticket workflow
 
-The intended flow is already in the [roadmap](../roadmap.md):
+The intended flow is already in the [roadmap](../../../roadmap.md):
 
 **Scan → system extracts and cross-checks information → enforcer reviews and may edit → Verify → Submit.**
 
@@ -22,7 +22,7 @@ Any edit to verified ticket information clears verification and disables Submit.
 
 Ticket corrections and registry edits are separate. Editing a paper name does not rename a person, change a business owner, auto-create a person or merge history. The later system check must reassess identity-dependent results when relevant ticket information changes. Registry maintenance remains admin-only.
 
-The original proposal's default manual-selection workflow is superseded. Its [saved copy](../evidence/revision-business-records-2026-10-27/criterion-3-original-proposal.md) is planning history, not the active implementation proposal.
+The original proposal's default manual-selection workflow is superseded. Its [saved copy](../../../evidence/revision-business-records-2026-10-27/criterion-3-original-proposal.md) is planning history, not the active implementation proposal.
 
 ## Confirmed person rules
 
@@ -114,7 +114,7 @@ Passing this foundation does not close all of criterion 3. It provides the regis
 
 Reuse the existing roadmap flow; do not add a duplicate requirement or implement OCR now. Later tickets need a distinct person foreign key and paper_violator_name alongside their original business link. Business owner and person remain independent. Ticket.VendorId currently points to Business and must not silently become a person key. Preserve ticket IDs/evidence/settlement links; do not repeat the prior business reset or infer historical violators from owners.
 
-Current later-integration consumers include [Ticket.cs](../marikina-market-api/MarikinaMarket.API/Domain/Entities/Ticket.cs), [CreateTicketRequest.cs](../marikina-market-api/MarikinaMarket.API/Application/DTOs/Tickets/Request/CreateTicketRequest.cs), TicketService/TicketRepository, [OrdinanceRepository.cs](../marikina-market-api/MarikinaMarket.API/Infrastructure/Repositories/OrdinanceRepository.cs), fine-summary/warning-check and ticket list/detail routes; React ticket types/violator display; and Flutter [save_inspection_params.dart](../marikina-market-mobile/lib/features/tickets/data/models/params/save_inspection_params.dart), inspection state/preview/detail/remote sources. Their exact file/style and contract scope will be gated together.
+Current later-integration consumers include [Ticket.cs](../../../marikina-market-api/MarikinaMarket.API/Domain/Entities/Ticket.cs), [CreateTicketRequest.cs](../../../marikina-market-api/MarikinaMarket.API/Application/DTOs/Tickets/Request/CreateTicketRequest.cs), TicketService/TicketRepository, [OrdinanceRepository.cs](../../../marikina-market-api/MarikinaMarket.API/Infrastructure/Repositories/OrdinanceRepository.cs), fine-summary/warning-check and ticket list/detail routes; React ticket types/violator display; and Flutter [save_inspection_params.dart](../../../marikina-market-mobile/lib/features/tickets/data/models/params/save_inspection_params.dart), inspection state/preview/detail/remote sources. Their exact file/style and contract scope will be gated together.
 
 Resolve before dependent integration: ambiguous/absent identity handling and office handoff, matching/confidence rules, history visibility across enforcers, per-ordinance versus combined offense eligibility, treatment of warnings/contested/cancelled/settled/late records, legacy ticket identity transition and submitted-record identity correction. These do not block standalone registry maintenance, but block claiming verified identity, person-based fines or completed criterion 3.
 

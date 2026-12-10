@@ -10,7 +10,7 @@ One product repository containing independently built applications:
 
 Read AGENTS.md and the affected application's AGENTS.md before changing code. Deferred mobile work is in deferred-enforcer-slices.md.
 
-Start with the [environment setup guide](environment-setup.md) for prerequisites, PostgreSQL, ASP.NET Core User Secrets, Firebase, SMTP, B2 storage, backups, and web/mobile local configuration. The [verification report](docs/environment-verification.md) distinguishes automated checks from services that still need manual setup. The [deployment guide](deployment-guide.md) is the step-by-step for updating the demo on Azure (database, server, website, phone app, daily recommendations). The [recovery guide](recovery-guide.md) covers restoring from a backup and what to do when a service is down.
+Start with the [environment setup guide](environment-setup.md) for prerequisites, PostgreSQL, ASP.NET Core User Secrets, Firebase, SMTP, B2 storage, backups, and web/mobile local configuration. The [verification report](docs/closed-work/monorepo-cutover/environment-verification.md) distinguishes automated checks from services that still need manual setup. The [deployment guide](deployment-guide.md) is the step-by-step for updating the demo on Azure (database, server, website, phone app, daily recommendations). The [recovery guide](recovery-guide.md) covers restoring from a backup and what to do when a service is down.
 
 ## Build and test
 
@@ -26,4 +26,4 @@ Keep credentials in the existing user-secrets/environment mechanisms. Do not com
 
 One root Git repository contains all three applications and their sanitized histories. It is published on GitHub (`gvillaluz/marikina-market-ticketing`), and changes are merged through pull requests.
 
-Original source trees and Git metadata were retained in the ignored local recovery backup `.workspace-backups/monorepo-cutover-20261021` on the computer where the migration was done (it is not on every computer). Local credentials, caches and historical evidence remain private. See the [candidate verification history](docs/environment-verification.md) and the [cutover report](docs/cutover-verification.md).
+Original source trees and Git metadata were retained in the ignored local recovery backup `.workspace-backups/monorepo-cutover-20261021` on the computer where the migration was done (it is not on every computer). Local credentials, caches and historical evidence remain private. See the [candidate verification history](docs/closed-work/monorepo-cutover/environment-verification.md) and the [cutover report](docs/closed-work/monorepo-cutover/cutover-verification.md).

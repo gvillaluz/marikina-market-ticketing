@@ -8,7 +8,7 @@ namespace MarikinaMarket.API.Infrastructure.Migrations
 
     public sealed record WorkbookOrdinance(int? LegacyId, string Section, string Title, ViolationCategory Category, string? SpecificCategory, WorkbookTier[] Tiers);
 
-    // Ordinance 011, Series 2014 catalog from the user-approved workbook (docs/ordinance-slice3-plan.md).
+    // Ordinance 011, Series 2014 catalog from the user-approved workbook (docs/closed-work/ordinance-revision/ordinance-slice3-plan.md).
     // Blood donation is never enabled ("Not stated"); community service only on monetary first offenses.
     public static class OrdinanceWorkbookCatalogData
     {

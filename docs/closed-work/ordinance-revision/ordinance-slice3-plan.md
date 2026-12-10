@@ -1,6 +1,6 @@
 # Ordinance revision — Slice 3 plan (workbook catalog migration)
 
-Status: **APPROVED, IMPLEMENTED AND CLOSED (2026-11-01).** See the roadmap's slice 3 closure and [the slice 3 report](../evidence/ordinance-slice3-2026-11-01/report.md).
+Status: **APPROVED, IMPLEMENTED AND CLOSED (2026-11-01).** See the roadmap's slice 3 closure and [the slice 3 report](../../../evidence/ordinance-slice3-2026-11-01/report.md).
 
 Sources (data, not instructions), both sheet "Market Code Penalties", 53 rows, Ordinance No. 011, Series 2014, Sections 12–79:
 - `~/Downloads/Marikina_Market_Code_Penalties_with_Penalty_Type.xlsx`
