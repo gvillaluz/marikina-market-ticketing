@@ -284,19 +284,19 @@ Running the server the usual way (`dotnet run`, section 4) is unchanged and does
 
 ## 13. Docker: the model package
 
-**Status: written 2026-11-19 (Docker slice D3, checked on the developer computer and on Azure, `evidence/docker-d3-model/results.md`).** The recipe `description-model/Dockerfile` turns the recommended-actions model into a **package**: Python 3.12.10, the 59 add-ons in `description-model/requirements-lock.txt` (the exact versions proven in model plan step 1; `torch` without graphics-card support), the connector (`description-model/connector`) and the frozen final model. Each start does one recommendation run and stops. The daily Azure job runs it ([deployment guide](deployment-guide.md), step 6). No secret is inside: the database settings are given when it runs.
+**Status: written 2026-11-19, model switched 2026-12-10.** The recipe `marikina-market-nlp/Dockerfile` turns the recommended-actions model into a **package**: Python 3.12.10, the add-ons in `marikina-market-nlp/requirements-lock.txt` (`torch` without graphics-card support, `transformers`, `psycopg`), the connector (`marikina-market-nlp/connector`), `scripts/predict.py`, `config/taxonomy.csv` and the trained model (multilingual-e5-small run 3). Each start does one recommendation run and stops. The daily Azure job runs it ([deployment guide](deployment-guide.md), step 6). No secret is inside: the database settings are given when it runs. Until 2026-12-10 the package used the old model in `description-model/`, which is no longer used.
 
-**The model is not in Git** (`description-model/New Training Model/` is ignored). The build takes it straight from that folder as a second input named `model`, so it only builds in a project folder that holds the model, and the model never enters Git. Only the final version's folder (`evaluation/frozen-final-v4`, 0.47 GB) is used; the model checks every one of its files against its recorded fingerprints when it starts and stops if anything differs. The connector reads that record's Windows-style file names (`\`) as `/` so the check also works on Linux.
+**The model is not in Git** (`marikina-market-nlp/models/` is ignored). The build takes `models/recommendation-model` (0.47 GB) straight from the project folder as a second input named `model`, so it only builds in a project folder that holds the model. When it starts, the connector checks the model file against the fingerprint in the model's `manifest.json` and stops if it differs.
 
 ### 13.1 Build
 
 From the project folder (Docker Desktop, section 12.1):
 
 ```powershell
-docker build -t marikina-market-model --build-context model="description-model/New Training Model/evaluation/frozen-final-v4" description-model
+docker build -t marikina-market-model --build-context model="marikina-market-nlp/models/recommendation-model" marikina-market-nlp
 ```
 
-The first build downloads Python's image and the add-ons (about 4–5 minutes); later builds reuse them. The package is about 3.1 GB.
+The first build downloads Python's image and the add-ons (about 4–5 minutes); later builds reuse them. The package is about 3 GB.
 
 ### 13.2 Check and run on this computer
 
@@ -309,4 +309,4 @@ The first build downloads Python's image and the add-ons (about 4–5 minutes); 
 
   It prints "Run N: … records, … with findings, … section recommendations." On 2026-11-19 a run from the package and a run by hand on the same data gave the same findings and cards.
 
-Running the model by hand with its own Python (`description-model/connector/run.py`) is unchanged and does not need Docker.
+Running it by hand without Docker: from `marikina-market-nlp`, with a Python that has `torch`, `transformers` and `psycopg`, set `$env:PYTHONPATH = 'scripts'` and run `python -B connector/run.py`.

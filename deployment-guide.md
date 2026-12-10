@@ -35,7 +35,7 @@ Always update in this order, skipping the parts that did not change:
 - The **backup** comes first, so you can go back if something fails.
 - The **database** comes before the server, because a new server may need new tables or columns.
 - The **server** comes before the website and phone app, because they may use something new on the server.
-- **6. Daily recommendations** only needs updating when the recommendation model or its connector (`description-model/connector`) changes.
+- **6. Daily recommendations** only needs updating when the recommendation model or its connector (`marikina-market-nlp/connector`) changes.
 - Finish with **7. Checks after updating**.
 
 ## Before you start
@@ -177,13 +177,13 @@ Phones with an app built before 2026-11-19 still point at the old server. They m
 
 ## 6. Daily recommendations (only when the model or connector changes)
 
-The daily job runs the recommendation model every day at 4:00 AM Manila: it reads the warnings and tickets of the last 30 days and updates the Recommended Actions page. It only needs updating when `description-model/` changes.
+The daily job runs the recommendation model every day at 4:00 AM Manila: it reads the warnings and tickets of the last 30 days and updates the Recommended Actions page. It only needs updating when the model or the code in `marikina-market-nlp/` (connector, `scripts/predict.py`, `config/taxonomy.csv`) changes.
 
 1. **Build and upload the model package** from the main project folder (it holds the model, which is not in Git). It takes about 5 minutes the first time and is about 3 GB:
 
    ```powershell
    $tag = git rev-parse --short HEAD
-   docker build -t marikinamarketregistry.azurecr.io/marikina-market-model:$tag --build-context model="description-model/New Training Model/evaluation/frozen-final-v4" description-model
+   docker build -t marikinamarketregistry.azurecr.io/marikina-market-model:$tag --build-context model="marikina-market-nlp/models/recommendation-model" marikina-market-nlp
    az acr login --name marikinamarketregistry
    docker push marikinamarketregistry.azurecr.io/marikina-market-model:$tag
    ```
