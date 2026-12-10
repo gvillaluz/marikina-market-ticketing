@@ -139,6 +139,8 @@ When I correct you or reject your approach:
 
 7. [DESIGN] Always use both installed design skills when planning, building or reviewing any change to how a screen looks or works — ui-ux-pro-max for usability, readability and accessibility, and impeccable for visual quality and removing generic AI-looking design — because matching the existing screens is not enough on its own and the user expects design best practice checked.
 
+8. [CODE] Always write all code (application code, scripts and tests) in the plainest form a beginner can follow, and never write clever or "smart" code such as packed one-liners, tricks or extra layers, because the user strictly values simplicity over complexity.
+
 ## Agent skills
 
 ### Issue tracker

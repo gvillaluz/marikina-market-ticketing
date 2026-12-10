@@ -60,3 +60,23 @@ A Cash Fine ticket that has been settled. Only Cash Fine tickets can be Paid.
 
 **Cleared**:
 A Blood Donation or Community Service ticket that has been settled. Never used for Cash Fine.
+
+## Recommended actions
+
+**Recommended Action**:
+A suggested next step for a market section where the same Violation Category appears on at least two warnings or tickets in the last 30 days. Shown to administrators from highest risk to lowest.
+_Avoid_: Smart recommendation, AI suggestion
+
+**Violation Category**:
+One of the 29 violation groupings used to group related issues for Recommended Actions, carrying a fixed category weight from 1 to 3 and one standard action text. Separate from an individual Ordinance on a ticket.
+_Avoid_: Topic, class label
+
+**Finding**:
+A Violation Category identified from the written description of a submitted warning or ticket. One record can have zero, one or more Findings, and ticked ordinances do not create Findings.
+
+**Section Risk Level**:
+The rank of a market section's 30-day violation pattern on a Recommended Action: Low, Moderate or High, where warnings count at half the weight of tickets. Never used for a ticket's 1–5 Market Code Severity Level.
+_Avoid_: Severity Level
+
+**Pattern Confidence**:
+How strongly a market section's 30-day record count backs a Recommended Action: High (8 or more warnings and tickets in the section), Moderate (5 to 7) or Low (4 or fewer).
