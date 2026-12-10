@@ -1,5 +1,7 @@
 # Recommended actions: model plan
 
+**Closed:** all four steps done (step 4 merged as PR #49 on 2026-11-13). The model this plan used was replaced on 2026-12-10 (PR #180) and its folder `description-model/` was removed on 2026-12-11. Moved here from `docs/` on 2026-12-11; the text below is unchanged.
+
 **Status (2026-11-13):** step 1 ran and passed. Step 2 is closed (2026-11-11, user decision): built and checked live on the test database. Step 3 is closed (2026-11-12, user decision): built and checked live on the test database; committed with steps 1 and 2 on the `recommended-actions` branch for a pull request. Step 4 is closed (2026-11-13, user decision): merged as PR #49. Step 5 is not approved.
 
 This file records what the review of the `description-model` folder found, what has been decided, and what is still open. It does not authorize any work. Each step needs its own approval, as `feature-workflow.md` requires.

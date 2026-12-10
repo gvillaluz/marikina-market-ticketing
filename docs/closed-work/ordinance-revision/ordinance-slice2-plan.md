@@ -1,6 +1,6 @@
 # Ordinance revision — slice 2: penalty-tier behavior
 
-Status: **CLOSED 2026-11-01** by explicit user approval. Implementation approved 2026-10-31. Migration 20261031112520_OrdinancePenaltyRules was separately authorized and applied only to disposable local marikina_market_e2e with a readable recovery backup and preservation/backfill checks. Final results and accepted limits: see the roadmap's slice 2 closure and [the slice 2 report](../evidence/ordinance-slice2-2026-10-31/report.md).
+Status: **CLOSED 2026-11-01** by explicit user approval. Implementation approved 2026-10-31. Migration 20261031112520_OrdinancePenaltyRules was separately authorized and applied only to disposable local marikina_market_e2e with a readable recovery backup and preservation/backfill checks. Final results and accepted limits: see the roadmap's slice 2 closure and [the slice 2 report](../../../evidence/ordinance-slice2-2026-10-31/report.md).
 
 ## User story and confirmed rules
 

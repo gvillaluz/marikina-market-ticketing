@@ -5,7 +5,7 @@ Closed at the user's request after a read-only review of the evidence on file. N
 ## 1. Enforcer login, business/person lookup, citation/warning recording, evidence retrieval
 
 Live on the real disposable API, the website and the Android phone V2529:
-- Business records and person records: [business records live verification](../../../evidence/revision-business-records-2026-10-27/live-verification.md) (2026-10-28), [criterion 3 closure](../../criterion-3-closure.md) (2026-10-29).
+- Business records and person records: [business records live verification](../../../evidence/revision-business-records-2026-10-27/live-verification.md) (2026-10-28), [criterion 3 closure](../business-records/criterion-3-closure.md) (2026-10-29).
 - Citation capture with paper reference, photos and issuing enforcer: [paper metadata](../../../evidence/revision-paper-metadata-2026-10-29/verification-report.md), [photo roles](../../../evidence/revision-photo-roles-2026-10-30/verification-report.md); warnings: [warning person](../../../evidence/revision-warning-person-2026-10-30/verification-report.md).
 - Find the business and the violator, then submit: [A1 live](../../../evidence/ticket-flow-a1-live/results.md) (2026-11-06), [phone fixes live](../../../evidence/phone-fixes-live/results.md) (ticket E2E-PF-0001), [scanner live](../../../evidence/ticket-flow-a2c-live/results.md) (ticket LIVE-A2C-0001).
 - Saved evidence (scan, supporting photos, change history) retrieved on the website: [ticket change history live](../../../evidence/ticket-change-history-live/results.md).

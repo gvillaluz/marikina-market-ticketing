@@ -1,5 +1,7 @@
 # Web ticket modal: photo evidence layout
 
+**Closed:** built and merged 2026-11-13 as PR #48 (c540185). Moved here from `docs/` on 2026-12-11; the text below is the original design and is unchanged.
+
 **Summary.** The photo section of the web ticket modal (`TicketPhotoEvidenceSection`) will match the phone's new "Ticket Photos" design, built with CSS Grid. The paper ticket sits on the left at a readable size and the supporting photos sit on the right, in one column on a narrow window. The wording is the phone's. Written warnings use the same layout with one "Paper warning" group. Visual: `docs/web-ticket-photos-visual.html` (a clickable copy of the modal with the three layouts for comparison; W2 is the chosen one).
 
 No web code has been written. The file plan below needs approval first, as the web rules require.

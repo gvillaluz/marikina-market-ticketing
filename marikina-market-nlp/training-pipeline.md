@@ -1,5 +1,7 @@
 # Recommended Actions Training Pipeline & Manual Data Cleaning Guide (`recommendation_model`)
 
+> **Note (2026-12-11):** the old model folder `description-model/` mentioned throughout this guide was removed. The connector it mentions now lives in `marikina-market-nlp/connector/`.
+
 This guide explains how to build the multi-market dataset, clean every row manually, and write the replacement `recommendation_model` model inside `marikina-market-nlp/` for the **Recommended Actions** feature — without breaking the database, API, website, or mobile app.
 
 ---

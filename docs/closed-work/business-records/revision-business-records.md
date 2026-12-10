@@ -19,7 +19,7 @@ The user approved a documentation-only review of the existing Business/Businesse
 
 The former requirement to preserve old vendor IDs, account links and ticket history was superseded by the user's explicit approval to delete old vendor accounts/profiles and their linked tickets/history. New business IDs were generated after the reset; no transfer of old row values is claimed. The migration execution was separately authorized for the disposable local database. No additional migration, database access or application change was needed for this reconciliation.
 
-Source mappings, transition evidence, updated contracts and existing live web/API/V2529 results support the rename closure. Legacy `VendorId`/`vendor_id` relationship names and some Vendor-prefixed DTO/service names remain compatibility names targeting Business; closing criterion 2 does not claim a system-wide removal of the word vendor or completion of person-based citation/history work. See [criterion 2 assessment](../evidence/revision-business-records-2026-10-27/criterion-2-review.md).
+Source mappings, transition evidence, updated contracts and existing live web/API/V2529 results support the rename closure. Legacy `VendorId`/`vendor_id` relationship names and some Vendor-prefixed DTO/service names remain compatibility names targeting Business; closing criterion 2 does not claim a system-wide removal of the word vendor or completion of person-based citation/history work. See [criterion 2 assessment](../../../evidence/revision-business-records-2026-10-27/criterion-2-review.md).
 
 ## Field-by-field transition
 

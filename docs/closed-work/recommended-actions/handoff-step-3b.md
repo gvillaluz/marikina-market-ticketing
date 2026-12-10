@@ -1,5 +1,7 @@
 # Handoff: Gate 2, Step 3b (train the model + classify)
 
+**Closed:** built and used; the training it set up produced run 3, which the daily job has used since 2026-12-10 (PR #180). Moved here from `marikina-market-nlp/` on 2026-12-11; the text below is unchanged.
+
 Date: 2026-12-09. Branch: `training-pipeline`. Nothing is committed.
 Blueprint: `training-pipeline.md` (Gate 2). Read the root `CLAUDE.md` rules first.
 

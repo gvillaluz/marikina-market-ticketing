@@ -19,7 +19,7 @@ Read root and application `AGENTS.md` files. API, web and mobile remain separate
 
 ## 2. What was sanitized from Git history
 
-Paths in this table are relative to the named application directory. The migration inventory is [sanitization-inventory.json](docs/sanitization-inventory.json). It records file/key locations and classifications, never original values. Repeated historical revisions of the same key are grouped.
+Paths in this table are relative to the named application directory. The migration inventory is [sanitization-inventory.json](docs/closed-work/monorepo-cutover/sanitization-inventory.json). It records file/key locations and classifications, never original values. Repeated historical revisions of the same key are grouped.
 
 | Application | Original file and key | Replacement / environment variable | New credential or secure reuse? |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ Firebase client API keys and the web VAPID public key are client-visible configu
 
 The historical `.env.example` API-key entry was empty; it was not a removed credential. Its replacement example now provides an explicit placeholder. There are 10 actual file/key removal entries in the inventory.
 
-The historical database password and JWT signing default should be rotated wherever still used. JWT rotation invalidates tokens signed with the old secret. Sanitizing Git does not revoke credentials or erase existing clones. Original recovery bundles remain local and still contain the old history. Temporary import histories preserve commit authors, messages, dates and ancestry where possible; sanitized commits and descendants have new IDs. Commit maps are recorded in [history-migration.json](docs/history-migration.json). Existing signed tag signatures cannot remain valid after rewriting.
+The historical database password and JWT signing default should be rotated wherever still used. JWT rotation invalidates tokens signed with the old secret. Sanitizing Git does not revoke credentials or erase existing clones. Original recovery bundles remain local and still contain the old history. Temporary import histories preserve commit authors, messages, dates and ancestry where possible; sanitized commits and descendants have new IDs. Commit maps are recorded in [history-migration.json](docs/closed-work/monorepo-cutover/history-migration.json). Existing signed tag signatures cannot remain valid after rewriting.
 
 ## 3. API configuration and ASP.NET Core User Secrets
 
@@ -226,7 +226,7 @@ Safe examples must remain tracked; personal local files must not appear staged. 
 
 ## 10. Verification and remaining manual checks
 
-See [environment-verification.md](docs/environment-verification.md) for the actual migration/fresh-local-clone results and limitations. A placeholder-only checkout can be built/tested with restored dependencies, but cannot start the full live system without real authorized development configuration and a provisioned disposable database.
+See [environment-verification.md](docs/closed-work/monorepo-cutover/environment-verification.md) for the actual migration/fresh-local-clone results and limitations. A placeholder-only checkout can be built/tested with restored dependencies, but cannot start the full live system without real authorized development configuration and a provisioned disposable database.
 
 Repository checks after dependency restoration:
 
