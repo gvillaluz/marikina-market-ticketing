@@ -48,3 +48,9 @@
 
 # The delivered recommendation model (large files) must never be committed.
 /description-model/New Training Model/
+
+# Training data (sealed test set, raw outside datasets) and trained model weights must never be committed.
+/marikina-market-nlp/data/
+/marikina-market-nlp/models/
+/marikina-market-nlp/.venv/
+/marikina-market-nlp/**/__pycache__/
