@@ -245,41 +245,48 @@ test("the ratio card says warnings and tickets instead of inspections", () => {
   assert.doesNotMatch(html, /inspection/i);
 });
 
-test("the trend and time charts say they count tickets only", () => {
-  for (const name of ["ViolationTrendChart", "PeakViolationHeatmap"]) {
-    assert.match(render(name, { data: [] }), /Tickets only; warnings are not included\./);
-  }
+test("the time chart says it counts tickets only", () => {
+  assert.match(render("PeakViolationHeatmap", { data: [] }), /Tickets only; warnings are not included\./);
 });
 
-test("the trend chart draws one line per Severity Level with level wording", () => {
+test("the trend chart draws a tickets line and a warnings line per month", () => {
   const html = render("ViolationTrendChart", {
-    data: [{ year: 2026, month: 1, monthName: "Jan", level1Count: 0, level2Count: 0, level3Count: 0, level4Count: 0, level5Count: 5 }],
+    data: [{ year: 2026, month: 1, monthName: "Jan", ticketCount: 4, warningCount: 2 }],
   });
+  assert.match(html, /Tickets and Warnings Over Time/);
+  assert.match(html, /Monthly counts of tickets and warnings issued\./);
+  assert.doesNotMatch(html, /Tickets only|Level/);
   const legend = [...html.matchAll(/<i aria-hidden="true"><\/i>([^<]+)<\/span>/g)].map((match) => match[1]);
-  assert.deepEqual(legend, [
-    "Level 1 · Fine up to ₱1,000",
-    "Level 2 · Fine over ₱1,000",
-    "Level 3 · Confiscation or suspension",
-    "Level 4 · Closure or revocation",
-    "Level 5 · Imprisonment",
-  ]);
-  // Grid top rounds 5 up to 8 so its four steps are whole: 8, 6, 4, 2, 0. January's 5 sits at y 142 - 5/8 * 130 = 60.75.
-  assert.deepEqual([...html.matchAll(/text-anchor="end"[^>]*>(\d+)</g)].map((match) => match[1]), ["8", "6", "4", "2", "0"]);
-  assert.match(html, /<g class="series level5"><polyline points="38,60.75 /);
-  // Levels with no tickets all year draw no line, so they cannot paint over the baseline.
-  assert.equal([...html.matchAll(/<polyline/g)].length, 1);
-  assert.doesNotMatch(html, /Low|Medium|High/);
+  assert.deepEqual(legend, ["Tickets", "Warnings"]);
+  // Grid top is 4, so the steps are 4, 3, 2, 1, 0. January's 4 tickets sit at y 142 - 4/4 * 130 = 12; its 2 warnings at 142 - 2/4 * 130 = 77.
+  assert.deepEqual([...html.matchAll(/text-anchor="end"[^>]*>(\d+)</g)].map((match) => match[1]), ["4", "3", "2", "1", "0"]);
+  assert.match(html, /<g class="series tickets"><polyline points="38,12 /);
+  assert.match(html, /<g class="series warnings"><polyline points="38,77 /);
 });
 
-test("the risk ranking shows each business's highest Severity Level", () => {
-  const row = { businessName: "Synthetic Shop", offenseCount: 2, riskScore: 60 };
-  const html = render("VendorRiskRankingTable", {
+test("the trend chart skips a line with nothing all year and keeps its year picker", () => {
+  const html = render("ViolationTrendChart", {
     data: [
-      { ...row, rank: 1, businessAccountNumber: "BA-0001", highestSeverityLevel: 4 },
-      { ...row, rank: 2, businessAccountNumber: "BA-0002", highestSeverityLevel: null },
+      { year: 2025, month: 3, monthName: "Mar", ticketCount: 1, warningCount: 1 },
+      { year: 2026, month: 1, monthName: "Jan", ticketCount: 4, warningCount: 0 },
     ],
   });
-  assert.match(html, /<th scope="col">Highest Severity Level<\/th>/);
-  assert.match(html, /<span class="severity level4">Level 4 · Closure or revocation<\/span>/);
-  assert.match(html, /<span class="severity neutral">N\/A<\/span>/);
+  // The newest year shows first; 2026 has no warnings, so only the tickets line is drawn.
+  assert.match(html, /<span>2026 · January–December<\/span>/);
+  assert.deepEqual([...html.matchAll(/<option[^>]*>(\d+)<\/option>/g)].map((match) => match[1]), ["2026", "2025"]);
+  assert.equal([...html.matchAll(/<polyline/g)].length, 1);
+  assert.match(html, /<g class="series tickets">/);
+});
+
+test("the risk ranking has no Severity Level column", () => {
+  const html = render("VendorRiskRankingTable", {
+    data: [{ rank: 1, businessName: "Synthetic Shop", businessAccountNumber: "BA-0001", offenseCount: 2, riskScore: 60 }],
+  });
+  const headers = [...html.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map((match) => match[1]);
+  assert.deepEqual(headers, ["Rank", "Business Name", "Business Account Number", "Offense Count", "Risk Score"]);
+  assert.match(html, /<td>2<\/td><td><span class="riskScore mediumRisk">Moderate Risk · 60<\/span><\/td>/);
+  assert.match(html, /Offenses are for the selected year\. Risk scores and ranking use current compliance\./);
+  assert.doesNotMatch(html, /Severity|Level/);
+  const empty = render("VendorRiskRankingTable", { data: [] });
+  assert.match(empty, /colSpan="5"|colspan="5"/);
 });

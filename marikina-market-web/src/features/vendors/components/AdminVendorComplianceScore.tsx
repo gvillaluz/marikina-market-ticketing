@@ -72,14 +72,6 @@ export default function AdminVendorComplianceScore({
             </strong>
           </div>
           <div>
-            <span>Average Severity Level</span>
-            <strong className={styles.metricGood}>
-              {score.averageSeverityLevel == null
-                ? "No record"
-                : `${score.averageSeverityLevel} of 5`}
-            </strong>
-          </div>
-          <div>
             <span>Penalty Payment History</span>
             <strong className={styles.metricGood}>
               {`${animatedPaymentHistory}%`}

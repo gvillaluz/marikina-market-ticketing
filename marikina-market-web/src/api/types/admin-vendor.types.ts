@@ -97,8 +97,6 @@ export interface AdminVendorComplianceScore {
   violationFrequencyLevel: string;
   recency: number;
   daysSinceLastTicket: number | null;
-  categorySeverity: number;
-  averageSeverityLevel: number | null;
   penaltyPaymentHistory: number;
   paymentHistoryTickets: number;
   calculatedAt: string;

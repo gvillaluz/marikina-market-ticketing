@@ -35,7 +35,7 @@
   overflow: visible;
 }
 
-/* Revealed by clipping, so each level keeps its own dash pattern. */
+/* Revealed by clipping, so each line keeps its own dash pattern. */
 .series {
   animation: reveal-trend 900ms ease-out both;
 }
@@ -62,8 +62,8 @@
 
 .trendLine {
   fill: none;
-  stroke: var(--level-color);
-  stroke-dasharray: var(--level-dash);
+  stroke: var(--series-color);
+  stroke-dasharray: var(--series-dash);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -71,36 +71,21 @@
 }
 
 .point {
-  fill: var(--level-color);
+  fill: var(--series-color);
   stroke: #fff;
   stroke-width: 1.2;
   vector-effect: non-scaling-stroke;
 }
 
-/* Ordinal scale, low to high; every colour is at least 3:1 on white. */
-.level1 {
-  --level-color: #2f8f57;
-  --level-dash: 2 4;
+/* Same colours as the warning and ticket ratio card; the dash tells them apart without colour. */
+.tickets {
+  --series-color: #e34c45;
+  --series-dash: none;
 }
 
-.level2 {
-  --level-color: #7f8a1a;
-  --level-dash: 7 4;
-}
-
-.level3 {
-  --level-color: #c47b11;
-  --level-dash: none;
-}
-
-.level4 {
-  --level-color: #d44239;
-  --level-dash: 12 4 3 4;
-}
-
-.level5 {
-  --level-color: #8f1d2c;
-  --level-dash: none;
+.warnings {
+  --series-color: #075298;
+  --series-dash: 6 4;
 }
 
 .legend {
@@ -123,15 +108,10 @@
   display: inline-block;
   width: 16px;
   height: 0;
-  border-top: 2px dashed var(--level-color);
+  border-top: 2px dashed var(--series-color);
 }
 
-.legend .level1 i {
-  border-top-style: dotted;
-}
-
-.legend .level3 i,
-.legend .level5 i {
+.legend .tickets i {
   border-top-style: solid;
 }
 

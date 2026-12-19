@@ -52,7 +52,6 @@
   font-weight: 700;
 }
 
-.severity,
 .riskScore {
   display: inline-block;
   min-width: 58px;
@@ -62,33 +61,6 @@
   font-weight: 700;
   text-align: center;
   white-space: nowrap;
-}
-
-/* Badge text is at least 4.5:1 on its tint. */
-.level1,
-.level2 {
-  background: #eaf6ec;
-  color: #2b7340;
-}
-
-.level3 {
-  background: #fff4e6;
-  color: #94590a;
-}
-
-.level4 {
-  background: #fff0ee;
-  color: #b8342c;
-}
-
-.level5 {
-  background: #fde9e8;
-  color: #8f1d2c;
-}
-
-.neutral {
-  background: #eef1f5;
-  color: #637083;
 }
 
 .highRisk {

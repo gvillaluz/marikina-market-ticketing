@@ -10,6 +10,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 // Warnings have no status. The ticket page shows no status and offers no "Change Status" for a warning,
 // even one that still holds an old status from before the server refused changes. Tickets are unchanged.
+// Neither the ticket pages nor the Tickets dashboard show a Severity Level (#185).
 // Expected values are written by hand.
 const require = createRequire(import.meta.url);
 const src = fileURLToPath(new URL('../../', import.meta.url));
@@ -25,6 +26,12 @@ const stubs = {
   '../hooks/useChangePenalty': 'export const useChangePenalty = () => ({ mutateAsync: async () => {}, isPending: false });',
   '../components/detail/TicketChangeHistory': 'export default () => null;',
   '../../../components/ui/TicketModal/TicketModal': 'export const TicketModal = () => null;',
+  '../hooks/useTicketsPage': 'export const useTicketsPage = () => globalThis.ticketsPageState;',
+  '@/hooks/useMarketSectionOptions': 'export const useMarketSectionOptions = () => ({ filterLabel: () => "All streets", filterOptions: [], isLoading: false });',
+  '@/components/ui/PrintTable': 'export const PrintTable = () => null;',
+  '@/components/ui/TicketModal/TicketModal': 'export const TicketModal = () => null;',
+  // Build-time settings (Vite's import.meta.env) are an outer boundary here.
+  '@/config/env': 'export default { apiBaseUrl: "/api" };',
 };
 const cache = new Map();
 async function load(file) {
@@ -59,6 +66,8 @@ async function load(file) {
 globalThis.document = { body: null };
 const { MemoryRouter } = await import(pathToFileURL(require.resolve('react-router-dom')).href);
 const TicketDetailPage = (await import(await load(path.join(src, 'features/tickets/pages/TicketDetailPage.tsx')))).default;
+const TicketsPage = (await import(await load(path.join(src, 'features/tickets/pages/TicketsPage.tsx')))).default;
+const TicketPenaltyDetailsSection = (await import(await load(path.join(src, 'components/ui/TicketModal/modal/TicketPenaltyDetailsSection.tsx')))).default;
 const text = html => html.replace(/<[^>]+>/g, '').replace(/&#x27;/g, "'").trim();
 
 function renderPage(record) {
@@ -95,4 +104,35 @@ test('a ticket still shows its status and the Change Status button', () => {
   assert.equal(headerStatus(html, '000456'), 'Pending');
   assert.ok(html.includes('Change Status'));
   assert.ok(html.includes('View Full Ticket Record'));
+});
+
+test('the ticket page shows no Severity Level but keeps the penalty type', () => {
+  const html = renderPage(ticket);
+  assert.ok(!/severity|level \d/i.test(html));
+  assert.ok(html.includes('PENALTY TYPECashFine'));
+});
+
+test('the ticket pop-up shows no Severity Level but keeps the penalty type and total fine', () => {
+  const html = text(renderToStaticMarkup(React.createElement(TicketPenaltyDetailsSection, {
+    detail: { ...ticket, totalFineDue: 1500, dueDate: null },
+  })));
+  assert.ok(!/severity|level \d/i.test(html));
+  assert.ok(html.includes('PENALTY TYPE:Cash Fine'));
+  assert.ok(html.includes('Total Fine Due:₱1,500.00'));
+});
+
+test('the Tickets dashboard shows three summary boxes and no Level 4–5 box', () => {
+  globalThis.ticketsPageState = {
+    analytics: { stats: { totalTicketsThisMonth: 12, ticketChangePercentage: 20, pendingPaymentsThisMonth: 4500,
+      paymentsChangePercentage: -10, resolvedViolationsThisMonth: 5, resolutionRate: 40 }, isLoading: false, refetch: () => {} },
+    analyticsError: null, filters: { search: '', status: 'All Status', marketSection: '' }, setFilters: {},
+    ticketSummary: [], isLoading: false, isError: false, isFetching: false, errorMessage: null,
+    page: 1, pageSize: 10, total: 0, totalPages: 1, selectedTicketId: 0, isExportOpen: false, printTable: {},
+  };
+  const html = text(renderToStaticMarkup(React.createElement(MemoryRouter, null, React.createElement(TicketsPage))));
+  assert.ok(html.includes('Review issued tickets and payment status.'));
+  assert.ok(html.includes('Tickets this month12+20% vs last month'));
+  assert.ok(html.includes('Pending payments₱4,500.00-10% vs last month'));
+  assert.ok(html.includes('Resolved violations540% resolution rate'));
+  assert.ok(!/severity|level/i.test(html));
 });

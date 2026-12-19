@@ -12,7 +12,6 @@ import {
 import TicketDetailHeader from "../components/detail/TicketDetailHeader";
 import DetailCard from "../components/detail/DetailCard";
 import InfoField from "../components/detail/InfoField";
-import { SeverityLevelBadge } from "@/components/ui/SeverityLevelBadge/SeverityLevelBadge";
 import EvidenceThumbnail from "../components/detail/EvidenceThumbnail";
 import FineSummaryBox from "../components/detail/FineSummaryBox";
 import StatusChangeModal from "../components/detail/StatusChangeModal";
@@ -199,10 +198,6 @@ const TicketDetailPage: FC = () => {
             <InfoField
               label="DATE ISSUED"
               value={formatDateTime(ticket?.issuedAt || "")}
-            />
-            <InfoField
-              label="SEVERITY LEVEL"
-              value={<SeverityLevelBadge level={ticket?.severityLevel} />}
             />
             <InfoField label="PENALTY TYPE" value={ticket?.penaltyType} />
           </div>

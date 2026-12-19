@@ -33,7 +33,7 @@ export default function TicketsPage() {
     <div className={styles.page}>
       <PageHeader
         title="Tickets"
-        subtitle="Review issued tickets, payment status, and Severity Level."
+        subtitle="Review issued tickets and payment status."
       />
       {page.analyticsError && !stats ? (
         <RecordsState
@@ -63,14 +63,6 @@ export default function TicketsPage() {
               stats ? formatNumber(stats.resolvedViolationsThisMonth) : "\u2014"
             }
             progress={stats?.resolutionRate}
-            isLoading={page.analytics.isLoading}
-          />
-          <TicketAnalyticsCard
-            label="Level 4–5 tickets"
-            value={
-              stats ? formatNumber(stats.levelFourToFiveThisMonth) : "\u2014"
-            }
-            change={stats?.levelFourToFiveChangePercentage}
             isLoading={page.analytics.isLoading}
           />
         </div>

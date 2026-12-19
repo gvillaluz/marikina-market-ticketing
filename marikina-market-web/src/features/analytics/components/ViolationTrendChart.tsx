@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import type { ViolationTrendPoint } from "@/api/types/admin-analytics.types";
-import { formatSeverityLevel } from "@/utils/formatters";
 import AnalyticsPanel from "./AnalyticsPanel";
 import styles from "./ViolationTrendChart.module.css";
 
@@ -15,13 +14,10 @@ interface ViolationTrendChartProps {
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const CHART = { left: 38, top: 12, width: 550, height: 130 };
 
-type LevelKey = "level1Count" | "level2Count" | "level3Count" | "level4Count" | "level5Count";
-
-const SERIES = ([1, 2, 3, 4, 5] as const).map((level) => ({
-  key: `level${level}Count` as LevelKey,
-  label: formatSeverityLevel(level),
-  className: styles[`level${level}`],
-}));
+const SERIES = [
+  { key: "ticketCount", label: "Tickets", className: styles.tickets },
+  { key: "warningCount", label: "Warnings", className: styles.warnings },
+] as const;
 
 export default function ViolationTrendChart({
   data,
@@ -55,8 +51,8 @@ export default function ViolationTrendChart({
 
   return (
     <AnalyticsPanel
-      title="Violation Trend Over Time"
-      subtitle="Monthly ticket counts by Severity Level. Tickets only; warnings are not included."
+      title="Tickets and Warnings Over Time"
+      subtitle="Monthly counts of tickets and warnings issued."
       skeletonVariant="chart"
       isLoading={isLoading}
       isError={isError}
@@ -98,7 +94,7 @@ export default function ViolationTrendChart({
           })}
           {SERIES.map((series, seriesIndex) => {
             const values = monthlyValues[seriesIndex];
-            // A level with no tickets all year would only draw over the baseline.
+            // A line with nothing all year would only draw over the baseline.
             if (values.every((count) => count === 0)) return null;
             const points = values
               .map((count, index) => {
