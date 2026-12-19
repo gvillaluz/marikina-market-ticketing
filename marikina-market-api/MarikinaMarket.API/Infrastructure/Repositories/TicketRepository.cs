@@ -158,7 +158,6 @@ namespace MarikinaMarket.API.Infrastructure.Repositories
                 {
                     VendorId = t.VendorId!.Value,
                     IssuedAt = t.IssuedAt,
-                    SeverityLevel = t.SeverityLevel,
                     PenaltyType = t.PenaltyType,
                     TotalPaymentAmount = t.TotalPaymentAmount,
                     Status = t.Status,
@@ -239,7 +238,6 @@ namespace MarikinaMarket.API.Infrastructure.Repositories
                     MarketSectionName = t.MarketSection!.Name,
                     Categories = t.Categories.ToList(),
                     Description = t.Description,
-                    SeverityLevel = t.SeverityLevel,
                     PenaltyType = t.PenaltyType ?? null,
                     Status = t.Status,
                     DueDate = t.Type == ViolationType.Ticket
@@ -546,7 +544,6 @@ namespace MarikinaMarket.API.Infrastructure.Repositories
                     EnforcerId = t.EnforcerId,
                     Type = t.Type,
                     Status = t.Status,
-                    SeverityLevel = t.SeverityLevel,
                     Ordinances = t.TicketViolations.OrderBy(tv => tv.Id)
                         .Select(tv => "Ord No. " + tv.Ordinance!.OrdinanceNo + ", Series of " + tv.Ordinance.Series).ToList(),
                     IssuedAt = t.IssuedAt,
@@ -793,7 +790,6 @@ namespace MarikinaMarket.API.Infrastructure.Repositories
                     MarketSectionId = t.MarketSectionId,
                     MarketSectionName = t.MarketSection!.Name,
                     Status = t.Status ?? TicketStatus.Pending,
-                    SeverityLevel = t.SeverityLevel,
                     PenaltyType = t.PenaltyType ?? PenaltyType.CashFine,
                     IssuedAt = t.IssuedAt,
                     Version = t.Version,
@@ -830,10 +826,6 @@ namespace MarikinaMarket.API.Infrastructure.Repositories
                                          .Sum(t => (decimal?)t.TotalPaymentAmount) ?? 0,
 
                     ResolvedViolationsThisMonth = g.Count(t => (t.Status == TicketStatus.Paid || t.Status == TicketStatus.Waived) && t.IssuedAt >= startOfThisMonth),
-                    
-                    LevelFourToFiveThisMonth = g.Count(t => t.SeverityLevel >= 4 && t.IssuedAt >= startOfThisMonth),
-                    LevelFourToFiveLastMonth = g.Count(t => t.SeverityLevel >= 4
-                                         && t.IssuedAt >= startOfLastMonth && t.IssuedAt < startOfThisMonth),
                 })
                 .FirstOrDefaultAsync() ?? new TicketAnalyticsRaw();
         }
@@ -886,7 +878,6 @@ namespace MarikinaMarket.API.Infrastructure.Repositories
                     MarketSectionName = t.MarketSection!.Name,
                     Categories = t.Categories.ToList(),
                     Description = t.Description,
-                    SeverityLevel = t.SeverityLevel,
                     PenaltyType = t.PenaltyType ?? null,
                     DueDate = t.Type == ViolationType.Ticket
                         ? t.IssuedAt.AddDays(5) : null,
@@ -1182,7 +1173,6 @@ namespace MarikinaMarket.API.Infrastructure.Repositories
                     EnforcerId = t.EnforcerId,
                     Type = t.Type,
                     Status = t.Status,
-                    SeverityLevel = t.SeverityLevel,
                     Ordinances = t.TicketViolations.Select(tv => tv.Ordinance!.OrdinanceNo).ToList(),
                     IssuedAt = t.IssuedAt,
                     UpdatedAt = t.UpdatedAt
@@ -1269,24 +1259,23 @@ namespace MarikinaMarket.API.Infrastructure.Repositories
         {
             return await _context.Tickets
                 .AsNoTracking()
-                .Where(t => t.Type == ViolationType.Ticket &&
-                    t.IssuedAt >= start && t.IssuedAt <= end)
+                .Where(t => t.IssuedAt >= start && t.IssuedAt <= end)
                 .Select(t => new
                 {
                     IssuedAt = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(t.IssuedAt, "Asia/Manila"),
-                    t.SeverityLevel
+                    t.Type
                 })
                 .GroupBy(t => new
                 {
                     t.IssuedAt.Year,
                     t.IssuedAt.Month,
-                    t.SeverityLevel
+                    t.Type
                 })
                 .Select(group => new ViolationTrendBucket
                 {
                     Year = group.Key.Year,
                     Month = group.Key.Month,
-                    SeverityLevel = group.Key.SeverityLevel,
+                    Type = group.Key.Type,
                     Count = group.Count()
                 })
                 .ToListAsync();
@@ -1435,10 +1424,6 @@ namespace MarikinaMarket.API.Infrastructure.Repositories
                     OffenseCount = v.Tickets.Count(t =>
                         t.Type == ViolationType.Ticket &&
                         t.IssuedAt >= start && t.IssuedAt <= end),
-                    HighestSeverityLevel = v.Tickets
-                        .Where(t => t.Type == ViolationType.Ticket &&
-                            t.IssuedAt >= start && t.IssuedAt <= end)
-                        .Max(t => t.SeverityLevel),
                     ComplianceScore = v.ComplianceScore
                 });
 

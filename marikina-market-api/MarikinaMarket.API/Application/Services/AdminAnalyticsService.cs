@@ -34,11 +34,8 @@ namespace MarikinaMarket.API.Application.Services
                     Year = selectedYear,
                     Month = month,
                     MonthName = CultureInfo.InvariantCulture.DateTimeFormat.GetAbbreviatedMonthName(month),
-                    Level1Count = CountLevel(monthBuckets, 1),
-                    Level2Count = CountLevel(monthBuckets, 2),
-                    Level3Count = CountLevel(monthBuckets, 3),
-                    Level4Count = CountLevel(monthBuckets, 4),
-                    Level5Count = CountLevel(monthBuckets, 5)
+                    TicketCount = CountType(monthBuckets, ViolationType.Ticket),
+                    WarningCount = CountType(monthBuckets, ViolationType.Warning)
                 });
             }
 
@@ -210,7 +207,6 @@ namespace MarikinaMarket.API.Application.Services
                     BusinessAccountNumber = vendor.BusinessAccountNumber,
                     BusinessName = vendor.BusinessName,
                     OffenseCount = vendor.OffenseCount,
-                    HighestSeverityLevel = vendor.HighestSeverityLevel,
                     RiskScore = Math.Clamp(100 - vendor.ComplianceScore, 0, 100)
                 })
                 .ToList();
@@ -231,8 +227,8 @@ namespace MarikinaMarket.API.Application.Services
             return (TimeZoneInfo.ConvertTimeToUtc(localYearStart, manilaTimeZone), end);
         }
 
-        private static int CountLevel(List<ViolationTrendBucket> buckets, int level)
-            => buckets.Where(bucket => bucket.SeverityLevel == level).Sum(bucket => bucket.Count);
+        private static int CountType(List<ViolationTrendBucket> buckets, ViolationType type)
+            => buckets.Where(bucket => bucket.Type == type).Sum(bucket => bucket.Count);
 
         private static string FormatCategory(ViolationCategory category)
         {

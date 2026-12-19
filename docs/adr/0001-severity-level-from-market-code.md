@@ -1,8 +1,10 @@
 ---
-status: accepted
+status: superseded by ADR 0003
 ---
 
 # Severity Level comes from the Market Code, not from an admin's choice
+
+Superseded by [ADR 0003](0003-remove-severity-level.md) (2026-12-11): the Severity Level was removed because the Code gives no ranking between its penalties.
 
 At the thesis defense the panel asked why tickets have severities and where they come from. Until now an admin picked Minor, Moderate or High for each ordinance, with no written basis. We decided (2026-11-27) that the Severity Level is the rank of the penalty Ordinance 011, Series 2014 prescribes for that offence, so the answer is always "the Market Code", ranked the way Philippine law ranks penalties (fine lighter than loss of permit, loss of permit lighter than imprisonment).
 

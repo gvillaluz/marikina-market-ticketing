@@ -20,9 +20,9 @@ public class ComplianceScoreDailyUpdateTests
     private static readonly DateTime StartOfManilaToday = new(2026, 11, 22, 16, 0, 0, DateTimeKind.Utc);
     private static readonly DateTime Yesterday = new(2026, 11, 22, 3, 0, 0, DateTimeKind.Utc);
 
-    // Hand-derived: 1 ticket gives frequency 80 (24 points), Level 3 gives severity 100 x (1 - 2/4) = 50 (15 points),
-    // 30 days gives recency 50 (10 points), and an unpaid fine past 15 days gives payment 0 (0 points).
-    private const int OneLevelThreeUnpaidFineThirtyDaysOld = 49;
+    // Hand-derived: 1 ticket gives frequency 80 (x 0.40 = 32 points), 30 days gives recency 50 (x 0.30 = 15 points),
+    // and an unpaid fine past 15 days gives payment 0 (0 points). 32 + 15 + 0 = 47.
+    private const int OneUnpaidFineThirtyDaysOld = 47;
 
     [Fact]
     public async Task Registry_view_only_reads_saved_scores()
@@ -54,7 +54,7 @@ public class ComplianceScoreDailyUpdateTests
 
         var score = await service.GetVendorComplianceScoreAsync(1);
 
-        Assert.Equal(OneLevelThreeUnpaidFineThirtyDaysOld, score.ComplianceScore);
+        Assert.Equal(OneUnpaidFineThirtyDaysOld, score.ComplianceScore);
         Assert.Equal(30, score.DaysSinceLastTicket);
         Assert.Equal(savedAt, score.CalculatedAt);
         Assert.Empty(boundary.Saves);
@@ -80,7 +80,7 @@ public class ComplianceScoreDailyUpdateTests
 
         Assert.Equal(StartOfManilaToday, boundary.DueBefore);
         Assert.Equal(
-            [(1, Yesterday, OneLevelThreeUnpaidFineThirtyDaysOld, Now), (2, Yesterday.AddHours(-1), 100, Now)],
+            [(1, Yesterday, OneUnpaidFineThirtyDaysOld, Now), (2, Yesterday.AddHours(-1), 100, Now)],
             boundary.Saves);
     }
 
@@ -136,60 +136,50 @@ public class ComplianceScoreDailyUpdateTests
         Assert.Single(logs);
     }
 
-    [Theory]
-    [InlineData(1, 1, 100.0, 1.0)] // all Level 1: no harm
-    [InlineData(5, 5, 0.0, 5.0)] // all Level 5: full harm
-    [InlineData(1, 4, 62.5, 2.5)] // 100 x (1 - 1.5/4)
-    public void Severity_part_counts_Severity_Levels_evenly(int first, int second, double severityPart, double averageLevel)
+    [Fact]
+    public void Full_score_weights_frequency_40_recency_30_payment_30()
     {
-        var score = new Boundary().Scores.Calculate(
-            [Fine(1, Now.AddDays(-30), first), Fine(1, Now.AddDays(-60), second)], Now);
+        // Hand-derived: 2 tickets give frequency 60 (x 0.40 = 24 points), 30 days gives recency 50 (x 0.30 = 15 points),
+        // both paid within 15 days give payment 100 (x 0.30 = 30 points). 24 + 15 + 30 = 69.
+        var score = new Boundary().Scores.Calculate([Paid(Now.AddDays(-30), 500m), Paid(Now.AddDays(-60), 500m)], Now);
 
-        Assert.Equal(severityPart, score.CategorySeverity);
-        Assert.Equal(averageLevel, score.AverageSeverityLevel);
+        Assert.Equal(69, score.ComplianceScore);
     }
 
     [Fact]
-    public void Full_score_keeps_the_weights_with_Severity_Levels()
+    public void Same_ticket_pattern_scores_the_same_whatever_the_penalty()
     {
-        // Hand-derived: 2 tickets give frequency 60 (18 points), 30 days gives recency 50 (10 points),
-        // Levels 1 and 4 give severity 62.5 (18.75 points), both paid within 15 days give payment 100 (20 points).
-        // 66.75 rounds to 67.
-        VendorComplianceTicket Paid(DateTime issuedAt, int level)
-        {
-            var ticket = Fine(1, issuedAt, level);
-            ticket.Status = TicketStatus.Paid;
-            ticket.ResolvedAt = issuedAt.AddDays(5);
-            return ticket;
-        }
-        var score = new Boundary().Scores.Calculate([Paid(Now.AddDays(-30), 1), Paid(Now.AddDays(-60), 4)], Now);
+        // A light fine and a heavy fine, issued and paid on the same days, count the same.
+        var light = new Boundary().Scores.Calculate([Paid(Now.AddDays(-30), 300m), Paid(Now.AddDays(-60), 300m)], Now);
+        var heavy = new Boundary().Scores.Calculate([Paid(Now.AddDays(-30), 5000m), Paid(Now.AddDays(-60), 5000m)], Now);
 
-        Assert.Equal(67, score.ComplianceScore);
+        Assert.Equal(69, light.ComplianceScore);
+        Assert.Equal(69, heavy.ComplianceScore);
     }
 
     [Fact]
-    public void Ticket_without_a_Severity_Level_counts_as_Level_1()
-    {
-        var score = new Boundary().Scores.Calculate([Fine(1, Now.AddDays(-30), null), Fine(1, Now.AddDays(-60), 4)], Now);
-
-        Assert.Equal(2.5, score.AverageSeverityLevel);
-    }
-
-    [Fact]
-    public void Business_without_tickets_has_no_average_level()
+    public void Business_without_tickets_scores_100()
     {
         var score = new Boundary().Scores.Calculate([], Now);
 
-        Assert.Equal(100.0, score.CategorySeverity);
-        Assert.Null(score.AverageSeverityLevel);
+        Assert.Equal(100, score.ComplianceScore);
+    }
+
+    private static VendorComplianceTicket Paid(DateTime issuedAt, decimal fine)
+    {
+        var ticket = Fine(1, issuedAt);
+        ticket.TotalPaymentAmount = fine;
+        ticket.Status = TicketStatus.Paid;
+        ticket.ResolvedAt = issuedAt.AddDays(5);
+        return ticket;
     }
 
     private static DateTime Utc(string value)
         => DateTime.Parse(value, null, System.Globalization.DateTimeStyles.AdjustToUniversal);
 
-    private static VendorComplianceTicket Fine(int vendorId, DateTime issuedAt, int? level = 3) => new()
+    private static VendorComplianceTicket Fine(int vendorId, DateTime issuedAt) => new()
     {
-        VendorId = vendorId, IssuedAt = issuedAt, SeverityLevel = level,
+        VendorId = vendorId, IssuedAt = issuedAt,
         PenaltyType = PenaltyType.CashFine, TotalPaymentAmount = 500m, Status = TicketStatus.Pending
     };
 

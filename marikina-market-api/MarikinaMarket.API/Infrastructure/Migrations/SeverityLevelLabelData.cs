@@ -1,18 +1,18 @@
 using System.Text;
-using MarikinaMarket.API.Domain.Enums;
 
 namespace MarikinaMarket.API.Infrastructure.Migrations
 {
-    public sealed record SeverityLevelLabel(string Section, int OffenseNumber, AdditionalPenalty AdditionalPenalty);
+    // Kept as text so this old migration still runs on a new database after the Additional Penalty type was removed (#184).
+    public sealed record SeverityLevelLabel(string Section, int OffenseNumber, string AdditionalPenalty);
 
     // Additional Penalty of each Ordinance 011, Series 2014 rule, from the label list the user approved on 2026-11-28 (#164).
     // Every rule not listed keeps None. Recommended penalties ("recommendation", "possible", "may") and surcharges never count.
     public static class SeverityLevelLabelData
     {
-        private const AdditionalPenalty Taken = AdditionalPenalty.ConfiscationSuspensionImpounding;
-        private const AdditionalPenalty Closure = AdditionalPenalty.ClosureRevocation;
+        private const string Taken = "ConfiscationSuspensionImpounding";
+        private const string Closure = "ClosureRevocation";
 
-        private static SeverityLevelLabel[] All3(string section, AdditionalPenalty penalty) =>
+        private static SeverityLevelLabel[] All3(string section, string penalty) =>
             [new(section, 1, penalty), new(section, 2, penalty), new(section, 3, penalty)];
 
         public static readonly SeverityLevelLabel[] Labels =
@@ -28,7 +28,7 @@ namespace MarikinaMarket.API.Infrastructure.Migrations
             new("48", 2, Closure),          // Permit cancellation + closure
             .. All3("52", Taken),           // Confiscation/destruction
             new("54", 2, Taken),            // Plus 6-month suspension
-            new("54", 3, AdditionalPenalty.Imprisonment), // 20 days imprisonment + license/permit cancellation
+            new("54", 3, "Imprisonment"), // 20 days imprisonment + license/permit cancellation
             new("57", 3, Closure),          // Plus permit revocation
             .. All3("60", Taken),           // ₱100 + confiscation / ₱1,000 + confiscation
             new("61", 3, Closure),          // Plus permit revocation

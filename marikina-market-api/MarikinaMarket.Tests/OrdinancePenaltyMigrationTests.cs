@@ -21,6 +21,8 @@ public class OrdinancePenaltyMigrationTests
         Assert.Null(tier.FindProperty("Severity"));
         Assert.Null(tier.FindProperty("LegacySeverity"));
         Assert.Null(context.Model.FindEntityType(typeof(Ticket))!.FindProperty("HighestSeverity"));
+        Assert.Null(context.Model.FindEntityType(typeof(Ticket))!.FindProperty("SeverityLevel"));
+        Assert.Null(tier.FindProperty("AdditionalPenalty"));
         Assert.True(tier.FindProperty("PenaltyAmount")!.IsNullable);
         Assert.Equal(1000, tier.FindProperty("PenaltyTerms")!.GetMaxLength());
     }
@@ -64,6 +66,21 @@ public class OrdinancePenaltyMigrationTests
         var dropped = migration.UpOperations.Select(operation => Assert.IsType<DropColumnOperation>(operation))
             .Select(operation => $"{operation.Table}.{operation.Name}").Order();
         Assert.Equal(["ordinance_penalty_tiers.severity", "ordinances.severity", "tickets.highest_severity"], dropped);
+    }
+
+    [Fact]
+    public void Removing_the_Severity_Level_drops_its_two_columns_and_marks_every_score_due()
+    {
+        using var context = Context();
+        var assembly = context.GetService<IMigrationsAssembly>();
+        var entry = assembly.Migrations.Single(pair => pair.Key == "20261219090000_RemoveSeverityLevel");
+        var migration = assembly.CreateMigration(entry.Value, context.Database.ProviderName!);
+        var dropped = migration.UpOperations.OfType<DropColumnOperation>()
+            .Select(operation => $"{operation.Table}.{operation.Name}").Order();
+        Assert.Equal(["ordinance_penalty_tiers.additional_penalty", "tickets.severity_level"], dropped);
+        var markDue = Assert.Single(migration.UpOperations.OfType<SqlOperation>()).Sql;
+        Assert.Equal("UPDATE businesses SET score_updated_at = TIMESTAMPTZ '2000-01-01 00:00:00+00';", markDue);
+        Assert.Equal(3, migration.UpOperations.Count);
     }
 
     private static AppDbContext Context() => new(new DbContextOptionsBuilder<AppDbContext>()

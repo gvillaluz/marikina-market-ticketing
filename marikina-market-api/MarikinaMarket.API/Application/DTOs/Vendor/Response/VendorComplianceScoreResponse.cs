@@ -9,8 +9,6 @@ namespace MarikinaMarket.API.Application.DTOs.Vendor.Response
         public required string ViolationFrequencyLevel { get; set; }
         public double Recency { get; set; }
         public int? DaysSinceLastTicket { get; set; }
-        public double CategorySeverity { get; set; }
-        public double? AverageSeverityLevel { get; set; }
         public double PenaltyPaymentHistory { get; set; }
         public int PaymentHistoryTickets { get; set; }
         public DateTime CalculatedAt { get; set; }

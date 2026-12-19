@@ -22,9 +22,6 @@ namespace MarikinaMarket.API.Infrastructure.Persistence.Configurations
             builder.Property(t => t.FineKind)
                 .HasConversion<string>();
 
-            builder.Property(t => t.AdditionalPenalty)
-                .HasConversion<string>();
-
             builder.Property(t => t.PenaltyAmount)
                 .HasPrecision(18, 2);
             builder.Property(t => t.MaximumFine).HasPrecision(18, 2);

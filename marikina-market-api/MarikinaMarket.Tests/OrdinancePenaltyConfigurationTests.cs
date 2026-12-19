@@ -46,53 +46,43 @@ public class OrdinancePenaltyConfigurationTests
     }
 
     [Fact]
-    public async Task Additional_penalty_is_saved_on_create_and_edit_and_sets_the_level()
+    public async Task Ordinance_saves_without_additional_penalty_and_replies_carry_no_level()
     {
         await using var host = await OrdinanceManagementAccessHost.Create();
-        object Body(string penalty) => new
-        {
-            ordinance_number = "11", series = "2014", section = "44", title = "Stall award",
-            category = "Obstruction",
-            penalty_tiers = new[] { new { offense_number = 1, fine_kind = "Fixed", penalty_amount = 1000, additional_penalty = penalty } }
-        };
         async Task<JsonElement> Tier(int id)
         {
             using var detail = await host.Send(HttpMethod.Get, $"/api/ordinance/{id}", "AdminOfficer");
             return (await detail.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("penalty_tiers")[0];
         }
 
-        using var create = await host.Send(HttpMethod.Post, "/api/ordinance", "AdminOfficer", Body("ClosureRevocation"));
-        Assert.Equal(HttpStatusCode.Created, create.StatusCode);
-        var id = (await create.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetInt32();
-        var created = await Tier(id);
-        Assert.Equal("ClosureRevocation", created.GetProperty("additional_penalty").GetString());
-        Assert.Equal(4, created.GetProperty("severity_level").GetInt32()); // closure or revocation → Level 4
-
-        using var edit = await host.Send(HttpMethod.Put, $"/api/ordinance/{id}", "AdminOfficer", Body("None"));
-        Assert.Equal(HttpStatusCode.OK, edit.StatusCode);
-        var edited = await Tier(id);
-        Assert.Equal("None", edited.GetProperty("additional_penalty").GetString());
-        Assert.Equal(1, edited.GetProperty("severity_level").GetInt32()); // fine only, ₱1,000 → Level 1
-    }
-
-    [Fact]
-    public async Task Unknown_additional_penalty_name_is_refused_and_nothing_is_saved()
-    {
-        await using var host = await OrdinanceManagementAccessHost.Create();
+        // An older website still sends additional_penalty: it is ignored, not refused.
         using var create = await host.Send(HttpMethod.Post, "/api/ordinance", "AdminOfficer", new
         {
-            ordinance_number = "11", series = "2014", section = "44", title = "Stall award",
-            category = "Obstruction",
-            penalty_tiers = new[] { new { offense_number = 1, fine_kind = "Fixed", penalty_amount = 1000, additional_penalty = "Death" } }
+            ordinance_number = "11", series = "2014", section = "44", title = "Stall award", category = "Obstruction",
+            penalty_tiers = new[] { new { offense_number = 1, fine_kind = "Fixed", penalty_amount = 1000, additional_penalty = "ClosureRevocation" } }
         });
-        Assert.Equal(HttpStatusCode.BadRequest, create.StatusCode);
-        Assert.Contains("additional_penalty", await create.Content.ReadAsStringAsync());
-        Assert.Single(host.Items);
-        Assert.Equal(0, host.Commits);
+        Assert.Equal(HttpStatusCode.Created, create.StatusCode);
+        var id = (await create.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetInt32();
+
+        using var edit = await host.Send(HttpMethod.Put, $"/api/ordinance/{id}", "AdminOfficer", new
+        {
+            ordinance_number = "11", series = "2014", section = "44", title = "Stall award", category = "Obstruction",
+            penalty_tiers = new[] { new { offense_number = 1, fine_kind = "Fixed", penalty_amount = 2000, penalty_terms = "PHP 2,000 and closure" } }
+        });
+        Assert.Equal(HttpStatusCode.OK, edit.StatusCode);
+        var edited = await Tier(id);
+        Assert.Equal(2000, edited.GetProperty("penalty_amount").GetDecimal());
+        Assert.Equal("PHP 2,000 and closure", edited.GetProperty("penalty_terms").GetString());
+        Assert.False(edited.TryGetProperty("additional_penalty", out _));
+        Assert.False(edited.TryGetProperty("severity_level", out _));
+
+        using var catalog = await host.Send(HttpMethod.Get, "/api/ordinance", "MarketEnforcer");
+        var listed = (await catalog.Content.ReadFromJsonAsync<JsonElement>()).EnumerateArray().Single(o => o.GetProperty("id").GetInt32() == id);
+        Assert.False(listed.GetProperty("penalty_tiers")[0].TryGetProperty("additional_penalty", out _));
+        Assert.False(listed.GetProperty("penalty_tiers")[0].TryGetProperty("severity_level", out _));
     }
 
     [Theory]
-    [InlineData("unknown-additional-penalty")]
     [InlineData("small-cap")]
     [InlineData("imprecise-cap")]
     [InlineData("later-blood")]
@@ -112,7 +102,6 @@ public class OrdinancePenaltyConfigurationTests
             Category = ViolationCategory.Obstruction, PenaltyTiers = [tier] };
         switch (invalid)
         {
-            case "unknown-additional-penalty": tier.AdditionalPenalty = (AdditionalPenalty)99; break;
             case "small-cap": tier.MaximumFine = 99.99m; break;
             case "imprecise-cap": tier.MaximumFine = 1000.001m; break;
             case "later-blood": tier.OffenseNumber = 2; tier.AllowBloodDonation = true; break;

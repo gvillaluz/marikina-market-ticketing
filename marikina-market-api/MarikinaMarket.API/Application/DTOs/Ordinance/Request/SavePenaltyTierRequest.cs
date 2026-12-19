@@ -11,6 +11,5 @@ namespace MarikinaMarket.API.Application.DTOs.Ordinance.Request
         public string? PenaltyTerms { get; set; }
         public bool AllowBloodDonation { get; set; }
         public bool AllowCommunityService { get; set; }
-        public AdditionalPenalty AdditionalPenalty { get; set; }
     }
 }

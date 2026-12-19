@@ -50,14 +50,12 @@ public class OrdinanceAssessmentTests
     [Theory]
     [InlineData(PenaltyType.BloodDonation)]
     [InlineData(PenaltyType.CommunityService)]
-    public async Task Closure_level_offense_does_not_prevent_enabled_first_offense_alternative(PenaltyType penalty)
+    public async Task Enabled_first_offense_alternative_replaces_the_fine(PenaltyType penalty)
     {
-        // PHP 500 + closure or revocation is Level 4 whichever penalty type is chosen.
-        using var fixture = new InspectionNotificationTests.Fixture { AdditionalPenalty = AdditionalPenalty.ClosureRevocation };
+        using var fixture = new InspectionNotificationTests.Fixture();
         var submit = fixture.Request(ViolationType.Ticket); submit.PenaltyType = penalty; submit.CommunityServiceHours = 3;
         await fixture.Service.CreateTicketAsync(submit);
-        Assert.Equal(4, fixture.CreatedTicket!.SeverityLevel);
-        Assert.Equal(penalty, fixture.CreatedTicket.PenaltyType);
+        Assert.Equal(penalty, fixture.CreatedTicket!.PenaltyType);
         Assert.Null(fixture.CreatedTicket.TotalPaymentAmount);
         Assert.Equal(500m, Assert.Single(fixture.CreatedTicket.TicketViolations).PenaltyAmount);
     }
@@ -113,13 +111,14 @@ public class OrdinanceAssessmentTests
     [Fact]
     public async Task Ticket_is_issued_without_any_severity_and_the_fine_total_is_unaffected()
     {
-        // Hand-derived: one fixed PHP 500 rule with no Additional Penalty is Level 1 and totals PHP 500.
+        // Hand-derived: one fixed PHP 500 rule totals PHP 500, first offence.
         using var fixture = new InspectionNotificationTests.Fixture();
         var result = await fixture.Service.GetPersonFineSummaryAsync([1], 31);
-        Assert.Equal(500m, result.TotalPaymentAmount); Assert.Equal(1, result.SeverityLevel);
+        Assert.Equal(500m, result.TotalPaymentAmount);
+        Assert.Equal((500m, 1), (Assert.Single(result.Breakdown).PaymentAmount, result.Breakdown[0].OffenseNumber));
         await fixture.Service.CreateTicketAsync(fixture.Request(ViolationType.Ticket));
         Assert.Equal(500m, fixture.CreatedTicket!.TotalPaymentAmount);
-        Assert.Equal(1, fixture.CreatedTicket.SeverityLevel);
+        Assert.Equal(500m, Assert.Single(fixture.CreatedTicket.TicketViolations).PenaltyAmount);
     }
 
     [Theory]
@@ -140,12 +139,12 @@ public class OrdinanceAssessmentTests
     }
 
     [Fact]
-    public async Task Closure_level_ordinance_can_issue_warning_when_independently_enabled()
+    public async Task Ordinance_without_a_confirmed_fine_can_issue_warning_when_enabled()
     {
-        using var fixture = new InspectionNotificationTests.Fixture { AdditionalPenalty = AdditionalPenalty.ClosureRevocation, WarningEligible = true, FineKind = FineKind.Unconfirmed };
+        using var fixture = new InspectionNotificationTests.Fixture { WarningEligible = true, FineKind = FineKind.Unconfirmed };
         await fixture.Service.CreateTicketAsync(fixture.Request(ViolationType.Warning));
         Assert.Equal(ViolationType.Warning, fixture.CreatedTicket!.Type);
-        Assert.Null(fixture.CreatedTicket.SeverityLevel); Assert.Null(fixture.CreatedTicket.TotalPaymentAmount);
+        Assert.Null(fixture.CreatedTicket.TotalPaymentAmount);
     }
 
     private static InspectionNotificationTests.Fixture UpTo() => new() { FineKind = FineKind.UpTo, MaximumFine = 1000m, PenaltyTerms = "Up to PHP 1,000" };
