@@ -17,20 +17,6 @@ A penalty settled by donating blood. It ends as Cleared.
 **Community Service**:
 A penalty settled by working a set number of hours. It ends as Cleared.
 
-**Severity Level**:
-The rank of the penalty the Market Code prescribes for an offence, from Level 1 (fine only, up to ₱1,000) to Level 5 (imprisonment). It comes from the Code, never from someone's judgement, and how the vendor settles does not change it. A ticket takes the highest level among its violations.
-_Avoid_: Step, scoring classification, Minor/Moderate/High
-
-**Additional Penalty**:
-A penalty the Market Code explicitly prescribes for an offence besides, or instead of, a fine: confiscation, suspension or impounding; closure or revocation; or imprisonment. Only these affect the Severity Level.
-
-**Recommended Penalty**:
-A penalty the Market Code only recommends or allows ("recommendation", "possible", "may"). It is recorded but never affects the Severity Level.
-_Avoid_: Additional Penalty
-
-**Surcharge**:
-An extra charge on top of a fee or fine, such as a multiple of a rate or a late percentage. It is money, not an Additional Penalty, and never affects the Severity Level.
-
 ## Ticket statuses
 
 **Ticket Status**:
@@ -75,8 +61,7 @@ _Avoid_: Topic, class label
 A Violation Category identified from the written description of a submitted warning or ticket. One record can have zero, one or more Findings, and ticked ordinances do not create Findings.
 
 **Section Risk Level**:
-The rank of a market section's 30-day violation pattern on a Recommended Action: Low, Moderate or High, where warnings count at half the weight of tickets. Never used for a ticket's 1–5 Market Code Severity Level.
-_Avoid_: Severity Level
+The rank of a market section's 30-day violation pattern on a Recommended Action: Low, Moderate or High, where warnings count at half the weight of tickets. It describes a section, never a single ticket.
 
 **Pattern Confidence**:
 How strongly a market section's 30-day record count backs a Recommended Action: High (8 or more warnings and tickets in the section), Moderate (5 to 7) or Low (4 or fewer).

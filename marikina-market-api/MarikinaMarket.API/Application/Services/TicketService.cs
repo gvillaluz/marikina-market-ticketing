@@ -411,7 +411,6 @@ namespace MarikinaMarket.API.Application.Services
                     SpecificCategory = ordinance.SpecificCategory,
                     OffenseNumber = offenseNumber,
                     PaymentAmount = fineKind == FineKind.Fixed ? applicableTier?.PenaltyAmount : null,
-                    SeverityLevel = applicableTier?.SeverityLevel,
                     FineKind = fineKind,
                     MinimumFine = fineKind == FineKind.UpTo ? 100m : null,
                     MaximumFine = applicableTier?.MaximumFine,
@@ -428,7 +427,6 @@ namespace MarikinaMarket.API.Application.Services
             {
                 TotalPaymentAmount = items.All(item => item.PaymentAmount.HasValue)
                     ? items.Where(item => item.IsDuplicate != true).Sum(item => item.PaymentAmount!.Value) : null,
-                SeverityLevel = items.All(item => item.SeverityLevel.HasValue) ? items.Max(item => item.SeverityLevel) : null,
                 AllowBloodDonation = items.Count > 0 && items.All(item => item.AllowBloodDonation),
                 AllowCommunityService = items.Count > 0 && items.All(item => item.AllowCommunityService),
                 Breakdown = items
@@ -746,7 +744,6 @@ namespace MarikinaMarket.API.Application.Services
                     Status = TicketStatus.Pending,
                     Description = request.Description,
                     TotalPaymentAmount = isCashFine ? ordinanceFineSummary.TotalPaymentAmount : null,
-                    SeverityLevel = ordinanceFineSummary.SeverityLevel,
                     PenaltyType = request.PenaltyType,
                     CommunityServiceHours = request.CommunityServiceHours,
                     ProofUrls = [],
@@ -840,7 +837,6 @@ namespace MarikinaMarket.API.Application.Services
                     BusinessName = vendor?.BusinessName,
                     EnforcerId = newTicket.EnforcerId,
                     Type = newTicket.Type,
-                    SeverityLevel = newTicket.SeverityLevel,
                     OrdinanceNames = ordinanceWithTiers.Select(o => $"Ord No. {o.OrdinanceNo}, Series of {o.Series}").ToList(),
                     Status = newTicket.Status,
                     IssuedAt = newTicket.IssuedAt,
@@ -984,7 +980,6 @@ namespace MarikinaMarket.API.Application.Services
                 EnforcerId = t.EnforcerId,
                 Type = t.Type,
                 Status = t.Status,
-                SeverityLevel = t.SeverityLevel,
                 OrdinanceNames = t.Ordinances,
                 IssuedAt = t.IssuedAt,
                 OverdueDate = t.Type == ViolationType.Ticket
@@ -1604,7 +1599,6 @@ namespace MarikinaMarket.API.Application.Services
                 MarketSectionId = t.MarketSectionId,
                 MarketSectionName = t.MarketSectionName,
                 Status = t.Status,
-                SeverityLevel = t.SeverityLevel,
                 PenaltyType = t.PenaltyType,
                 IssuedAt = t.IssuedAt
             }).ToList();
@@ -1639,10 +1633,7 @@ namespace MarikinaMarket.API.Application.Services
                 ResolvedViolationsThisMonth = rawAnalytics.ResolvedViolationsThisMonth,
                 ResolutionRate = rawAnalytics.TotalTicketsThisMonth == 0
                     ? 0
-                    : Math.Round((double)rawAnalytics.ResolvedViolationsThisMonth / rawAnalytics.TotalTicketsThisMonth * 100, 1),
-
-                LevelFourToFiveThisMonth = rawAnalytics.LevelFourToFiveThisMonth,
-                LevelFourToFiveChangePercentage = CalculatePercentChange(rawAnalytics.LevelFourToFiveLastMonth, rawAnalytics.LevelFourToFiveThisMonth) ?? 0
+                    : Math.Round((double)rawAnalytics.ResolvedViolationsThisMonth / rawAnalytics.TotalTicketsThisMonth * 100, 1)
             };
         }
 

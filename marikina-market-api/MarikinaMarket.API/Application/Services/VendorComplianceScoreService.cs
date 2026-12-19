@@ -98,14 +98,6 @@ namespace MarikinaMarket.API.Application.Services
                 ? 100 * (1 - Math.Pow(2, -(double)daysSinceLastTicket.Value / RecencyHalfLifeDays))
                 : 100;
 
-            // A ticket without a Severity Level counts as Level 1, the lightest, as a missing severity did before.
-            var averageSeverityLevel = count == 0
-                ? (double?)null
-                : violationTickets.Average(t => t.SeverityLevel ?? 1);
-            var severityScore = averageSeverityLevel.HasValue
-                ? 100 * (1 - (averageSeverityLevel.Value - 1) / 4)
-                : 100;
-
             var countedPaymentTickets = violationTickets
                 .Where(ticket => IsCountedMonetaryTicket(ticket, calculatedAt))
                 .ToList();
@@ -123,10 +115,9 @@ namespace MarikinaMarket.API.Application.Services
                 ? 100
                 : 100 * paymentCredits / countedPaymentTickets.Count;
 
-            var score = (0.30 * frequency)
-                + (0.20 * recency)
-                + (0.30 * severityScore)
-                + (0.20 * paymentHistory);
+            var score = (0.40 * frequency)
+                + (0.30 * recency)
+                + (0.30 * paymentHistory);
             var roundedScore = (int)Math.Round(score, MidpointRounding.AwayFromZero);
 
             return new VendorComplianceScoreResponse
@@ -138,10 +129,6 @@ namespace MarikinaMarket.API.Application.Services
                 ViolationFrequencyLevel = GetFrequencyLevel(count),
                 Recency = Math.Round(recency, 1),
                 DaysSinceLastTicket = daysSinceLastTicket,
-                CategorySeverity = Math.Round(severityScore, 1),
-                AverageSeverityLevel = averageSeverityLevel.HasValue
-                    ? Math.Round(averageSeverityLevel.Value, 1)
-                    : null,
                 PenaltyPaymentHistory = Math.Round(paymentHistory, 1),
                 PaymentHistoryTickets = countedPaymentTickets.Count,
                 CalculatedAt = calculatedAt

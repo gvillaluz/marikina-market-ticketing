@@ -59,7 +59,7 @@ public class InspectionNotificationTests
     [Fact]
     public async Task Disabled_community_service_is_rejected_before_evidence_upload()
     {
-        using var fixture = new Fixture { AdditionalPenalty = AdditionalPenalty.ClosureRevocation, AllowCommunityService = false };
+        using var fixture = new Fixture { AllowCommunityService = false };
         var request = fixture.Request(ViolationType.Ticket);
         request.PenaltyType = PenaltyType.CommunityService;
         request.CommunityServiceHours = 3;
@@ -570,8 +570,6 @@ public class InspectionNotificationTests
         public int TierOffense = 1;
         public bool AdditionalOrdinance;
         public decimal FixedAmount = 500m;
-        public AdditionalPenalty AdditionalPenalty;
-        public List<PenaltyTierSummary>? Tiers;
         public bool PreviousWarning, PendingWarningCitation;
         public int? WarningLookupPersonId;
         public BusinessSnapshotResponse Snapshot { get; set; } = new()
@@ -699,9 +697,9 @@ public class InspectionNotificationTests
             {
                 new() { OrdinanceId = 1, OrdinanceNo = "011", Series = "2014", Section = "12", Title = "Market ID",
                     WarningEligible = WarningEligible, OffenseCount = OffenseCount,
-                    Category = ViolationCategory.Licensing, PenaltyTiers = Tiers ?? [new() { OffenseNumber = TierOffense,
+                    Category = ViolationCategory.Licensing, PenaltyTiers = [new() { OffenseNumber = TierOffense,
                         FineKind = FineKind, PenaltyAmount = FineKind == FineKind.Fixed ? FixedAmount : null,
-                        MaximumFine = MaximumFine, PenaltyTerms = PenaltyTerms, AdditionalPenalty = AdditionalPenalty,
+                        MaximumFine = MaximumFine, PenaltyTerms = PenaltyTerms,
                         AllowBloodDonation = AllowBloodDonation, AllowCommunityService = AllowCommunityService }] }
             };
             if (AdditionalOrdinance) values.Add(new() { OrdinanceId = 2, OrdinanceNo = "011", Section = "13", Title = "Public places",
