@@ -7,16 +7,13 @@ import 'package:marikina_market_mobile/core/shared/domain/enums/penalty_type.dar
 import 'package:marikina_market_mobile/features/tickets/presentation/widgets/ticket_paper_field.dart';
 import 'package:marikina_market_mobile/features/tickets/presentation/widgets/ticket_paper_field_group.dart';
 import 'package:marikina_market_mobile/features/tickets/presentation/widgets/ticket_paper_section_title.dart';
-import 'package:marikina_market_mobile/features/tickets/presentation/widgets/severity_level_paper_field.dart';
 
 class PenaltyDetailsSection extends StatelessWidget {
-  final int? severityLevel;
   final PenaltyType penaltyType;
   final double? totalFineAmount;
   final int? communityHrs;
 
   const PenaltyDetailsSection({
-    required this.severityLevel,
     required this.penaltyType,
     required this.totalFineAmount,
     required this.communityHrs,
@@ -42,10 +39,6 @@ class PenaltyDetailsSection extends StatelessWidget {
           title: 'PENALTY DETAILS',
         ),
         const SizedBox(height: AppTheme.ticketSmallGap),
-
-        SeverityLevelPaperField(level: severityLevel),
-
-        const SizedBox(height: AppTheme.inspectionSmallGap),
 
         TicketPaperFieldGroup(
           spacing: AppTheme.inspectionSmallGap,

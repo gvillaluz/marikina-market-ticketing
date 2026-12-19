@@ -242,7 +242,6 @@ class TicketDetailContent extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(left: 20, right: 20),
                   child: TicketPenaltyDetail(
-                    severityLevel: ticket.severityLevel,
                     penaltyType: ticket.penaltyType ?? PenaltyType.cashFine,
                     totalFineAmount: ticket.totalFineAmount ?? 0.0,
                     dueDate: ticket.dueDate ?? DateTime.now(),

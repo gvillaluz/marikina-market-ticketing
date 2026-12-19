@@ -3,13 +3,11 @@ import '../enums/fine_kind.dart';
 
 class FineSummary {
   final double? totalPaymentAmount;
-  final int? severityLevel;
   final List<FineBreakdownItem> breakdownItems;
   final bool allowBloodDonation, allowCommunityService;
 
   FineSummary({
     required this.totalPaymentAmount,
-    required this.severityLevel,
     required this.breakdownItems,
     this.allowBloodDonation = false,
     this.allowCommunityService = false,
@@ -40,7 +38,6 @@ class FineSummary {
                   .toStringAsFixed(2),
             )
           : null,
-      severityLevel: severityLevel,
       breakdownItems: items,
       allowBloodDonation:
           items.isNotEmpty &&

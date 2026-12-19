@@ -6,21 +6,18 @@ import 'package:marikina_market_mobile/core/utils/date_formatter_util.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/fine_summary.dart';
 import 'package:marikina_market_mobile/core/shared/domain/enums/penalty_type.dart';
 import 'package:marikina_market_mobile/features/tickets/presentation/inspections/widgets/preview/inspection_confirmation_detail.dart';
-import 'package:marikina_market_mobile/features/tickets/presentation/widgets/severity_level_badge.dart';
 
 class SubmitConfirmationBottomSheet extends StatefulWidget {
   final VoidCallback onPressed;
   final FineSummary? fineSummary;
   final PenaltyType? penaltyType;
   final int? communityServiceHrs;
-  final int? severityLevel;
   final bool isTicket;
   const SubmitConfirmationBottomSheet({
     required this.onPressed,
     this.fineSummary,
     this.penaltyType,
     this.communityServiceHrs,
-    this.severityLevel,
     required this.isTicket,
     super.key,
   });
@@ -96,21 +93,6 @@ class _SubmitConfirmationBottomSheetState
               InspectionConfirmationDetail(
                 label: 'Service hours',
                 value: '${widget.communityServiceHrs} hrs',
-              ),
-            if (widget.severityLevel != null)
-              // Own line: beside the label the longest wording wraps in the badge.
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: AppTheme.inspectionTinyGap,
-                children: [
-                  Text(
-                    'Severity Level',
-                    style: AppTheme.inspectionCaptionStyle.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                  SeverityLevelBadge(level: widget.severityLevel),
-                ],
               ),
             InspectionConfirmationDetail(
               label: 'Due date',

@@ -2,7 +2,6 @@ import '../enums/fine_kind.dart';
 
 class OrdinancePenaltyTier {
   final int id, offenseNumber;
-  final int? severityLevel;
   final FineKind fineKind;
   final double? penaltyAmount, minimumFine, maximumFine;
   final String? penaltyTerms;
@@ -18,6 +17,5 @@ class OrdinancePenaltyTier {
     this.penaltyTerms,
     this.allowBloodDonation = false,
     this.allowCommunityService = false,
-    this.severityLevel,
   });
 }

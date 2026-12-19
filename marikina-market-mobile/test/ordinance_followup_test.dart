@@ -59,7 +59,6 @@ FineBreakdownItem _line(
   ordinanceNo: '011',
   section: '79',
   paymentAmount: amount,
-  severityLevel: 1,
   offenseNumber: 1,
   isDuplicate: false,
   fineKind: kind,
@@ -150,11 +149,7 @@ void main() {
   testWidgets('form card shows the ordinance title', (tester) async {
     await pumpSummary(
       tester,
-      FineSummary(
-        totalPaymentAmount: 500,
-        severityLevel: 1,
-        breakdownItems: [_line(19)],
-      ),
+      FineSummary(totalPaymentAmount: 500, breakdownItems: [_line(19)]),
     );
     expect(find.text('Fines / Penalties — Public'), findsOneWidget);
   });
@@ -166,7 +161,6 @@ void main() {
       tester,
       FineSummary(
         totalPaymentAmount: null,
-        severityLevel: 1,
         breakdownItems: [_line(19, kind: FineKind.unconfirmed, amount: null)],
       ),
     );
@@ -183,7 +177,6 @@ void main() {
       tester,
       FineSummary(
         totalPaymentAmount: null,
-        severityLevel: 1,
         breakdownItems: [_line(19, kind: FineKind.upTo, amount: null)],
       ),
     );

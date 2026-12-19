@@ -122,7 +122,6 @@ void main() {
             body: SingleChildScrollView(
               padding: AppTheme.ticketCardPadding,
               child: TicketPenaltyDetail(
-                severityLevel: 4,
                 penaltyType: PenaltyType.cashFine,
                 totalFineAmount: 1234567.89,
                 dueDate: DateTime(2026, 10, 26),
@@ -147,7 +146,6 @@ void main() {
         home: Scaffold(
           body: SingleChildScrollView(
             child: TicketPenaltyDetail(
-              severityLevel: 3,
               penaltyType: PenaltyType.cashFine,
               dueDate: DateTime(2026, 10, 26),
               totalFineAmount: 1000,
@@ -176,7 +174,6 @@ void main() {
           home: Scaffold(
             body: SingleChildScrollView(
               child: TicketPenaltyDetail(
-                severityLevel: 3,
                 penaltyType: penalty,
                 dueDate: DateTime(2026, 10, 26),
                 totalFineAmount: 12500.50,

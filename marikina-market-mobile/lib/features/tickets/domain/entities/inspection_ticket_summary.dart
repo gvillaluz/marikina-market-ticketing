@@ -22,7 +22,6 @@ class InspectionTicketSummary {
   final String? businessAccountNumber;
   final String? stallNumber;
   final TicketStatus? status;
-  final int? severityLevel;
   final List<String> ordinance;
   final DateTime issuedAt;
   final DateTime? overDueDate;
@@ -50,7 +49,6 @@ class InspectionTicketSummary {
     required this.businessAccountNumber,
     required this.stallNumber,
     this.status,
-    required this.severityLevel,
     required this.ordinance,
     required this.issuedAt,
     required this.overDueDate,

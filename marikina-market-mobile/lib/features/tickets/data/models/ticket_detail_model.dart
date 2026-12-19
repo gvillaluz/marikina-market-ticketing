@@ -31,7 +31,6 @@ class TicketDetailModel {
   final String marketSectionName;
   final List<OrdinanceCategory> categories;
   final String description;
-  final int? severityLevel;
   final PenaltyType? penaltyType;
   final DateTime? dueDate;
   final double? totalFineAmount;
@@ -66,7 +65,6 @@ class TicketDetailModel {
     required this.marketSectionName,
     required this.categories,
     required this.description,
-    this.severityLevel,
     this.penaltyType,
     this.dueDate,
     this.totalFineAmount,
@@ -120,7 +118,6 @@ class TicketDetailModel {
           .map((value) => OrdinanceCategory.fromValue(value as String))
           .toList(),
       description: json['description'] as String,
-      severityLevel: json['severity_level'] as int?,
       penaltyType: json['penalty_type'] == null
           ? null
           : PenaltyType.fromValue(json['penalty_type'] as String),
@@ -173,7 +170,6 @@ class TicketDetailModel {
       marketSectionName: marketSectionName,
       categories: categories,
       description: description,
-      severityLevel: severityLevel,
       penaltyType: penaltyType,
       dueDate: dueDate,
       totalFineAmount: totalFineAmount,

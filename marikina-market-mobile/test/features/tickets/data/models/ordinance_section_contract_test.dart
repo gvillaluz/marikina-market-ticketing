@@ -17,7 +17,6 @@ const sectionResponse = <String, Object?>{
   'created_at': '2026-10-31T00:00:00Z',
   'updated_at': '2026-10-31T00:00:00Z',
   'is_active': true,
-  'severity_level': 1,
   'penalty_tier_count': 3,
 };
 
@@ -63,7 +62,6 @@ void main() {
         'specific_category': 'Market clearance',
         'payment_amount': 1000,
         'penalty_amount': 1000,
-        'severity_level': 1,
         'offense_number': 2,
         'offense_count': 2,
         'is_duplicate': false,

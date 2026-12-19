@@ -18,7 +18,6 @@ const ordinanceResponse = <String, Object?>{
   'created_at': '2026-10-07T08:00:00Z',
   'updated_at': '2026-10-07T08:00:00Z',
   'is_active': true,
-  'severity_level': 1,
   'warning_eligible': true,
   'penalty_tier_count': 2,
 };
@@ -119,7 +118,6 @@ void main() {
   test('Hive appends warning and tier rules', () {
     final model = OrdinanceModel.fromJson({
       ...ordinanceResponse,
-      'severity_level': null,
       'warning_eligible': true,
       'penalty_tiers': [
         {

@@ -412,12 +412,6 @@ class AppTheme {
     _ => AppColors.magentaBackgroundColor,
   };
 
-  // Only Levels 4-5 are red, as on the website: the market office must act on them.
-  static Color severityLevelColor(int level) =>
-      level >= 4 ? AppColors.primaryRed : AppColors.primary;
-  static Color severityLevelBackground(int level) =>
-      level >= 4 ? AppColors.redBackgroundColor : AppColors.tertiary;
-
   static Color dashboardMetricColor(String type) => switch (type) {
     'Ticket' => AppColors.primaryRed,
     'Warning' => AppColors.yellowTextColor,

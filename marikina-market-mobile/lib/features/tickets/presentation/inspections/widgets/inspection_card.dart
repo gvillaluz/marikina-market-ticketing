@@ -8,7 +8,6 @@ import 'package:marikina_market_mobile/features/tickets/domain/entities/inspecti
 import 'package:marikina_market_mobile/features/tickets/domain/enums/violation_type.dart';
 import 'package:marikina_market_mobile/features/tickets/presentation/inspections/widgets/inspection_icon_line.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/unregistered_vendor.dart';
-import 'package:marikina_market_mobile/features/tickets/presentation/widgets/severity_level_badge.dart';
 
 class InspectionCard extends StatefulWidget {
   final InspectionTicketSummary ticketSummary;
@@ -81,20 +80,11 @@ class _InspectionCardState extends State<InspectionCard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Wrap(
-                  spacing: AppTheme.inspectionSmallGap,
-                  runSpacing: AppTheme.inspectionTinyGap,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Text(
-                      ticketSummary.ticketType.value,
-                      style: AppTheme.inspectionHeadingStyle.copyWith(
-                        color: colors.primary,
-                      ),
-                    ),
-                    if (ticketSummary.severityLevel != null)
-                      SeverityLevelBadge(level: ticketSummary.severityLevel),
-                  ],
+                Text(
+                  ticketSummary.ticketType.value,
+                  style: AppTheme.inspectionHeadingStyle.copyWith(
+                    color: colors.primary,
+                  ),
                 ),
                 const SizedBox(height: AppTheme.inspectionSmallGap),
                 Text(

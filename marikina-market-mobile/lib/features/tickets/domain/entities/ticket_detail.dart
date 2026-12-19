@@ -30,7 +30,6 @@ class TicketDetail {
   final String marketSectionName;
   final List<OrdinanceCategory> categories;
   final String description;
-  final int? severityLevel;
   final PenaltyType? penaltyType;
   final DateTime? dueDate;
   final double? totalFineAmount;
@@ -65,7 +64,6 @@ class TicketDetail {
     required this.marketSectionName,
     required this.categories,
     required this.description,
-    this.severityLevel,
     this.penaltyType,
     this.dueDate,
     this.totalFineAmount,

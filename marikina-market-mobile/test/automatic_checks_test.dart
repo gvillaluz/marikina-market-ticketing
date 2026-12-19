@@ -55,7 +55,6 @@ const personMatch = {
 
 Map<String, Object?> calculation({required bool duplicate}) => {
   'total_payment_amount': 100,
-  'severity_level': 1,
   'breakdown': [
     {
       'ordinance_id': 1,
@@ -63,7 +62,6 @@ Map<String, Object?> calculation({required bool duplicate}) => {
       'section': '53',
       'payment_amount': 100,
       'fine_kind': 'Fixed',
-      'severity_level': 1,
       'offense_number': 1,
       'is_duplicate': duplicate,
     },

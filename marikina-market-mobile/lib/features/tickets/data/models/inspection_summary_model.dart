@@ -23,7 +23,6 @@ class InspectionSummaryModel {
   final String? businessAccountNumber;
   final String? stallNumber;
   final TicketStatus? status;
-  final int? severityLevel;
   final List<String> ordinance;
   final DateTime issuedAt;
   final DateTime? overDueDate;
@@ -51,7 +50,6 @@ class InspectionSummaryModel {
     required this.businessType,
     this.stallNumber,
     this.status,
-    required this.severityLevel,
     required this.ordinance,
     required this.issuedAt,
     required this.overDueDate,
@@ -94,7 +92,6 @@ class InspectionSummaryModel {
       status: json['status'] == null
           ? null
           : TicketStatus.fromValue(json['status'] as String),
-      severityLevel: json['severity_level'] as int?,
       ordinance: List<String>.from(json['ordinance_names'] as List),
       issuedAt: DateTime.parse(json['issued_at'] as String),
       overDueDate: json['overdue_date'] != null
@@ -122,7 +119,6 @@ class InspectionSummaryModel {
       businessAccountNumber: entity.businessAccountNumber,
       stallNumber: entity.stallNumber,
       status: entity.status,
-      severityLevel: entity.severityLevel,
       ordinance: entity.ordinance,
       issuedAt: entity.issuedAt,
       overDueDate: entity.overDueDate,
@@ -153,7 +149,6 @@ class InspectionSummaryModel {
       businessAccountNumber: businessAccountNumber,
       stallNumber: stallNumber,
       status: status,
-      severityLevel: severityLevel,
       ordinance: ordinance,
       issuedAt: issuedAt,
       overDueDate: overDueDate,

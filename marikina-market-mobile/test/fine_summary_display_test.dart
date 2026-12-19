@@ -23,13 +23,13 @@ Map<String, Object?> line(
   int offense, {
   double? amount,
   String kind = 'Fixed',
-  int? severityLevel = 1,
+  String? terms,
 }) => {
   'ordinance_id': id,
   'ordinance_no': '011',
   'section': section,
   'payment_amount': amount,
-  'severity_level': severityLevel,
+  'penalty_terms': terms,
   'offense_number': offense,
   'is_duplicate': false,
   'fine_kind': kind,
@@ -39,7 +39,6 @@ Map<String, Object?> line(
 FineSummary summaryOf(List<Map<String, Object?>> lines, {double? total}) =>
     FineSummaryModel.fromJson({
       'total_payment_amount': total,
-      'severity_level': 1,
       'breakdown': lines,
     }).toEntity().withAssessments({});
 
@@ -109,7 +108,6 @@ void main() {
             description: 'Reviewed paper citation',
           ),
           PenaltyDetailsSection(
-            severityLevel: secondAndThird.severityLevel,
             penaltyType: PenaltyType.cashFine,
             totalFineAmount: secondAndThird.totalPaymentAmount,
             communityHrs: null,
@@ -149,12 +147,12 @@ void main() {
     expect(find.text('Assessment required'), findsOneWidget);
   });
 
-  testWidgets('each violation line shows its Severity Level', (tester) async {
-    // Section 12: ₱500 fine only (Level 1); Section 49: ₱1,000 fine plus
-    // license cancellation (Level 4).
+  testWidgets('the fine summary retains penalty terms without badges', (
+    tester,
+  ) async {
     final summary = summaryOf([
-      line(12, '12', 1, amount: 500, severityLevel: 1),
-      line(49, '49', 3, amount: 1000, severityLevel: 4),
+      line(12, '12', 1, amount: 500),
+      line(49, '49', 3, amount: 1000, terms: 'Cancellation of license'),
     ]);
     await pump(
       tester,
@@ -165,10 +163,8 @@ void main() {
         onDelete: (_) {},
       ),
     );
-    expect(find.text('Level 1 · Fine up to ₱1,000'), findsOneWidget);
-    expect(find.text('Level 4 · Closure or revocation'), findsOneWidget);
-    for (final old in ['Minor', 'Moderate', 'High']) {
-      expect(find.textContaining(old), findsNothing);
-    }
+    expect(find.text('Cancellation of license'), findsOneWidget);
+    expect(find.text('₱1,000.00'), findsOneWidget);
+    expect(find.textContaining('Level'), findsNothing);
   });
 }

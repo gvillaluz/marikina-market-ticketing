@@ -233,11 +233,7 @@ void main() {
         bodies[options.path] = Map<String, Object?>.from(options.data as Map);
         return options.path == '/enforcer/tickets/warning-check'
             ? reply(options, [])
-            : reply(options, {
-                'total_payment_amount': 0,
-                'severity_level': 1,
-                'breakdown': [],
-              });
+            : reply(options, {'total_payment_amount': 0, 'breakdown': []});
       });
       final fine = bloc.stream.firstWhere(
         (state) => state is FineSummaryLoaded,

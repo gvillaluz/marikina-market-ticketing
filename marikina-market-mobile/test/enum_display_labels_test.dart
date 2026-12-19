@@ -48,7 +48,6 @@ void main() {
     await tester.pumpWidget(
       wrap(
         const PenaltyDetailsSection(
-          severityLevel: 1,
           penaltyType: PenaltyType.bloodDonation,
           totalFineAmount: 1000,
           communityHrs: null,
@@ -73,7 +72,6 @@ void main() {
     await tester.pumpWidget(
       wrap(
         TicketPenaltyDetail(
-          severityLevel: 1,
           penaltyType: PenaltyType.cashFine,
           totalFineAmount: 1000,
           dueDate: DateTime(2026, 11, 25),
@@ -88,7 +86,6 @@ void main() {
     await tester.pumpWidget(
       wrap(
         TicketPenaltyDetail(
-          severityLevel: 1,
           penaltyType: PenaltyType.communityService,
           totalFineAmount: 1000,
           dueDate: DateTime(2026, 11, 25),

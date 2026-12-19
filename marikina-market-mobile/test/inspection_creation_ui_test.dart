@@ -53,7 +53,6 @@ void main() {
         tester,
         SingleChildScrollView(
           child: PenaltyDetailsSection(
-            severityLevel: 3,
             penaltyType: penalty,
             totalFineAmount: 12500.50,
             communityHrs: 3,
@@ -133,7 +132,6 @@ void main() {
               value: 'Three hours of community service',
             ),
             PenaltyDetailsSection(
-              severityLevel: 3,
               penaltyType: PenaltyType.cashFine,
               totalFineAmount: 1500,
               communityHrs: null,
@@ -299,12 +297,7 @@ void main() {
       SubmitConfirmationBottomSheet(
         isTicket: true,
         penaltyType: PenaltyType.cashFine,
-        severityLevel: 3,
-        fineSummary: FineSummary(
-          totalPaymentAmount: 1500,
-          severityLevel: 3,
-          breakdownItems: [],
-        ),
+        fineSummary: FineSummary(totalPaymentAmount: 1500, breakdownItems: []),
         onPressed: () => submits++,
       ),
     );

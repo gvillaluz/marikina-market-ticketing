@@ -8,7 +8,6 @@ import 'ordinance_section_contract_test.dart' show sectionResponse;
 
 const provisionalFine = <String, Object?>{
   'total_payment_amount': null,
-  'severity_level': null,
   'allow_blood_donation': false,
   'allow_community_service': false,
   'breakdown': [
@@ -17,7 +16,6 @@ const provisionalFine = <String, Object?>{
       'ordinance_no': '11',
       'section': '53',
       'payment_amount': null,
-      'severity_level': null,
       'offense_number': 2,
       'is_duplicate': false,
       'fine_kind': 'Unconfirmed',
@@ -39,14 +37,12 @@ void main() {
       );
       final summary = FineSummaryModel.fromJson({
         ...provisionalFine,
-        'severity_level': 1,
         'breakdown': [
           {
             ...base,
             'ordinance_id': 1,
             'fine_kind': 'Fixed',
             'payment_amount': 0.10,
-            'severity_level': 1,
             'offense_number': 1,
             'allow_blood_donation': true,
             'allow_community_service': false,
@@ -56,7 +52,6 @@ void main() {
             'ordinance_id': 2,
             'fine_kind': 'Fixed',
             'payment_amount': 0.20,
-            'severity_level': 1,
             'offense_number': 1,
             'allow_blood_donation': false,
             'allow_community_service': true,
@@ -68,20 +63,16 @@ void main() {
       expect(summary.allowCommunityService, isFalse);
     },
   );
-  test(
-    'reads unavailable provisional assessment without inventing zero or a level',
-    () {
-      final summary = FineSummaryModel.fromJson(provisionalFine).toEntity();
-      expect(summary.totalPaymentAmount, isNull);
-      expect(summary.severityLevel, isNull);
-      expect(summary.breakdownItems.single.paymentAmount, isNull);
-      expect(
-        summary.breakdownItems.single.penaltyTerms,
-        'Second offense is not stated.',
-      );
-      expect(summary.isAssessable, isFalse);
-    },
-  );
+  test('reads unavailable provisional assessment without inventing zero', () {
+    final summary = FineSummaryModel.fromJson(provisionalFine).toEntity();
+    expect(summary.totalPaymentAmount, isNull);
+    expect(summary.breakdownItems.single.paymentAmount, isNull);
+    expect(
+      summary.breakdownItems.single.penaltyTerms,
+      'Second offense is not stated.',
+    );
+    expect(summary.isAssessable, isFalse);
+  });
 
   test(
     'an ordinance with no offence rules remains readable with independent warning eligibility',
@@ -105,11 +96,9 @@ void main() {
         );
         final summary = FineSummaryModel.fromJson({
           ...provisionalFine,
-          'severity_level': 4,
           'breakdown': [
             {
               ...itemJson,
-              'severity_level': 4,
               'offense_number': 1,
               'fine_kind': kind,
               'minimum_fine': 100,
@@ -167,14 +156,12 @@ void main() {
       );
       final summary = FineSummaryModel.fromJson({
         ...provisionalFine,
-        'severity_level': 1,
         'total_payment_amount': 500,
         'breakdown': [
           {
             ...item,
             'fine_kind': 'Fixed',
             'payment_amount': 500,
-            'severity_level': 1,
             'allow_blood_donation': true,
             'allow_community_service': true,
           },
