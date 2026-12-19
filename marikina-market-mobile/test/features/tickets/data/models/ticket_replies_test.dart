@@ -12,9 +12,6 @@ import '../../../../inspection_list_ui_test.dart' show inspectionResponse;
 import '../../presentation/community_service_submission_test.dart'
     show detailResponse;
 
-// Section 30 of the Market Code: 1st offence ₱500 fine (Level 1),
-// 3rd offence ₱1,000 fine plus license cancellation (Level 4).
-// No old `severity` field: the app must work once #170 removes it.
 const ordinanceResponse = <String, Object?>{
   'id': 30,
   'ordinance_no': '011',
@@ -28,34 +25,19 @@ const ordinanceResponse = <String, Object?>{
   'warning_eligible': false,
   'penalty_tier_count': 2,
   'penalty_tiers': [
-    {
-      'id': 1,
-      'offense_number': 1,
-      'fine_kind': 'Fixed',
-      'penalty_amount': 500,
-      'additional_penalty': 'None',
-      'severity_level': 1,
-    },
+    {'id': 1, 'offense_number': 1, 'fine_kind': 'Fixed', 'penalty_amount': 500},
     {
       'id': 3,
       'offense_number': 3,
       'fine_kind': 'Fixed',
       'penalty_amount': 1000,
-      'additional_penalty': 'ClosureRevocation',
-      'severity_level': 4,
+      'penalty_terms': 'Cancellation of license',
     },
   ],
 };
 
 void main() {
-  test('each offence rule of an ordinance carries its Severity Level', () {
-    final tiers = OrdinanceModel.fromJson(
-      ordinanceResponse,
-    ).toEntity().penaltyTiers;
-    expect(tiers.map((tier) => tier.severityLevel), [1, 4]);
-  });
-
-  test('the offline copy keeps each offence rule\'s Severity Level', () {
+  test('offline ordinance preserves offence numbers, fines and terms', () {
     final adapter = OrdinanceHiveModelAdapter();
     final writer = BinaryWriterImpl(Hive);
     adapter.write(
@@ -66,43 +48,37 @@ void main() {
         .read(BinaryReaderImpl(writer.toBytes(), Hive))
         .toEntity()
         .penaltyTiers;
-    expect(tiers.map((tier) => tier.severityLevel), [1, 4]);
+    expect(tiers.map((tier) => tier.offenseNumber), [1, 3]);
+    expect(tiers.map((tier) => tier.penaltyAmount), [500, 1000]);
+    expect(tiers.last.penaltyTerms, 'Cancellation of license');
   });
-
-  test('the fine summary carries each violation\'s level and the highest', () {
-    Map<String, Object?> line(int id, int level) => {
+  test('the fine summary carries both fines into the total', () {
+    Map<String, Object?> line(int id) => {
       'ordinance_id': id,
       'ordinance_no': '011',
       'section': '$id',
       'payment_amount': 500,
-      'severity_level': level,
       'offense_number': 1,
       'is_duplicate': false,
       'fine_kind': 'Fixed',
     };
     final summary = FineSummaryModel.fromJson({
       'total_payment_amount': 1000,
-      'severity_level': 4,
-      'breakdown': [line(12, 1), line(30, 4)],
+      'breakdown': [line(12), line(30)],
     }).toEntity();
-    expect(summary.severityLevel, 4);
-    expect(summary.breakdownItems.map((item) => item.severityLevel), [1, 4]);
-    // An "up to" fine ranks by its maximum, so assessing it keeps the level.
-    expect(summary.withAssessments({}).severityLevel, 4);
+    expect(summary.breakdownItems.map((item) => item.paymentAmount), [
+      500,
+      500,
+    ]);
+    expect(summary.totalPaymentAmount, 1000);
   });
 
-  test('inspection list entries and ticket details carry the level', () {
-    final summary = InspectionSummaryModel.fromJson({
-      ...inspectionResponse,
-      'severity': null,
-      'severity_level': 3,
-    }).toEntity();
-    expect(summary.severityLevel, 3);
-    final ticket = TicketDetailModel.fromJson({
-      ...detailResponse,
-      'severity': null,
-      'severity_level': 2,
-    }).toEntity();
-    expect(ticket.severityLevel, 2);
+  test('inspection and ticket replies retain identification and fine', () {
+    final inspection = InspectionSummaryModel.fromJson(
+      inspectionResponse,
+    ).toEntity();
+    expect(inspection.controlNumber, 'TKT-2026-0042');
+    final ticket = TicketDetailModel.fromJson(detailResponse).toEntity();
+    expect(ticket.totalFineAmount, 500);
   });
 }

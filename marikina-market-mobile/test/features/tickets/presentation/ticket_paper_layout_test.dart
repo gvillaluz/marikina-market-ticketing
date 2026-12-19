@@ -88,7 +88,6 @@ TicketDetail ticketDetail({
     marketSectionName: 'Section A',
     categories: [OrdinanceCategory.sanitation],
     description: 'Obstructed aisle',
-    severityLevel: 1,
     penaltyType: penalty,
     dueDate: DateTime.utc(2026, 10, 12),
     totalFineAmount: 1500,
@@ -745,13 +744,11 @@ void main() {
         description: 'Obstructed aisle',
       ),
       'preview penalty, cash fine': const PenaltyDetailsSection(
-        severityLevel: 3,
         penaltyType: PenaltyType.cashFine,
         totalFineAmount: 1500,
         communityHrs: null,
       ),
       'preview penalty, community service': const PenaltyDetailsSection(
-        severityLevel: null,
         penaltyType: PenaltyType.communityService,
         totalFineAmount: null,
         communityHrs: 4,

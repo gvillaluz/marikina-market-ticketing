@@ -77,7 +77,6 @@ void main() {
                       fineSummary: isTicket
                           ? FineSummary(
                               totalPaymentAmount: 1500,
-                              severityLevel: 1,
                               breakdownItems: [
                                 FineBreakdownItem(
                                   fineKind: FineKind.fixed,
@@ -85,7 +84,6 @@ void main() {
                                   ordinanceNo: '2026-123456789',
                                   section: '8',
                                   paymentAmount: 1500,
-                                  severityLevel: 1,
                                   offenseNumber: 1,
                                   isDuplicate: false,
                                 ),

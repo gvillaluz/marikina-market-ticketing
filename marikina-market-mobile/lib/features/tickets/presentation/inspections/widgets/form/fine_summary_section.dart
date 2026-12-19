@@ -7,7 +7,6 @@ import 'package:marikina_market_mobile/features/tickets/domain/entities/fine_bre
 import 'package:marikina_market_mobile/features/tickets/domain/entities/fine_summary.dart';
 import 'package:marikina_market_mobile/features/tickets/domain/entities/ordinance.dart';
 import '../../../../domain/enums/fine_kind.dart';
-import 'package:marikina_market_mobile/features/tickets/presentation/widgets/severity_level_badge.dart';
 import 'assessed_fine_field.dart';
 
 class FineSummarySection extends StatelessWidget {
@@ -129,10 +128,6 @@ class FineSummarySection extends StatelessWidget {
                           value,
                         ),
                       ),
-                    if (breakdown.severityLevel != null) ...{
-                      const SizedBox(height: AppTheme.inspectionSmallGap),
-                      SeverityLevelBadge(level: breakdown.severityLevel),
-                    },
                     const SizedBox(height: 20),
                     Wrap(
                       alignment: WrapAlignment.spaceBetween,

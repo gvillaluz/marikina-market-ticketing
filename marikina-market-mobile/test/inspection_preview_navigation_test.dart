@@ -124,7 +124,6 @@ void main() {
                     items: [],
                     fineSummary: FineSummary(
                       totalPaymentAmount: 12500.50,
-                      severityLevel: 1,
                       breakdownItems: [],
                     ),
                     isTicket: true,
@@ -246,7 +245,6 @@ void main() {
                 case '/enforcer/tickets/fine-summary':
                   return reply(options, {
                     'total_payment_amount': 100,
-                    'severity_level': 1,
                     'breakdown': [
                       {
                         'ordinance_id': 1,
@@ -254,7 +252,6 @@ void main() {
                         'section': '53',
                         'payment_amount': 100,
                         'fine_kind': 'Fixed',
-                        'severity_level': 1,
                         'offense_number': 1,
                         'is_duplicate': false,
                       },

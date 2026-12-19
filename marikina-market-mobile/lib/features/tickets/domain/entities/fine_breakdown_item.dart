@@ -15,7 +15,6 @@ class FineBreakdownItem {
       ? 'Section unavailable'
       : "Section $section";
   final double? paymentAmount;
-  final int? severityLevel;
   final FineKind fineKind;
   final double? minimumFine, maximumFine;
   final String? penaltyTerms;
@@ -50,7 +49,6 @@ class FineBreakdownItem {
     required this.section,
     this.specificCategory,
     required this.paymentAmount,
-    required this.severityLevel,
     required this.offenseNumber,
     required this.isDuplicate,
     this.fineKind = FineKind.unconfirmed,
@@ -67,7 +65,6 @@ class FineBreakdownItem {
     section: section,
     specificCategory: specificCategory,
     paymentAmount: amount,
-    severityLevel: severityLevel,
     offenseNumber: offenseNumber,
     isDuplicate: isDuplicate,
     fineKind: fineKind,

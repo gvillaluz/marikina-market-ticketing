@@ -7,7 +7,6 @@ class FineBreakdownItemModel {
   final String? section;
   final String? specificCategory;
   final double? paymentAmount;
-  final int? severityLevel;
   final FineKind fineKind;
   final double? minimumFine, maximumFine;
   final String? penaltyTerms;
@@ -21,7 +20,6 @@ class FineBreakdownItemModel {
     required this.section,
     this.specificCategory,
     required this.paymentAmount,
-    required this.severityLevel,
     required this.offenseNumber,
     required this.isDuplicate,
     this.fineKind = FineKind.unconfirmed,
@@ -39,7 +37,6 @@ class FineBreakdownItemModel {
       section: json['section'] as String?,
       specificCategory: json['specific_category'] as String?,
       paymentAmount: (json['payment_amount'] as num?)?.toDouble(),
-      severityLevel: json['severity_level'] as int?,
       fineKind: FineKind.fromValue(json['fine_kind']),
       minimumFine: (json['minimum_fine'] as num?)?.toDouble(),
       maximumFine: (json['maximum_fine'] as num?)?.toDouble(),
@@ -58,7 +55,6 @@ class FineBreakdownItemModel {
       section: section,
       specificCategory: specificCategory,
       paymentAmount: paymentAmount,
-      severityLevel: severityLevel,
       offenseNumber: offenseNumber,
       isDuplicate: isDuplicate,
       fineKind: fineKind,

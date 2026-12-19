@@ -64,7 +64,6 @@ String paperField(WidgetTester tester, String label) => [
 
 const calculation = {
   'total_payment_amount': 500,
-  'severity_level': 1,
   'breakdown': [
     {
       'ordinance_id': 1,
@@ -72,7 +71,6 @@ const calculation = {
       'section': '53',
       'payment_amount': 500,
       'fine_kind': 'Fixed',
-      'severity_level': 1,
       'offense_number': 1,
       'is_duplicate': false,
     },
