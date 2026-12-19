@@ -1,5 +1,4 @@
 import type { VendorRiskRanking } from "@/api/types/admin-analytics.types";
-import { formatSeverityLevel } from "@/utils/formatters";
 import AnalyticsPanel from "./AnalyticsPanel";
 import styles from "./VendorRiskRankingTable.module.css";
 
@@ -9,10 +8,6 @@ interface VendorRiskRankingTableProps {
   isError: boolean;
   errorMessage: string;
   onRetry: () => void;
-}
-
-function severityLevelClass(level: number | null): string {
-  return level == null ? styles.neutral : styles[`level${level}`];
 }
 
 function riskClass(score: number): string {
@@ -37,7 +32,7 @@ export default function VendorRiskRankingTable({
   return (
     <AnalyticsPanel
       title="Business Risk Ranking"
-      subtitle="Offenses and Severity Levels are for the selected year. Risk scores and ranking use current compliance."
+      subtitle="Offenses are for the selected year. Risk scores and ranking use current compliance."
       skeletonVariant="table"
       isLoading={isLoading}
       isError={isError}
@@ -53,7 +48,6 @@ export default function VendorRiskRankingTable({
               <th scope="col">Business Name</th>
               <th scope="col">Business Account Number</th>
               <th scope="col">Offense Count</th>
-              <th scope="col">Highest Severity Level</th>
               <th scope="col">Risk Score</th>
             </tr>
           </thead>
@@ -66,15 +60,6 @@ export default function VendorRiskRankingTable({
                 <td>{vendor.offenseCount}</td>
                 <td>
                   <span
-                    className={`${styles.severity} ${severityLevelClass(vendor.highestSeverityLevel)}`}
-                  >
-                    {vendor.highestSeverityLevel == null
-                      ? "N/A"
-                      : formatSeverityLevel(vendor.highestSeverityLevel)}
-                  </span>
-                </td>
-                <td>
-                  <span
                     className={`${styles.riskScore} ${riskClass(vendor.riskScore)}`}
                   >
                     {riskLabel(vendor.riskScore)} · {vendor.riskScore}
@@ -84,7 +69,7 @@ export default function VendorRiskRankingTable({
             ))}
             {!isLoading && data.length === 0 && (
               <tr>
-                <td className={styles.empty} colSpan={6}>
+                <td className={styles.empty} colSpan={5}>
                   No business risk records available.
                 </td>
               </tr>

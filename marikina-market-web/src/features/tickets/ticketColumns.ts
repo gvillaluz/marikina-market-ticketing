@@ -1,10 +1,6 @@
 import type { TicketSummary } from "@/api/types/ticket.types";
 import type { ExportColumn } from "@/utils/tableExport";
-import {
-  formatControlNumber,
-  formatDateTime,
-  formatSeverityLevel,
-} from "@/utils/formatters";
+import { formatControlNumber, formatDateTime } from "@/utils/formatters";
 import { formatPenaltyType } from "./tickets.utils";
 
 const UNAVAILABLE = "Historical business details unavailable.";
@@ -58,11 +54,6 @@ export const TICKET_COLUMNS: ExportColumn<TicketSummary>[] = [
     key: "penaltyType",
     header: "Penalty",
     value: (ticket) => formatPenaltyType(ticket.penaltyType),
-  },
-  {
-    key: "severityLevel",
-    header: "Severity Level",
-    value: (ticket) => formatSeverityLevel(ticket.severityLevel),
   },
   {
     key: "issuedAt",

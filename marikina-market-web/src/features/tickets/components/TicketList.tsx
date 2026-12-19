@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import BusinessCell from "@/components/ui/BusinessCell";
 import SearchHighlight from "@/components/ui/SearchHighlight";
-import { SeverityLevelBadge } from "@/components/ui/SeverityLevelBadge/SeverityLevelBadge";
 import Table from "@/components/ui/Table";
 import {
   RecordBadge,
@@ -13,7 +12,7 @@ import { formatControlNumber } from "@/utils/formatters";
 import styles from "./TicketList.module.css";
 import { TICKET_COLUMNS } from "../ticketColumns";
 
-const CENTERED_COLUMNS = new Set(["status", "penaltyType", "severityLevel"]);
+const CENTERED_COLUMNS = new Set(["status", "penaltyType"]);
 // The columns the ticket search looks at; the search text is highlighted in these.
 const SEARCHED_COLUMNS = new Set(["controlNumber", "violator", "enforcer"]);
 // On screen the owner sits inside the Business column; Export and Print keep it separate.
@@ -63,8 +62,6 @@ export default function TicketList({
               />
             ) : column.key === "status" ? (
               <RecordBadge value={column.value(ticket)} />
-            ) : column.key === "severityLevel" ? (
-              <SeverityLevelBadge level={ticket.severityLevel} />
             ) : column.key === "issuedAt" ? (
               <RecordDateTime value={ticket.issuedAt} />
             ) : SEARCHED_COLUMNS.has(column.key) ? (

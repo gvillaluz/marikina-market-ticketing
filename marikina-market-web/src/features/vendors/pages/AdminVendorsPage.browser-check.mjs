@@ -218,8 +218,6 @@ async function openPage(browser, width, mode, hold) {
           violationFrequencyLevel: "Low",
           recency: 0,
           daysSinceLastTicket: null,
-          categorySeverity: 0,
-          averageSeverityLevel: null,
           penaltyPaymentHistory: 0,
           paymentHistoryTickets: 0,
           calculatedAt: hoursAgo(1),

@@ -2,11 +2,8 @@ export interface ViolationTrendPoint {
   year: number;
   month: number;
   monthName: string;
-  level1Count: number;
-  level2Count: number;
-  level3Count: number;
-  level4Count: number;
-  level5Count: number;
+  ticketCount: number;
+  warningCount: number;
 }
 
 export interface PeakViolationTime {
@@ -61,6 +58,5 @@ export interface VendorRiskRanking {
   businessAccountNumber: string;
   businessName: string;
   offenseCount: number;
-  highestSeverityLevel: number | null;
   riskScore: number;
 }

@@ -3,7 +3,6 @@ import TicketSectionHeader from "./TicketSectionHeader";
 import TicketInfoRow from "./TicketInfoRow";
 import styles from "./TicketPenaltyDetailsSection.module.css";
 import { TicketDetail } from "@/api/types/ticket.types";
-import { SeverityLevelBadge } from "@/components/ui/SeverityLevelBadge/SeverityLevelBadge";
 import { formatCurrency, formatDateTime } from "@/utils/formatters";
 import {
   getTicketTotalFineAmount,
@@ -17,10 +16,6 @@ function TicketPenaltyDetailsSection({ detail }: { detail?: TicketDetail }) {
     <>
       <TicketSectionHeader title={"PENALTY DETAILS"} icon={AlertCircle} />
       <section className={styles.penaltySection}>
-        <TicketInfoRow
-          label="SEVERITY:"
-          value={<SeverityLevelBadge level={detail?.severityLevel} />}
-        />
         <TicketInfoRow
           label="PENALTY TYPE:"
           value={formatPenaltyType(detail?.penaltyType)}
